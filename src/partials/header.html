@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ url(lang, 'home') }}">{% include "partials/mark.svg" %}<span>Elowa</span></a>
+    <nav class="site-nav" aria-label="{{ t.nav_label }}">
+      {% for target in nav_pages %}
+      <a href="{{ url(lang, target) }}"{% if target == page %} aria-current="page"{% endif %}>{{ t.nav[target] }}</a>
+      {% endfor %}
+    </nav>
+    {% include "partials/lang-switch.html" %}
+  </div>
+</header>

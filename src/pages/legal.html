@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+{% set doc = t.pages[page] %}
+
+{% block head_scripts %}
+<script src="/assets/js/toc.js" defer></script>
+{% endblock %}
+
+{% block main %}
+<div class="doc-header">
+  <div class="wrap">
+    <h1>{{ doc.heading }}</h1>
+    <p class="doc-sub">{{ doc.intro }}</p>
+    {% if updated %}
+    <p class="updated">{{ t.updated.format(updated) }}</p>
+    {% endif %}
+  </div>
+</div>
+<div class="wrap doc-layout">
+  <details class="toc" id="toc">
+    <summary>{{ t.on_this_page }}</summary>
+    <nav aria-label="{{ t.on_this_page }}">
+      <ol>
+        {% for section_id, label in toc %}
+        <li><a href="#{{ section_id }}">{{ label }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </details>
+  <article class="doc">
+{{ body }}
+  </article>
+</div>
+{% endblock %}

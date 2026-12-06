@@ -1,0 +1,6 @@
+{% if languages | length > 1 %}
+{% for other in languages %}
+<link rel="alternate" hreflang="{{ other.code }}" href="{{ absolute_url(other.code, page) }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ absolute_url(default_lang, page) }}">
+{% endif %}

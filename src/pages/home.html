@@ -1,0 +1,52 @@
+{% extends "layouts/base.html" %}
+{% set home = t.pages.home %}
+
+{% block main %}
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ home.hero.eyebrow }}</p>
+    <h1>{{ home.hero.heading }}</h1>
+    <p class="lede">{{ home.hero.lede }}</p>
+    <div class="actions">
+      <a class="btn btn-outline" href="{{ url(lang, 'privacy') }}">{{ home.hero.privacy_link }}</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">{{ home.how.title }}</h2>
+    <p class="section-intro">{{ home.how.intro }}</p>
+    <div class="cards">
+      {% for step in home.how.steps %}
+      <div class="card">
+        <span class="step">{{ loop.index }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="section-title">{{ home.privacy.title }}</h2>
+    <p class="section-intro">{{ home.privacy.intro }}</p>
+    <div class="pledge">
+      {% for pledge in home.privacy.pledges %}
+      <div>
+        <h3>{{ pledge.title }}</h3>
+        <p>{{ pledge.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="disclaimer"><strong>{{ home.disclaimer.lead }}</strong> {{ home.disclaimer.body }}</p>
+  </div>
+</section>
+{% endblock %}
