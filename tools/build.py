@@ -212,8 +212,8 @@ LANGS = {
             "src": "privacy-policy.md",
             "title": "Privacy Policy — Elowa",
             "heading": "Privacy Policy",
-            "desc": "How Elowa handles your information. Your check-in photos stay on your device and are never uploaded to us.",
-            "intro": "How Elowa handles your information — and why your check-in photos never leave your phone.",
+            "desc": "How Elowa handles your information and protects your privacy.",
+            "intro": "How Elowa handles your information and protects your privacy.",
         },
         "terms": {
             "src": "terms-of-service.md",
@@ -243,7 +243,7 @@ LANGS = {
             "title": "개인정보처리방침 — Elowa",
             "heading": "개인정보처리방침",
             "desc": "Elowa가 이용자의 정보를 처리하는 방법. 체크인 사진은 기기에만 남고 당사에 업로드되지 않습니다.",
-            "intro": "Elowa가 정보를 어떻게 처리하는지, 그리고 체크인 사진이 휴대폰 밖으로 나가지 않는 이유.",
+            "intro": "Elowa가 개인정보를 어떻게 처리하고 보호하는지 안내합니다.",
         },
         "terms": {
             "src": "terms-of-service.ko.md",
