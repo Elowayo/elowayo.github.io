@@ -1,0 +1,76 @@
+import os
+import re
+import tempfile
+import unittest
+
+import build
+
+HREF = re.compile(r'(?:href|src)="(/[^"#]*)')
+
+
+def pages_in(site_dir):
+    for folder, _, files in os.walk(site_dir):
+        for name in files:
+            if name.endswith(".html"):
+                yield os.path.join(folder, name)
+
+
+def resolves_on_github_pages(site_dir, url_path):
+    target = os.path.join(site_dir, url_path.lstrip("/"))
+    if url_path.endswith("/"):
+        return os.path.isfile(os.path.join(target, "index.html"))
+    return os.path.isfile(target) or os.path.isfile(target + ".html")
+
+
+def legal_sources_present():
+    return all(
+        os.path.exists(os.path.join(build.CONTENT_DIR, name))
+        for name in ("privacy-policy.md", "terms-of-service.md")
+    )
+
+
+class UrlTest(unittest.TestCase):
+    def test_home_is_the_language_root(self):
+        self.assertEqual(build.page_url("en", "home"), "/")
+        self.assertEqual(build.page_url("ko", "home"), "/ko/")
+
+    def test_pages_have_no_extension(self):
+        self.assertEqual(build.page_url("en", "privacy"), "/privacy")
+        self.assertEqual(build.page_url("ko", "terms"), "/ko/terms")
+
+
+@unittest.skipUnless(legal_sources_present(), "content/*.md not copied in; see README")
+class BuiltSiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp_dir = tempfile.TemporaryDirectory()
+        cls.site_dir = cls.temp_dir.name
+        build.build(cls.site_dir)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp_dir.cleanup()
+
+    def internal_links(self):
+        for page in pages_in(self.site_dir):
+            with open(page, encoding="utf-8") as f:
+                for url_path in HREF.findall(f.read()):
+                    yield os.path.relpath(page, self.site_dir), url_path
+
+    def test_page_links_carry_no_html_extension(self):
+        for page, url_path in self.internal_links():
+            with self.subTest(page=page, link=url_path):
+                self.assertFalse(url_path.endswith(".html"))
+
+    def test_every_internal_link_resolves(self):
+        for page, url_path in self.internal_links():
+            with self.subTest(page=page, link=url_path):
+                self.assertTrue(resolves_on_github_pages(self.site_dir, url_path))
+
+    def test_shipped_app_addresses_still_exist(self):
+        for name in ("index.html", "privacy.html", "terms.html"):
+            self.assertTrue(os.path.isfile(os.path.join(self.site_dir, name)))
+
+
+if __name__ == "__main__":
+    unittest.main()

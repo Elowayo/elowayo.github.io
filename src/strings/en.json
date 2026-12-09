@@ -1,0 +1,60 @@
+{
+  "name": "English",
+  "skip": "Skip to content",
+  "nav_label": "Primary",
+  "footer_label": "Footer",
+  "switch_label": "Language",
+  "on_this_page": "On this page",
+  "updated": "Last updated {}",
+  "nav": {"home": "Home", "privacy": "Privacy", "terms": "Terms"},
+  "footer": {"home": "Home", "privacy": "Privacy Policy", "terms": "Terms of Service"},
+  "pages": {
+    "home": {
+      "title": "Elowa — your skin's before and after, at a glance",
+      "desc": "A one-minute daily check-in to compare yesterday with today, and last month with now. Your photos stay on your phone.",
+      "hero": {
+        "eyebrow": "Skin progress journal",
+        "heading": "Your skin's before&nbsp;and&nbsp;after, at&nbsp;a&nbsp;glance",
+        "lede": "A one-minute daily check-in lets you compare yesterday with today, and last month with now.",
+        "privacy_link": "Where are my photos stored?"
+      },
+      "how": {
+        "title": "One minute, three photos, done",
+        "intro": "It's easy. Follow the on-screen guides and every photo lines up the same way, so you can compare even small changes.",
+        "steps": [
+          {"title": "Line up", "body": "On-screen guides hold your angle, distance, and framing steady. Elowa reads the live preview for brightness and colour temperature, and your phone's motion sensors for tilt, so it can tell you when the light or the angle has drifted since last time."},
+          {"title": "Three poses", "body": "Front, left, right. It takes about a minute. Add a note if the day is worth remembering — a new product, a flare-up, a bad night's sleep."},
+          {"title": "Spot what changed", "body": "See what the mirror misses. Pick any two days and slide between them, or set them side by side — even small differences jump out."}
+        ]
+      },
+      "privacy": {
+        "title": "Your photos stay on your phone",
+        "intro": "Rest easy: Elowa never uploads your photos. Privacy isn't something you switch on — it's how Elowa works.",
+        "pledges": [
+          {"title": "Photos stay on your device", "body": "Check-in photos and notes are saved only on your phone and never sent to Elowa."},
+          {"title": "Processing happens on your phone", "body": "Lighting and angle checks, and the optional reframing assist, all run on-device. Nothing from them is transmitted."},
+          {"title": "Only your account and consent record", "body": "Your name, email, and the record of the terms you agreed to. Photos, notes, and skin concerns stay on your phone."},
+          {"title": "Measurement you opt into", "body": "Off by default; turn it on only if you want to. When it's on, we collect only the minimal usage data needed to improve the app — never your photos, notes, or skin concerns. Every feature works the same with it off."}
+        ]
+      },
+      "disclaimer": {
+        "lead": "Elowa is a tracking tool, not a medical device.",
+        "body": "It does not diagnose, treat, cure, or prevent any disease or skin condition, and nothing in the app is medical or dermatological advice. If you have a concern about your skin, a mole, or a lesion, see a licensed dermatologist or physician."
+      }
+    },
+    "privacy": {
+      "src": "privacy-policy.md",
+      "title": "Privacy Policy — Elowa",
+      "heading": "Privacy Policy",
+      "desc": "How Elowa handles your information and protects your privacy.",
+      "intro": "How Elowa handles your information and protects your privacy."
+    },
+    "terms": {
+      "src": "terms-of-service.md",
+      "title": "Terms of Service — Elowa",
+      "heading": "Terms of Service",
+      "desc": "The agreement between you and Elowa covering your use of the Elowa mobile app.",
+      "intro": "The agreement between you and Elowa covering your use of the app."
+    }
+  }
+}
