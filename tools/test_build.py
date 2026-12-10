@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import tempfile
@@ -10,6 +11,7 @@ SITEMAP_NAMESPACES = {
     "sitemap": "http://www.sitemaps.org/schemas/sitemap/0.9",
     "xhtml": "http://www.w3.org/1999/xhtml",
 }
+JSON_LD_SCRIPT = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 HREF = re.compile(r'(?:href|src)="(/[^"#]*)')
 
 
@@ -101,6 +103,45 @@ class BuiltSiteTest(unittest.TestCase):
             alternates = entry.findall("xhtml:link", SITEMAP_NAMESPACES)
             with self.subTest(loc=entry.findtext("sitemap:loc", namespaces=SITEMAP_NAMESPACES)):
                 self.assertEqual({link.get("hreflang") for link in alternates}, expected_hreflangs)
+
+    def structured_data_nodes(self, lang, page):
+        path = os.path.join(self.site_dir, build.language_dir(lang), page.output_file)
+        with open(path, encoding="utf-8") as f:
+            scripts = JSON_LD_SCRIPT.findall(f.read())
+        self.assertEqual(len(scripts), 1)
+        graph = json.loads(scripts[0])
+        self.assertEqual(graph["@context"], "https://schema.org")
+        return {node["@type"]: node for node in graph["@graph"]}
+
+    def test_every_page_describes_the_organization(self):
+        for lang in build.published_languages(build.load_site_config()):
+            for page in build.PAGES:
+                with self.subTest(lang=lang, page=page.key):
+                    organization = self.structured_data_nodes(lang, page)["Organization"]
+                    self.assertEqual(organization["url"], f"{build.SITE_URL}/")
+                    self.assertTrue(resolves_on_github_pages(self.site_dir, organization["logo"].removeprefix(build.SITE_URL)))
+
+    def test_app_pages_describe_their_app_in_the_page_language(self):
+        for lang in build.published_languages(build.load_site_config()):
+            strings = build.load_strings(lang)
+            for page in build.PAGES:
+                with self.subTest(lang=lang, page=page.key):
+                    nodes = self.structured_data_nodes(lang, page)
+                    app = nodes.get("SoftwareApplication")
+                    if page.app_listing is None:
+                        self.assertIsNone(app)
+                        continue
+                    self.assertIsNotNone(app, "app page has no SoftwareApplication")
+                    page_url = build.absolute_url(lang, page.key)
+                    app_strings = strings["pages"][page.key]["app"]
+                    self.assertEqual(app["@id"], f"{page_url}#app")
+                    self.assertEqual(app["url"], page_url)
+                    self.assertEqual(app["name"], app_strings["name"])
+                    self.assertEqual(app["description"], app_strings["description"])
+                    self.assertEqual(app["inLanguage"], lang)
+                    self.assertEqual(app["applicationCategory"], page.app_listing.category)
+                    self.assertEqual(app["operatingSystem"], page.app_listing.operating_system_list)
+                    self.assertEqual(app["publisher"]["@id"], nodes["Organization"]["@id"])
 
     def test_robots_points_to_sitemap(self):
         with open(os.path.join(self.site_dir, build.ROBOTS_FILE), encoding="utf-8") as f:

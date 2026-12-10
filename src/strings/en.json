@@ -246,6 +246,10 @@
         "heading": "Your next great result deserves to be seen.",
         "body": "See how Elowa fits your business in a 20-minute demo.",
         "question": "Just have a question? Email us at"
+      },
+      "app": {
+        "name": "Elowa for Business",
+        "description": "An app for clinics and spas to capture, compare and share client before-and-after photos, side by side or with a slider."
       }
     },
     "patients": {
@@ -332,6 +336,10 @@
           "A few treatments in, it's hard to remember where you started.",
           "Changes come slowly, so the mirror looks the same every day."
         ]
+      },
+      "app": {
+        "name": "Elowa",
+        "description": "A skin progress tracker: a one-minute check-in to compare skin photos over time. Your photos stay on your phone."
       }
     },
     "privacy": {

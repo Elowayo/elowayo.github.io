@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 {% block page_styles %}{% endblock %}
 {% include "partials/alternates.html" %}
+<script type="application/ld+json">
+{{ structured_data }}
+</script>
 {% block page_scripts %}{% endblock %}
 </head>
 <body>

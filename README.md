@@ -15,6 +15,7 @@ src/root/                    sitemap.xml and robots.txt, written to the site roo
 src/strings/<lang>.json      every word on the pages, per language
 tools/build.py               renders src/ into _site/
 tools/md2html.py             the tiny markdown converter for the legal pages
+tools/structured_data.py     the schema.org JSON-LD each page carries
 tools/serve.py               local preview that serves /privacy like Pages does
 assets/css/site.css          palette, type, header, footer and shared parts
 assets/css/clinics.css       home page sections
@@ -53,7 +54,17 @@ that go to the same page in the other language. There is no automatic
 redirect by browser language. `/sitemap.xml` lists every page in every
 published language with the same `hreflang` alternates (x-default is
 English), and `/robots.txt` allows all crawlers and points to it; adding a
-page to `PAGES` adds it to the sitemap. The usage-measurement section has the id `5a-usage-measurement` in
+page to `PAGES` adds it to the sitemap.
+
+Every page carries schema.org JSON-LD in its `<head>`: the Organization, plus,
+on a page whose `Page(...)` has an `app_listing`, a SoftwareApplication named
+and described by that page's `app` strings (the build stops if they are
+missing). The `app_listing` sets the app's category and operating systems:
+Elowa for Business is iOS only, the patient app iOS and Android. There is no
+FAQPage: the site has no FAQ, and Google only accepts FAQ markup that matches
+one on the page.
+
+The usage-measurement section has the id `5a-usage-measurement` in
 both languages (the app links `terms.html#5a-usage-measurement`); other
 heading ids come from the heading text.
 

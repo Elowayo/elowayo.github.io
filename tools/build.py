@@ -20,12 +20,20 @@ import re
 import shutil
 import sys
 from dataclasses import dataclass
+from typing import Optional
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS_DIR)
 from md2html import convert  # noqa: E402
+from structured_data import (  # noqa: E402
+    AppListing,
+    PageAddress,
+    SiteIdentity,
+    build_page_graph,
+    encode_for_script_element,
+)
 
 ROOT = os.path.dirname(TOOLS_DIR)
 CONTENT_DIR = os.path.join(ROOT, "content")
@@ -36,6 +44,7 @@ OUT = os.path.join(ROOT, "_site")
 SITE_URL = "https://www.elowa.ca"
 DEFAULT_LANG = "en"
 CONTACT_EMAIL = "hello.elowa@gmail.com"
+SITE_IDENTITY = SiteIdentity(SITE_URL, CONTACT_EMAIL)
 SITEMAP_FILE = "sitemap.xml"
 ROBOTS_FILE = "robots.txt"
 UPDATED_LINE = re.compile(r"^\*\*(?:Last updated|최종 수정일):\*\*\s*(.*)$", re.M)
@@ -54,11 +63,12 @@ class Page:
     output_file: str
     template: str
     is_legal: bool = False
+    app_listing: Optional[AppListing] = None
 
 
 PAGES = [
-    Page("home", "index.html", "pages/home.html"),
-    Page("patients", "patients.html", "pages/patients.html"),
+    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",))),
+    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android"))),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
 ]
@@ -160,8 +170,21 @@ def create_environment(strings_by_lang, endpoints):
     return env
 
 
+def render_structured_data(lang, page, page_strings):
+    address = PageAddress(absolute_url(lang, page.key), lang)
+    graph = build_page_graph(SITE_IDENTITY, page.app_listing, page_strings, address)
+    return encode_for_script_element(graph)
+
+
 def render_page(env, lang, strings, page):
-    context = {"lang": lang, "page": page.key, "t": strings, "meta": strings["pages"][page.key]}
+    page_strings = strings["pages"][page.key]
+    context = {
+        "lang": lang,
+        "page": page.key,
+        "t": strings,
+        "meta": page_strings,
+        "structured_data": render_structured_data(lang, page, page_strings),
+    }
     if page.is_legal:
         context.update(legal_context(lang, strings, page.key))
     return env.get_template(page.template).render(context)
