@@ -20,12 +20,14 @@ import re
 import shutil
 import sys
 from dataclasses import dataclass
+from typing import Optional
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS_DIR)
 from md2html import convert  # noqa: E402
+from structured_data import AppListing, SiteIdentity, page_graph, to_script_json  # noqa: E402
 
 ROOT = os.path.dirname(TOOLS_DIR)
 CONTENT_DIR = os.path.join(ROOT, "content")
@@ -54,11 +56,12 @@ class Page:
     output_file: str
     template: str
     is_legal: bool = False
+    app_listing: Optional[AppListing] = None
 
 
 PAGES = [
-    Page("home", "index.html", "pages/home.html"),
-    Page("patients", "patients.html", "pages/patients.html"),
+    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication")),
+    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication")),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
 ]
@@ -160,8 +163,21 @@ def create_environment(strings_by_lang, endpoints):
     return env
 
 
+def structured_data(lang, page, page_strings):
+    identity = SiteIdentity(SITE_URL, CONTACT_EMAIL)
+    graph = page_graph(identity, page.app_listing, page_strings, absolute_url(lang, page.key), lang)
+    return to_script_json(graph)
+
+
 def render_page(env, lang, strings, page):
-    context = {"lang": lang, "page": page.key, "t": strings, "meta": strings["pages"][page.key]}
+    page_strings = strings["pages"][page.key]
+    context = {
+        "lang": lang,
+        "page": page.key,
+        "t": strings,
+        "meta": page_strings,
+        "structured_data": structured_data(lang, page, page_strings),
+    }
     if page.is_legal:
         context.update(legal_context(lang, strings, page.key))
     return env.get_template(page.template).render(context)
