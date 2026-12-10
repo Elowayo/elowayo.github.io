@@ -1,5 +1,23 @@
 /* Elowa — Calm Evidence. Blush & Mulberry palette (docs/BRAND.md §3). */
 
+/* Served from this site rather than Google Fonts so visitors' browsers contact no third party; see assets/fonts/README.md. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-latin.woff2") format("woff2-variations"),
+       url("../fonts/Fraunces-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-latin.woff2") format("woff2-variations"),
+       url("../fonts/Inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Colour roles keep the names in the app's docs/BRAND.md §3, so the site and app share one vocabulary. */
   --primary: #722164;
