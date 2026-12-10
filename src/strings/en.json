@@ -52,7 +52,7 @@
       "email_label": "Email",
       "email_placeholder": "you@email.com",
       "submit": "Join the waitlist",
-      "success": "You're on the list. We'll email you once when the app launches.",
+      "success": "You're on the list. We'll email you once the app launches.",
       "notice": "We use your email only to tell you when the app is available, then delete it, or sooner if you ask. Joining is optional."
     },
     "privacy_link": "Privacy Policy, section 12"
@@ -268,7 +268,7 @@
         "eyebrow": "Skin progress journal",
         "heading": "See the changes you can't spot in the mirror.",
         "lede": "Skin changes slowly. A minute at a time, watch your progress add up.",
-        "note": "We'll email you once when the app launches.",
+        "note": "We'll email you once the app launches.",
         "privacy_link": "Where are my photos stored?"
       },
       "how": {
