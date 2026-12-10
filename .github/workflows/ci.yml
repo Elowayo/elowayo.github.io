@@ -1,0 +1,59 @@
+name: CI
+
+# Runs the tests and the build on pull requests. Never deploys.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.9"
+
+jobs:
+  test:
+    # Python 3.9 builds exist only up to Ubuntu 24.04; ubuntu-latest is newer.
+    runs-on: ubuntu-24.04
+    env:
+      # Secrets are withheld from fork and Dependabot PRs. Without the legal
+      # documents BuiltSiteTest skips itself and build.py cannot run, so those
+      # steps are skipped instead of failing on a checkout error.
+      HAS_APP_REPO_TOKEN: ${{ secrets.APP_REPO_TOKEN != '' }}
+    steps:
+      - name: Check out site
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Check out legal documents
+        if: env.HAS_APP_REPO_TOKEN == 'true'
+        uses: ./.github/actions/legal-docs
+        with:
+          token: ${{ secrets.APP_REPO_TOKEN }}
+
+      - name: Note skipped legal documents
+        if: env.HAS_APP_REPO_TOKEN != 'true'
+        run: |
+          echo "::notice::APP_REPO_TOKEN is not available to this run (fork or Dependabot PR). Built-site tests and the build are skipped."
+          echo "Legal documents not available: built-site tests and the build were skipped." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install build dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --quiet -r requirements.txt
+
+      - name: Test
+        run: .venv/bin/python -m unittest discover -s tools
+
+      - name: Build
+        if: env.HAS_APP_REPO_TOKEN == 'true'
+        run: .venv/bin/python tools/build.py

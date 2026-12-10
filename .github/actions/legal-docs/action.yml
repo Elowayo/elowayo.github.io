@@ -1,0 +1,40 @@
+name: Check out legal documents
+description: >
+  Sparse-checks out the four legal markdown files from Elowayo/Elowa main and
+  copies them into content/, where tools/build.py reads them.
+
+inputs:
+  token:
+    description: Token with read access to Elowayo/Elowa (the APP_REPO_TOKEN secret).
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check out legal documents from the app repo
+      uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      with:
+        repository: Elowayo/Elowa
+        ref: main
+        token: ${{ inputs.token }}
+        path: app
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /Terms of Service.md
+          /Privacy Policy.md
+          /Terms of Service.ko.md
+          /Privacy Policy.ko.md
+
+    - name: Copy documents into content/
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p content
+        cp "app/Terms of Service.md" content/terms-of-service.md
+        cp "app/Privacy Policy.md"   content/privacy-policy.md
+        # Korean drafts may not exist on main yet. build.py fails only if a
+        # language listed in site.json is missing its documents.
+        if [ -f "app/Terms of Service.ko.md" ]; then cp "app/Terms of Service.ko.md" content/terms-of-service.ko.md; fi
+        if [ -f "app/Privacy Policy.ko.md" ];   then cp "app/Privacy Policy.ko.md"   content/privacy-policy.ko.md; fi
+        echo "App repo commit: $(git -C app rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
