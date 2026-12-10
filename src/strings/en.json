@@ -44,15 +44,18 @@
       "message_label": "Anything we should know?",
       "optional": "(optional)",
       "submit": "Book a demo",
-      "success": "Thanks! We'll email you within 2–3 business days to find a time."
+      "success": "Thanks! We'll email you within 2–3 business days to find a time.",
+      "notice": "We use your name, work email, business name and message only to answer your request and arrange the demo, and delete them once any follow-up has ended."
     },
     "waitlist": {
       "aria": "Join the Elowa app waitlist",
       "email_label": "Email",
       "email_placeholder": "you@email.com",
       "submit": "Join the waitlist",
-      "success": "You're on the list. We'll email you once when the app launches."
-    }
+      "success": "You're on the list. We'll email you once when the app launches.",
+      "notice": "We use your email only to tell you when the app is available, then delete it, or sooner if you ask. Joining is optional."
+    },
+    "privacy_link": "Privacy Policy, section 12"
   },
   "pages": {
     "home": {

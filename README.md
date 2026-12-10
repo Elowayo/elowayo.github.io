@@ -141,6 +141,12 @@ says it isn't connected yet instead of sending. Each form sends a hidden
 `form` and `language` field, plus a `_gotcha` field that only bots fill in.
 The Privacy Policy must name the form service before an endpoint goes live.
 
+Under each form a short notice (`forms.<form>.notice` in the strings) says
+what is collected, why and for how long, and links to Privacy Policy §12
+(`/privacy#12-website`). That id is fixed in `STABLE_IDS` in
+`tools/build.py`; keep the notice in step with §12.1, §12.4 and §12.5, and
+update `STABLE_IDS` if the §12 heading changes.
+
 ## Photos
 
 Every face on the two pages is a placeholder: an element with the class

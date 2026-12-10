@@ -21,6 +21,7 @@
   <input type="hidden" name="form" value="demo">
   <input type="hidden" name="language" value="{{ lang }}">
   {% include "partials/form-trap.html" %}
+  {% include "partials/form-notice.html" %}
   <button class="btn btn--primary btn--large" type="submit">{{ form.submit }}</button>
   <p class="demo-form__status" data-form-status aria-live="polite"></p>
 </form>

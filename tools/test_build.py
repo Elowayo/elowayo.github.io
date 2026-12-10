@@ -105,9 +105,7 @@ class BuiltSiteTest(unittest.TestCase):
                 self.assertEqual({link.get("hreflang") for link in alternates}, expected_hreflangs)
 
     def structured_data_nodes(self, lang, page):
-        path = os.path.join(self.site_dir, build.language_dir(lang), page.output_file)
-        with open(path, encoding="utf-8") as f:
-            scripts = JSON_LD_SCRIPT.findall(f.read())
+        scripts = JSON_LD_SCRIPT.findall(self.read_built_page(lang, page))
         self.assertEqual(len(scripts), 1)
         graph = json.loads(scripts[0])
         self.assertEqual(graph["@context"], "https://schema.org")
@@ -142,6 +140,21 @@ class BuiltSiteTest(unittest.TestCase):
                     self.assertEqual(app["applicationCategory"], page.app_listing.category)
                     self.assertEqual(app["operatingSystem"], page.app_listing.operating_system_list)
                     self.assertEqual(app["publisher"]["@id"], nodes["Organization"]["@id"])
+
+    def read_built_page(self, lang, page):
+        path = os.path.join(self.site_dir, build.language_dir(lang), page.output_file)
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_every_form_links_the_privacy_website_section(self):
+        privacy_page = next(page for page in build.PAGES if page.key == "privacy")
+        for lang in build.published_languages(build.load_site_config()):
+            privacy_link = f'href="{build.page_url(lang, "privacy")}#{build.PRIVACY_WEBSITE_SECTION_ID}"'
+            self.assertIn(f'id="{build.PRIVACY_WEBSITE_SECTION_ID}"', self.read_built_page(lang, privacy_page))
+            for page in build.PAGES:
+                html = self.read_built_page(lang, page)
+                with self.subTest(lang=lang, page=page.key):
+                    self.assertEqual(html.count("<form"), html.count(privacy_link))
 
     def test_robots_points_to_sitemap(self):
         with open(os.path.join(self.site_dir, build.ROBOTS_FILE), encoding="utf-8") as f:
