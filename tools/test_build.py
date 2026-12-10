@@ -46,6 +46,18 @@ class UrlTest(unittest.TestCase):
         self.assertEqual(build.page_url("ko", "terms"), "/ko/terms")
 
 
+class SearchSnippetTest(unittest.TestCase):
+    MAX_TITLE_LENGTH = 60
+    MAX_DESCRIPTION_LENGTH = 155
+
+    def test_titles_and_descriptions_fit_search_results(self):
+        for lang in build.published_languages(build.load_site_config()):
+            for page_key, page_strings in build.load_strings(lang)["pages"].items():
+                with self.subTest(lang=lang, page=page_key):
+                    self.assertLessEqual(len(page_strings["title"]), self.MAX_TITLE_LENGTH)
+                    self.assertLessEqual(len(page_strings["desc"]), self.MAX_DESCRIPTION_LENGTH)
+
+
 @unittest.skipUnless(legal_sources_present(), "content/*.md not copied in; see README")
 class BuiltSiteTest(unittest.TestCase):
     @classmethod
@@ -155,6 +167,28 @@ class BuiltSiteTest(unittest.TestCase):
                 html = self.read_built_page(lang, page)
                 with self.subTest(lang=lang, page=page.key):
                     self.assertEqual(html.count("<form"), html.count(privacy_link))
+
+    def meta_content(self, html, attribute, name):
+        match = re.search(rf'<meta {attribute}="{re.escape(name)}" content="([^"]*)">', html)
+        self.assertIsNotNone(match, f"no {name} meta tag")
+        return match.group(1)
+
+    def test_every_page_shares_an_image_that_exists(self):
+        for lang in build.published_languages(build.load_site_config()):
+            for page in build.PAGES:
+                html = self.read_built_page(lang, page)
+                with self.subTest(lang=lang, page=page.key):
+                    image_url = self.meta_content(html, "property", "og:image")
+                    self.assertTrue(resolves_on_github_pages(self.site_dir, image_url.removeprefix(build.SITE_URL)))
+                    self.assertTrue(self.meta_content(html, "property", "og:image:alt"))
+                    self.assertEqual(self.meta_content(html, "name", "twitter:card"), "summary_large_image")
+
+    def test_app_pages_share_their_own_image_per_language(self):
+        for lang in build.published_languages(build.load_site_config()):
+            for page in build.PAGES:
+                image_url = self.meta_content(self.read_built_page(lang, page), "property", "og:image")
+                with self.subTest(lang=lang, page=page.key):
+                    self.assertEqual(image_url.endswith(build.DEFAULT_SHARE_IMAGE), not page.has_own_share_image)
 
     def test_robots_points_to_sitemap(self):
         with open(os.path.join(self.site_dir, build.ROBOTS_FILE), encoding="utf-8") as f:

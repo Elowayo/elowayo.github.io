@@ -9,7 +9,17 @@
 <meta property="og:title" content="{{ meta.title }}">
 <meta property="og:description" content="{{ meta.desc }}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Elowa">
 <meta property="og:url" content="{{ absolute_url(lang, page) }}">
+<meta property="og:locale" content="{{ share.locale }}">
+{% for language in languages if language.code != lang %}
+<meta property="og:locale:alternate" content="{{ language.open_graph_locale }}">
+{% endfor %}
+<meta property="og:image" content="{{ share.image_url }}">
+<meta property="og:image:width" content="{{ share.image_width }}">
+<meta property="og:image:height" content="{{ share.image_height }}">
+<meta property="og:image:alt" content="{{ share.image_alt }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{{ absolute_url(lang, page) }}">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
