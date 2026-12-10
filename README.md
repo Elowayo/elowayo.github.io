@@ -26,6 +26,8 @@ assets/js/toc.js             the legal-page contents list
 assets/img/logo.svg          the "Profile & Glow" mark
 content/                     legal markdown, copied in at build time (not committed)
 .github/workflows/deploy.yml build + deploy to Pages
+.github/workflows/ci.yml     tests + build on pull requests (no deploy)
+.github/actions/legal-docs/  legal-document checkout shared by both workflows
 ```
 
 To change markup, edit `src/`; to change wording, edit `src/strings/`. To add
@@ -78,14 +80,21 @@ The source of truth is the private app repo, `Elowayo/Elowa`, on `main`:
 | `Privacy Policy.ko.md` | `content/privacy-policy.ko.md` |
 
 `.github/workflows/deploy.yml` checks out those four files, copies them into
-`content/`, installs `requirements.txt`, runs the tests and `tools/build.py`, and deploys `_site/` to Pages. It
-runs when:
+`content/`, installs `requirements.txt`, runs the tests and `tools/build.py`, and deploys `_site/` to Pages. The
+checkout and copy live in `.github/actions/legal-docs/`. It runs when:
 
 - something is pushed to `main` here,
 - it is started by hand (Actions → Deploy site → Run workflow),
 - the app repo sends a `legal-docs-updated` `repository_dispatch`. The app
   repo's `.github/workflows/legal-docs-dispatch.yml` does that whenever one of
   the four files changes on its `main`.
+
+`.github/workflows/ci.yml` (the **CI** check) runs the same checkout, tests
+and build on every pull request to `main`, and never deploys. Both workflows
+pin Python 3.9 to match local development, so syntax newer than 3.9 fails in
+CI instead of only on a developer's machine. Pull requests from forks and
+Dependabot get no secrets: CI then skips the legal checkout, the built-site
+tests and the build, runs the remaining tests, and leaves a notice saying so.
 
 Generated HTML and the copied markdown are not committed: the workflow
 rebuilds them on every deploy, so a committed copy could only go stale.

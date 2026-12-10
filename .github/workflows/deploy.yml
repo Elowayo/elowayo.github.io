@@ -15,6 +15,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  PYTHON_VERSION: "3.9"
+
 # One deployment at a time; a newer run replaces a queued one, but an
 # in-progress deployment is allowed to finish.
 concurrency:
@@ -23,41 +26,25 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 builds exist only up to Ubuntu 24.04; ubuntu-latest is newer.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out site
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
-      - name: Check out legal documents from the app repo
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Check out legal documents
+        uses: ./.github/actions/legal-docs
         with:
-          repository: Elowayo/Elowa
-          ref: main
           token: ${{ secrets.APP_REPO_TOKEN }}
-          path: app
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /Terms of Service.md
-            /Privacy Policy.md
-            /Terms of Service.ko.md
-            /Privacy Policy.ko.md
 
-      - name: Copy documents into content/
-        run: |
-          set -euo pipefail
-          mkdir -p content
-          cp "app/Terms of Service.md" content/terms-of-service.md
-          cp "app/Privacy Policy.md"   content/privacy-policy.md
-          # Korean drafts may not exist on main yet. build.py fails only if a
-          # language listed in site.json is missing its documents.
-          if [ -f "app/Terms of Service.ko.md" ]; then cp "app/Terms of Service.ko.md" content/terms-of-service.ko.md; fi
-          if [ -f "app/Privacy Policy.ko.md" ];   then cp "app/Privacy Policy.ko.md"   content/privacy-policy.ko.md; fi
-          echo "App repo commit: $(git -C app rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install build dependencies
         run: |
-          python3 -m venv .venv
+          python -m venv .venv
           .venv/bin/pip install --quiet -r requirements.txt
 
       - name: Test

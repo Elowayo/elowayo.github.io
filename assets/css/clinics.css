@@ -74,10 +74,12 @@
   flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--neutral-chip); color: var(--neutral-icon);
   display: flex; align-items: center; justify-content: center;
 }
+.usual-steps__text { min-width: 0; }
 .usual-steps__link { height: 14px; margin-left: 19px; border-left: 2px dashed var(--neutral-outline); }
 .strike {
   background-image: linear-gradient(var(--neutral-ink), var(--neutral-ink)); background-repeat: no-repeat;
   background-position: 0 55%; background-size: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
 .elowa-steps { gap: 16px; }

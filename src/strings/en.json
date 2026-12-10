@@ -44,7 +44,7 @@
       "message_label": "Anything we should know?",
       "optional": "(optional)",
       "submit": "Book a demo",
-      "success": "Thanks! We'll email you within one business day to find a time."
+      "success": "Thanks! We'll email you within 2–3 business days to find a time."
     },
     "waitlist": {
       "aria": "Join the Elowa app waitlist",
