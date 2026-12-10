@@ -14,6 +14,8 @@
 .waitlist__note { padding-left: 22px; font-size: var(--text-label); color: var(--on-surface-dim); }
 .closing .waitlist { margin-top: 8px; }
 .closing .waitlist__note { padding-left: 0; }
+.waitlist .form-notice { padding-left: 22px; }
+.closing .waitlist .form-notice { padding-left: 0; }
 
 .hero__visual--phone { flex-basis: 380px; align-items: flex-end; }
 
@@ -112,7 +114,7 @@
   .waitlist__row { flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
   .waitlist__row input[type="email"] { flex: 0 0 auto; width: 100%; padding: 0 20px; background: #fff; border: 1px solid var(--outline); }
   .waitlist__row .btn { width: 100%; margin-left: 0; }
-  .waitlist__note { padding-left: 0; text-align: center; }
+  .waitlist__note, .waitlist .form-notice { padding-left: 0; text-align: center; }
   .speech-bubble { max-width: 92%; font-size: var(--text-body); }
   .hero__copy .waitlist { margin-top: 12px; gap: 12px; }
   .hero__visual--phone { margin-top: 16px; }

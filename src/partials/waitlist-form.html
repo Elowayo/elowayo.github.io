@@ -9,4 +9,5 @@
     <button class="btn btn--primary" type="submit">{{ form.submit }}</button>
   </div>
   <p class="waitlist__note" data-form-status aria-live="polite">{{ note }}</p>
+  {% include "partials/form-notice.html" %}
 </form>

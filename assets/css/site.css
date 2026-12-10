@@ -418,6 +418,8 @@ a:hover { color: var(--primary-hover); }
 .closing__note a { font-weight: 600; }
 
 .form-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-notice { font-size: var(--text-label); line-height: 1.5; color: var(--on-surface-dim); }
+.form-notice a { white-space: nowrap; }
 [data-form-status][data-state="success"] { color: var(--primary); font-weight: 600; }
 [data-form-status][data-state="error"] { color: var(--error); font-weight: 600; }
 

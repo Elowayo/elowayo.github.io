@@ -47,13 +47,17 @@ CONTACT_EMAIL = "hello.elowa@gmail.com"
 SITE_IDENTITY = SiteIdentity(SITE_URL, CONTACT_EMAIL)
 SITEMAP_FILE = "sitemap.xml"
 ROBOTS_FILE = "robots.txt"
+PRIVACY_WEBSITE_SECTION_ID = "12-website"
 UPDATED_LINE = re.compile(r"^\*\*(?:Last updated|최종 수정일):\*\*\s*(.*)$", re.M)
 
 # Heading -> id overrides so anchors are the same in every language.
-# The app links terms.html#5a-usage-measurement.
+# The app links terms.html#5a-usage-measurement; the site's forms link
+# privacy#12-website.
 STABLE_IDS = {
     "5A. Usage Measurement": "5a-usage-measurement",
     "5A. 사용 데이터 수집": "5a-usage-measurement",
+    "12. Our Website": PRIVACY_WEBSITE_SECTION_ID,
+    "12. 웹사이트": PRIVACY_WEBSITE_SECTION_ID,
 }
 
 
@@ -162,6 +166,7 @@ def create_environment(strings_by_lang, endpoints):
         default_lang=DEFAULT_LANG,
         contact_email=CONTACT_EMAIL,
         form_endpoints=endpoints,
+        privacy_website_section=PRIVACY_WEBSITE_SECTION_ID,
         languages=[
             {"code": l, "name": s["name"], "short_name": s["short_name"]}
             for l, s in strings_by_lang.items()
