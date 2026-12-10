@@ -17,6 +17,8 @@ tools/build.py               renders src/ into _site/
 tools/md2html.py             the tiny markdown converter for the legal pages
 tools/structured_data.py     the schema.org JSON-LD each page carries
 tools/serve.py               local preview that serves /privacy like Pages does
+tools/render_og_images.py    renders design/og/ into the assets/img/og/ share images
+tools/render_favicon_ico.py  renders favicon.svg into favicon.ico
 assets/css/site.css          palette, type, header, footer and shared parts
 assets/css/clinics.css       home page sections
 assets/css/patients.css      patients page sections
@@ -24,6 +26,10 @@ assets/css/legal.css         privacy and terms pages
 assets/js/interactions.js    compare slider, align toggle, scroll effects, form sending
 assets/js/toc.js             the legal-page contents list
 assets/img/logo.svg          the "Profile & Glow" mark
+assets/img/favicon.svg       the mark trimmed for browser tabs (favicon.ico is its fallback)
+assets/img/elo.svg           Elo, the mascot
+assets/img/og/               Open Graph share images, one per page and language
+design/og/og-images.html     the source the share images are rendered from
 content/                     legal markdown, copied in at build time (not committed)
 .github/workflows/deploy.yml build + deploy to Pages
 .github/workflows/ci.yml     tests + build on pull requests (no deploy)
