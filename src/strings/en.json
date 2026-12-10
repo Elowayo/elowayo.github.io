@@ -233,12 +233,12 @@
       },
       "patient_app": {
         "eyebrow": "For your clients · The Elowa app",
-        "heading": "Stay with your clients between visits.",
-        "body": "Your clients can keep up with their skin at home in the Elowa app, with a quick one-minute check-in and guided photos. Progress stays top of mind until their next appointment.",
+        "heading": "Less time sending photos. More return visits.",
+        "body": "Clients can check their progress anytime in the Elowa app, and keep logging at home in about a minute. Clients who see their progress come back.",
         "soon": {
           "badge": "Coming soon",
-          "title": "Send progress straight to your clients",
-          "body": "Share session photos straight to your client's Elowa app. No more texting photos from a staff phone, and clients who can see their progress keep coming back."
+          "title": "Send session photos straight to their app",
+          "body": "Share each session's photos straight to your client's Elowa app. No more texting photos one by one or fielding resend requests."
         },
         "link": "See the personal app →"
       },
