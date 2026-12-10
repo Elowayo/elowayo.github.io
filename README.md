@@ -11,6 +11,7 @@ src/layouts/base.html        the page shell: <head>, header, footer
 src/partials/                header, footer, language switch, forms, phone preview, icons
 src/pages/                   one template per page (home, patients, legal)
 src/sections/                the sections each page is built from (clinics/, patients/)
+src/root/                    sitemap.xml and robots.txt, written to the site root
 src/strings/<lang>.json      every word on the pages, per language
 tools/build.py               renders src/ into _site/
 tools/md2html.py             the tiny markdown converter for the legal pages
@@ -47,7 +48,10 @@ canonical and `hreflang` tags. The files are still `index.html`,
 root because shipped apps link there (`terms.html#5a-usage-measurement`). Every page carries
 `<html lang>`, `hreflang` alternates, and "EN · 한국어" links in the header
 that go to the same page in the other language. There is no automatic
-redirect by browser language. The usage-measurement section has the id `5a-usage-measurement` in
+redirect by browser language. `/sitemap.xml` lists every page in every
+published language with the same `hreflang` alternates (x-default is
+English), and `/robots.txt` allows all crawlers and points to it; adding a
+page to `PAGES` adds it to the sitemap. The usage-measurement section has the id `5a-usage-measurement` in
 both languages (the app links `terms.html#5a-usage-measurement`); other
 heading ids come from the heading text.
 

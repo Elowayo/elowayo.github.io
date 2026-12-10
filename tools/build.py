@@ -36,6 +36,8 @@ OUT = os.path.join(ROOT, "_site")
 SITE_URL = "https://www.elowa.ca"
 DEFAULT_LANG = "en"
 CONTACT_EMAIL = "hello.elowa@gmail.com"
+SITEMAP_FILE = "sitemap.xml"
+ROBOTS_FILE = "robots.txt"
 UPDATED_LINE = re.compile(r"^\*\*(?:Last updated|최종 수정일):\*\*\s*(.*)$", re.M)
 
 # Heading -> id overrides so anchors are the same in every language.
@@ -173,6 +175,19 @@ def write(out_dir, lang, output_file, html):
     print("wrote", os.path.relpath(path, out_dir))
 
 
+def write_site_file(out_dir, file_name, content):
+    with open(os.path.join(out_dir, file_name), "w", encoding="utf-8") as f:
+        f.write(content)
+    print("wrote", file_name)
+
+
+def write_crawler_files(env, out_dir):
+    sitemap = env.get_template(f"root/{SITEMAP_FILE}").render(pages=[page.key for page in PAGES])
+    robots = env.get_template(f"root/{ROBOTS_FILE}").render(sitemap_url=f"{SITE_URL}/{SITEMAP_FILE}")
+    write_site_file(out_dir, SITEMAP_FILE, sitemap)
+    write_site_file(out_dir, ROBOTS_FILE, robots)
+
+
 def reset_output(out_dir):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
@@ -187,6 +202,7 @@ def build(out_dir=OUT):
     for lang, strings in strings_by_lang.items():
         for page in PAGES:
             write(out_dir, lang, page.output_file, render_page(env, lang, strings, page))
+    write_crawler_files(env, out_dir)
     print("published languages:", ", ".join(strings_by_lang))
 
 
