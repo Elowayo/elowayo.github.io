@@ -1,13 +1,17 @@
 {% extends "layouts/base.html" %}
 {% set doc = t.pages[page] %}
 
-{% block head_scripts %}
+{% block page_styles %}
+<link rel="stylesheet" href="/assets/css/legal.css">
+{% endblock %}
+
+{% block page_scripts %}
 <script src="/assets/js/toc.js" defer></script>
 {% endblock %}
 
 {% block main %}
 <div class="doc-header">
-  <div class="wrap">
+  <div class="container">
     <h1>{{ doc.heading }}</h1>
     <p class="doc-sub">{{ doc.intro }}</p>
     {% if updated %}
@@ -15,7 +19,7 @@
     {% endif %}
   </div>
 </div>
-<div class="wrap doc-layout">
+<div class="container doc-layout">
   <details class="toc" id="toc">
     <summary>{{ t.on_this_page }}</summary>
     <nav aria-label="{{ t.on_this_page }}">

@@ -1,11 +1,15 @@
+{% set cta = meta.header_cta if meta.header_cta is defined else t.header_cta %}
+{% set cta_href = ('#' if cta.page == page else url(lang, cta.page) ~ '#') ~ cta.anchor %}
 <header class="site-header">
-  <div class="wrap">
+  <div class="container site-header__inner">
     <a class="brand" href="{{ url(lang, 'home') }}">{% include "partials/mark.svg" %}<span>Elowa</span></a>
     <nav class="site-nav" aria-label="{{ t.nav_label }}">
-      {% for target in nav_pages %}
-      <a href="{{ url(lang, target) }}"{% if target == page %} aria-current="page"{% endif %}>{{ t.nav[target] }}</a>
-      {% endfor %}
+      <a href="{{ url(lang, 'home') }}"{% if page == 'home' %} aria-current="page"{% endif %}>{{ t.nav.clinics }}</a>
+      <a href="{{ url(lang, 'patients') }}"{% if page == 'patients' %} aria-current="page"{% endif %}>{{ t.nav.patients }}</a>
     </nav>
-    {% include "partials/lang-switch.html" %}
+    <div class="site-header__actions">
+      {% include "partials/lang-switch.html" %}
+      <a class="btn btn--primary btn--small{% if cta.get("hide_on_mobile") %} hide-on-mobile{% endif %}" href="{{ cta_href }}">{{ cta.label }}</a>
+    </div>
   </div>
 </header>

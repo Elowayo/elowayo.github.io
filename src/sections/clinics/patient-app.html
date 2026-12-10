@@ -1,0 +1,19 @@
+{% set a = c.patient_app %}
+<section class="section section--glow" id="app">
+  <div class="container media-split media-split--reverse">
+    <div class="media-split__visual">
+      {% include "partials/phone-preview.html" %}
+    </div>
+    <div class="media-split__copy">
+      <span class="eyebrow">{{ a.eyebrow }}</span>
+      <h2 class="title reveal">{{ a.heading }}</h2>
+      <p class="section-intro">{{ a.body }}</p>
+      <div class="coming-soon">
+        <span class="pill pill--soft pill--small">{{ a.soon.badge }}</span>
+        <h3>{{ a.soon.title }}</h3>
+        <p>{{ a.soon.body }}</p>
+      </div>
+      <a class="text-link" href="{{ url(lang, 'patients') }}">{{ a.link }}</a>
+    </div>
+  </div>
+</section>

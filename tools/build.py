@@ -4,11 +4,12 @@
 
 Page markup lives in src/ as Jinja2 templates, and the words on each page live
 in src/strings/<lang>.json. The legal pages are rendered from the markdown in
-content/. site.json lists the published languages; a language that is not
-listed is not built, and the language switcher does not offer it.
+content/. site.json lists the published languages (a language that is not
+listed is not built, and the language switcher does not offer it) and the
+addresses the demo and waitlist forms post to.
 
 English lives at the site root and every other language under /<lang>/. Pages
-are written as index.html, privacy.html and terms.html, but every link on the
+are written as index.html, patients.html, privacy.html and terms.html, but every link on the
 site uses the address without the extension (/, /privacy, /ko/terms): GitHub
 Pages serves privacy.html for /privacy. The .html addresses keep working, so
 links in shipped apps (terms.html#5a-usage-measurement) do not break.
@@ -34,6 +35,7 @@ ASSETS_DIR = os.path.join(ROOT, "assets")
 OUT = os.path.join(ROOT, "_site")
 SITE_URL = "https://www.elowa.ca"
 DEFAULT_LANG = "en"
+CONTACT_EMAIL = "hello.elowa@gmail.com"
 UPDATED_LINE = re.compile(r"^\*\*(?:Last updated|최종 수정일):\*\*\s*(.*)$", re.M)
 
 # Heading -> id overrides so anchors are the same in every language.
@@ -54,10 +56,10 @@ class Page:
 
 PAGES = [
     Page("home", "index.html", "pages/home.html"),
+    Page("patients", "patients.html", "pages/patients.html"),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
 ]
-NAV_PAGES = [page.key for page in PAGES]
 
 
 def language_dir(lang):
@@ -78,9 +80,13 @@ def load_strings(lang):
         return json.load(f)
 
 
-def published_languages():
+def load_site_config():
     with open(os.path.join(ROOT, "site.json"), encoding="utf-8") as f:
-        langs = json.load(f)["published_languages"]
+        return json.load(f)
+
+
+def published_languages(site_config):
+    langs = site_config["published_languages"]
     missing = [l for l in langs if not os.path.exists(os.path.join(STRINGS_DIR, f"{l}.json"))]
     if missing:
         sys.exit(f"site.json: no src/strings/<lang>.json for {missing}")
@@ -119,7 +125,15 @@ def legal_context(lang, strings, page_key):
     return {"body": body, "toc": toc, "updated": updated}
 
 
-def create_environment(strings_by_lang):
+def form_endpoints(site_config):
+    endpoints = site_config.get("form_endpoints", {})
+    for form_name in ("demo", "waitlist"):
+        if not endpoints.get(form_name):
+            print(f"warning: site.json has no form_endpoints.{form_name}; that form will not send")
+    return endpoints
+
+
+def create_environment(strings_by_lang, endpoints):
     # Autoescape is off on purpose: every string comes from this repo, and many
     # carry intended markup (&nbsp;, <br>, the HTML md2html produces).
     env = Environment(
@@ -134,8 +148,12 @@ def create_environment(strings_by_lang):
         url=page_url,
         absolute_url=absolute_url,
         default_lang=DEFAULT_LANG,
-        nav_pages=NAV_PAGES,
-        languages=[{"code": l, "name": s["name"]} for l, s in strings_by_lang.items()],
+        contact_email=CONTACT_EMAIL,
+        form_endpoints=endpoints,
+        languages=[
+            {"code": l, "name": s["name"], "short_name": s["short_name"]}
+            for l, s in strings_by_lang.items()
+        ],
     )
     return env
 
@@ -162,8 +180,9 @@ def reset_output(out_dir):
 
 
 def build(out_dir=OUT):
-    strings_by_lang = {lang: load_strings(lang) for lang in published_languages()}
-    env = create_environment(strings_by_lang)
+    site_config = load_site_config()
+    strings_by_lang = {lang: load_strings(lang) for lang in published_languages(site_config)}
+    env = create_environment(strings_by_lang, form_endpoints(site_config))
     reset_output(out_dir)
     for lang, strings in strings_by_lang.items():
         for page in PAGES:

@@ -1,0 +1,8 @@
+<section class="section closing" id="demo">
+  <div class="container closing__inner">
+    <h2 class="title title--large closing__title reveal">{{ c.demo.heading }}</h2>
+    <p class="closing__lede">{{ c.demo.body }}</p>
+    {% include "partials/demo-form.html" %}
+    <p class="closing__note">{{ c.demo.question }} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
+  </div>
+</section>

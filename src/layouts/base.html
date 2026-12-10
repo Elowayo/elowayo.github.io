@@ -13,9 +13,13 @@
 <link rel="canonical" href="{{ absolute_url(lang, page) }}">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+{% block page_styles %}{% endblock %}
 {% include "partials/alternates.html" %}
-{% block head_scripts %}{% endblock %}
+{% block page_scripts %}{% endblock %}
 </head>
 <body>
 <a class="skip-link" href="#main">{{ t.skip }}</a>

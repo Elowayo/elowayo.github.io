@@ -1,0 +1,18 @@
+<section class="section section--dark" id="privacy-promise">
+  <div class="container stack-xl">
+    <div class="section-head">
+      <span class="eyebrow eyebrow--on-dark">{{ p.privacy.eyebrow }}</span>
+      <h2 class="title reveal">{{ p.privacy.heading }}</h2>
+      <p class="section-intro section-intro--on-dark">{{ p.privacy.intro }}</p>
+    </div>
+    <ul class="promise-list">
+      {% for promise in p.privacy.promises %}
+      <li class="promise">
+        <h3>{{ promise.title }}</h3>
+        <p>{{ promise.body }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="text-link text-link--on-dark" href="{{ url(lang, 'privacy') }}">{{ p.privacy.policy_link }}</a>
+  </div>
+</section>

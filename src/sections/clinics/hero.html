@@ -1,0 +1,60 @@
+<section class="hero" id="top">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="eyebrow-pill">{{ c.hero.eyebrow }}</span>
+      <h1 class="display">{{ c.hero.heading }}</h1>
+      <p class="lede">{{ c.hero.lede }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--large" href="#demo">{{ c.hero.primary_cta }}</a>
+        <a class="btn btn--ghost btn--large" href="#how">{{ c.hero.secondary_cta }}</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="app-mock" role="group" aria-label="{{ c.mock.aria }}" data-compare>
+        <div class="app-mock__header">
+          <div class="app-mock__patient">
+            <span class="avatar">{{ c.mock.initials }}</span>
+            <span class="app-mock__patient-text">
+              <strong>{{ c.mock.patient }}</strong>
+              <span>{{ c.mock.patient_meta }}</span>
+            </span>
+          </div>
+          <span class="pill pill--accent">{% include "partials/icons/export.svg" %}{{ c.mock.export }}</span>
+        </div>
+        <div class="chips">
+          {% for chip in c.mock.treatments %}
+          <span class="chip{% if loop.index == 2 %} chip--active{% endif %}">{{ chip }}</span>
+          {% endfor %}
+        </div>
+        <div class="compare">
+          <div class="compare__slider" data-compare-view="slider">
+            <div class="photo photo--s5"></div>
+            <div class="photo photo--s1 compare__before"></div>
+            <span class="glass-label glass-label--left">{{ c.mock.before }}</span>
+            <span class="glass-label glass-label--right">{{ c.mock.after }}</span>
+            <div class="compare__line" aria-hidden="true"></div>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ c.mock.drag_label }}" data-compare-range>
+            <div class="compare__handle" aria-hidden="true">{% include "partials/icons/arrows.svg" %}</div>
+            <span class="compare__hint">{{ c.mock.drag_hint }}</span>
+          </div>
+          <div class="compare__side" data-compare-view="side" hidden>
+            <div class="photo photo--s1"><span class="glass-label glass-label--left">{{ c.mock.before }}</span></div>
+            <div class="photo photo--s5"><span class="glass-label glass-label--right">{{ c.mock.after }}</span></div>
+          </div>
+        </div>
+        <div class="app-mock__footer">
+          <div class="segmented" role="group" aria-label="{{ c.mock.mode_label }}">
+            <button type="button" aria-pressed="false" data-compare-mode="side">{{ c.mock.side_by_side }}</button>
+            <button type="button" aria-pressed="true" data-compare-mode="slider">{{ c.mock.slider }}</button>
+          </div>
+          <div class="thumbs" aria-hidden="true">
+            <div class="photo photo--s1"></div>
+            <div class="photo photo--s3"></div>
+            <div class="photo photo--s5 is-selected"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

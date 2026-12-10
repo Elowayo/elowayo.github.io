@@ -1,0 +1,26 @@
+{% set form = t.forms.demo %}
+<form class="demo-form" id="demo-form" method="post"{% if form_endpoints.demo %} action="{{ form_endpoints.demo }}"{% endif %} aria-label="{{ form.aria }}" data-form data-msg-sending="{{ t.forms.sending }}" data-msg-error="{{ t.forms.error }}" data-msg-not-connected="{{ t.forms.not_connected }}" data-msg-success="{{ form.success }}">
+  <div class="demo-form__fields">
+    <div class="field">
+      <label for="demo-name">{{ form.name_label }}</label>
+      <input id="demo-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="demo-email">{{ form.email_label }}</label>
+      <input id="demo-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field field--wide">
+      <label for="demo-clinic">{{ form.clinic_label }}</label>
+      <input id="demo-clinic" name="clinic" type="text" autocomplete="organization" required>
+    </div>
+    <div class="field field--wide">
+      <label for="demo-message">{{ form.message_label }} <span class="field__optional">{{ form.optional }}</span></label>
+      <textarea id="demo-message" name="message" rows="3"></textarea>
+    </div>
+  </div>
+  <input type="hidden" name="form" value="demo">
+  <input type="hidden" name="language" value="{{ lang }}">
+  {% include "partials/form-trap.html" %}
+  <button class="btn btn--primary btn--large" type="submit">{{ form.submit }}</button>
+  <p class="demo-form__status" data-form-status aria-live="polite"></p>
+</form>

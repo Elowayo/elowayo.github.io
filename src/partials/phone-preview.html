@@ -1,0 +1,27 @@
+<div class="phone" role="img" aria-label="{{ t.phone.aria }}">
+  <div class="phone__notch" aria-hidden="true"></div>
+  <div class="phone__heading">
+    <span class="phone__greeting">{{ t.phone.greeting }}</span>
+    <span class="phone__title">{{ t.phone.title }}</span>
+  </div>
+  <div class="phone-compare">
+    <div class="phone-compare__slider">
+      <div class="photo photo--s3"></div>
+      <div class="photo photo--s5 phone-compare__after"></div>
+      <div class="phone-compare__handle"><span>{% include "partials/icons/arrows.svg" %}</span></div>
+      <span class="chip-label chip-label--left">{{ t.phone.last_month }}</span>
+      <span class="chip-label chip-label--right chip-label--accent">{{ t.phone.today }}</span>
+    </div>
+    <div class="phone-compare__side">
+      <div class="photo photo--s3"><span class="chip-label chip-label--left">{{ t.phone.last_month }}</span></div>
+      <div class="photo photo--s5"><span class="chip-label chip-label--right chip-label--accent">{{ t.phone.today }}</span></div>
+    </div>
+  </div>
+  <div class="phone-tabs">
+    <span class="phone-tabs__thumb"></span>
+    <span class="phone-tabs__tab phone-tabs__tab--slider">{{ t.phone.slider }}</span>
+    <span class="phone-tabs__tab phone-tabs__tab--side">{{ t.phone.side_by_side }}</span>
+  </div>
+  <div class="phone__button">{{ t.phone.start }}</div>
+  <div class="phone__home-bar" aria-hidden="true"></div>
+</div>

@@ -1,17 +1,12 @@
 {% if languages | length > 1 %}
-<nav class="lang-switch" aria-label="{{ t.switch_label }}">
-  <details class="lang-menu" id="lang-menu">
-    <summary><span class="sr-only">{{ t.switch_label }}: </span>{{ t.name }}</summary>
-    <ul>
-      {% for other in languages %}
-      {% if other.code == lang %}
-      <li><a href="{{ url(other.code, page) }}" aria-current="true" lang="{{ other.code }}">{{ other.name }}</a></li>
-      {% else %}
-      <li><a href="{{ url(other.code, page) }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ other.name }}</a></li>
-      {% endif %}
-      {% endfor %}
-    </ul>
-  </details>
+<nav class="lang-links" aria-label="{{ t.switch_label }}">
+  {% for other in languages %}
+  {% if not loop.first %}<span class="lang-links__dot" aria-hidden="true">·</span>{% endif %}
+  {% if other.code == lang %}
+  <a href="{{ url(other.code, page) }}" aria-current="true" lang="{{ other.code }}">{{ other.short_name }}</a>
+  {% else %}
+  <a href="{{ url(other.code, page) }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ other.short_name }}</a>
+  {% endif %}
+  {% endfor %}
 </nav>
-<script src="/assets/js/lang-menu.js" defer></script>
 {% endif %}

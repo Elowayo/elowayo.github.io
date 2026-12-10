@@ -1,0 +1,47 @@
+{% set how = p.how %}
+<section class="section">
+  <div class="container stack-xl">
+    <div class="section-head">
+      <span class="eyebrow">{{ how.eyebrow }}</span>
+      <h2 class="title reveal">{{ how.heading }}</h2>
+      <p class="section-intro">{{ how.intro }}</p>
+    </div>
+    <div class="card-row card-row--thirds">
+      <article class="card card--lift reveal">
+        <div class="step-visual step-visual--camera" aria-hidden="true">
+          <div class="step-visual__outline"></div>
+          <div class="step-visual__face photo-head"></div>
+          <span class="step-visual__note">{{ how.line_up.visual }}</span>
+        </div>
+        <div class="card__text">
+          <span class="card__number">01</span>
+          <h3>{{ how.line_up.title }}</h3>
+          <p>{{ how.line_up.body }}</p>
+        </div>
+      </article>
+      <article class="card card--lift reveal">
+        <div class="step-visual step-visual--poses" aria-hidden="true">
+          {% for pose in how.poses.labels %}
+          <figure class="{% if loop.index == 2 %}is-front{% endif %}"><div class="photo {% if loop.index == 2 %}photo--s5{% else %}photo--turn{% endif %}"></div><figcaption>{{ pose }}</figcaption></figure>
+          {% endfor %}
+        </div>
+        <div class="card__text">
+          <span class="card__number">02</span>
+          <h3>{{ how.poses.title }}</h3>
+          <p>{{ how.poses.body }}</p>
+        </div>
+      </article>
+      <article class="card card--lift reveal">
+        <div class="step-visual step-visual--pair" aria-hidden="true">
+          <div class="photo photo--s3"><span class="chip-label chip-label--left">{{ t.phone.last_month }}</span></div>
+          <div class="photo photo--s5"><span class="chip-label chip-label--right">{{ t.phone.today }}</span></div>
+        </div>
+        <div class="card__text">
+          <span class="card__number">03</span>
+          <h3>{{ how.compare.title }}</h3>
+          <p>{{ how.compare.body }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

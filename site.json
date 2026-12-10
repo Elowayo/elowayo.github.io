@@ -1,3 +1,7 @@
 {
-  "published_languages": ["en", "ko"]
+  "published_languages": ["en", "ko"],
+  "form_endpoints": {
+    "demo": "",
+    "waitlist": ""
+  }
 }
