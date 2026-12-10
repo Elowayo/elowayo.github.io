@@ -2,9 +2,14 @@ import os
 import re
 import tempfile
 import unittest
+import xml.etree.ElementTree as ElementTree
 
 import build
 
+SITEMAP_NAMESPACES = {
+    "sitemap": "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "xhtml": "http://www.w3.org/1999/xhtml",
+}
 HREF = re.compile(r'(?:href|src)="(/[^"#]*)')
 
 
@@ -70,6 +75,37 @@ class BuiltSiteTest(unittest.TestCase):
     def test_shipped_app_addresses_still_exist(self):
         for name in ("index.html", "privacy.html", "terms.html"):
             self.assertTrue(os.path.isfile(os.path.join(self.site_dir, name)))
+
+    def sitemap_entries(self):
+        tree = ElementTree.parse(os.path.join(self.site_dir, build.SITEMAP_FILE))
+        return tree.getroot().findall("sitemap:url", SITEMAP_NAMESPACES)
+
+    def test_sitemap_lists_every_page_in_every_language(self):
+        languages = build.published_languages(build.load_site_config())
+        expected = {build.absolute_url(lang, page.key) for lang in languages for page in build.PAGES}
+        listed = {entry.findtext("sitemap:loc", namespaces=SITEMAP_NAMESPACES) for entry in self.sitemap_entries()}
+        self.assertEqual(listed, expected)
+
+    def test_sitemap_urls_resolve(self):
+        for entry in self.sitemap_entries():
+            loc = entry.findtext("sitemap:loc", namespaces=SITEMAP_NAMESPACES)
+            with self.subTest(loc=loc):
+                self.assertTrue(resolves_on_github_pages(self.site_dir, loc.removeprefix(build.SITE_URL)))
+
+    def test_sitemap_alternates_match_page_hreflang(self):
+        languages = build.published_languages(build.load_site_config())
+        if len(languages) < 2:
+            self.skipTest("one language: no alternates")
+        expected_hreflangs = set(languages) | {"x-default"}
+        for entry in self.sitemap_entries():
+            alternates = entry.findall("xhtml:link", SITEMAP_NAMESPACES)
+            with self.subTest(loc=entry.findtext("sitemap:loc", namespaces=SITEMAP_NAMESPACES)):
+                self.assertEqual({link.get("hreflang") for link in alternates}, expected_hreflangs)
+
+    def test_robots_points_to_sitemap(self):
+        with open(os.path.join(self.site_dir, build.ROBOTS_FILE), encoding="utf-8") as f:
+            robots = f.read()
+        self.assertIn(f"Sitemap: {build.SITE_URL}/{build.SITEMAP_FILE}", robots)
 
 
 if __name__ == "__main__":

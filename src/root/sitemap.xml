@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% for page in pages %}
+{% for language in languages %}
+  <url>
+    <loc>{{ absolute_url(language.code, page) }}</loc>
+{% if languages | length > 1 %}
+{% for other in languages %}
+    <xhtml:link rel="alternate" hreflang="{{ other.code }}" href="{{ absolute_url(other.code, page) }}"/>
+{% endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ absolute_url(default_lang, page) }}"/>
+{% endif %}
+  </url>
+{% endfor %}
+{% endfor %}
+</urlset>
