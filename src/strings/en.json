@@ -7,6 +7,7 @@
   "switch_label": "Language",
   "on_this_page": "On this page",
   "updated": "Last updated {}",
+  "share_image_alt": "Elo, the Elowa mascot, beside the Elowa wordmark",
   "nav": {
     "clinics": "For business",
     "patients": "For you"
@@ -59,12 +60,13 @@
   },
   "pages": {
     "home": {
-      "title": "Elowa for Business — before-and-after photos that show your results",
-      "desc": "Capture, compare and share client before-and-afters from one secure app, side by side or with a slider. Book a 20-minute demo.",
+      "title": "Med Spa Before and After Photo Software — Elowa for Business",
+      "desc": "Capture, organize and compare every client's before and after photos in one secure app, then share approved ones. Book a 20-minute demo.",
+      "share_image_alt": "Elowa for Business: one client's photos from visits 1, 5 and 9, beside the line “Let your results do the selling.”",
       "hero": {
-        "eyebrow": "For clinics and spas",
+        "eyebrow": "Before and after photo software for med spas and clinics",
         "heading": "Let your results do the selling.",
-        "lede": "Capture, compare and share client before-and-afters from one secure app, side by side or with a slider. No more moving photos from phone to computer, one by one.",
+        "lede": "Capture, compare and share client before and after photos from one secure app, side by side or with a slider. No more moving photos from phone to computer, one by one.",
         "primary_cta": "Book a demo",
         "secondary_cta": "See how it works"
       },
@@ -150,7 +152,7 @@
       },
       "progress": {
         "eyebrow": "Progress tracking",
-        "heading": "Track every area. Every treatment. Every client.",
+        "heading": "Progress photos for every area, treatment and client.",
         "intro": "See how each area responds to each treatment, visit by visit.",
         "session_label": "Session {}",
         "area": {
@@ -256,8 +258,9 @@
       }
     },
     "patients": {
-      "title": "Elowa — see the skin changes you can't spot in the mirror",
-      "desc": "A one-minute check-in to compare then and now. Your photos stay on your phone.",
+      "title": "Elowa — Skin Progress Tracker App",
+      "desc": "A one-minute check-in to compare skin photos over time and see what changed. Your photos stay on your phone.",
+      "share_image_alt": "Elowa: last month's skin photo beside today's, with the line “See the changes you can't spot in the mirror.”",
       "header_cta": {
         "label": "Join the waitlist",
         "page": "patients",
@@ -265,9 +268,9 @@
         "hide_on_mobile": true
       },
       "hero": {
-        "eyebrow": "Skin progress journal",
+        "eyebrow": "Skin progress tracker app",
         "heading": "See the changes you can't spot in the mirror.",
-        "lede": "Skin changes slowly. A minute at a time, watch your progress add up.",
+        "lede": "Skin changes slowly. Compare skin photos over time, a minute at a time, and watch your progress add up.",
         "note": "",
         "privacy_link": "Where are my photos stored?"
       },

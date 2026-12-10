@@ -48,6 +48,11 @@ SITE_IDENTITY = SiteIdentity(SITE_URL, CONTACT_EMAIL)
 SITEMAP_FILE = "sitemap.xml"
 ROBOTS_FILE = "robots.txt"
 PRIVACY_WEBSITE_SECTION_ID = "12-website"
+SHARE_IMAGE_DIR = "/assets/img/og/"
+DEFAULT_SHARE_IMAGE = "og-default.png"
+SHARE_IMAGE_WIDTH = 1200
+SHARE_IMAGE_HEIGHT = 630
+OPEN_GRAPH_LOCALES = {"en": "en_US", "ko": "ko_KR"}
 UPDATED_LINE = re.compile(r"^\*\*(?:Last updated|최종 수정일):\*\*\s*(.*)$", re.M)
 
 # Heading -> id overrides so anchors are the same in every language.
@@ -68,11 +73,12 @@ class Page:
     template: str
     is_legal: bool = False
     app_listing: Optional[AppListing] = None
+    has_own_share_image: bool = False
 
 
 PAGES = [
-    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",))),
-    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android"))),
+    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True),
+    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android")), has_own_share_image=True),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
 ]
@@ -89,6 +95,22 @@ def page_url(lang, page_key):
 
 def absolute_url(lang, page_key):
     return SITE_URL + page_url(lang, page_key)
+
+
+def share_image_path(lang, page):
+    file_name = f"og-{page.key}-{lang}.png" if page.has_own_share_image else DEFAULT_SHARE_IMAGE
+    return SHARE_IMAGE_DIR + file_name
+
+
+def share_card(lang, strings, page):
+    page_strings = strings["pages"][page.key]
+    return {
+        "image_url": SITE_URL + share_image_path(lang, page),
+        "image_alt": page_strings.get("share_image_alt", strings["share_image_alt"]),
+        "image_width": SHARE_IMAGE_WIDTH,
+        "image_height": SHARE_IMAGE_HEIGHT,
+        "locale": OPEN_GRAPH_LOCALES[lang],
+    }
 
 
 def load_strings(lang):
@@ -168,7 +190,7 @@ def create_environment(strings_by_lang, endpoints):
         form_endpoints=endpoints,
         privacy_website_section=PRIVACY_WEBSITE_SECTION_ID,
         languages=[
-            {"code": l, "name": s["name"], "short_name": s["short_name"]}
+            {"code": l, "name": s["name"], "short_name": s["short_name"], "open_graph_locale": OPEN_GRAPH_LOCALES[l]}
             for l, s in strings_by_lang.items()
         ],
     )
@@ -188,6 +210,7 @@ def render_page(env, lang, strings, page):
         "page": page.key,
         "t": strings,
         "meta": page_strings,
+        "share": share_card(lang, strings, page),
         "structured_data": render_structured_data(lang, page, page_strings),
     }
     if page.is_legal:
