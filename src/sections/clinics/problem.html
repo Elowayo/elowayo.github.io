@@ -17,7 +17,7 @@
           {% if not loop.first %}<li class="usual-steps__link" aria-hidden="true"></li>{% endif %}
           <li class="usual-steps__step fold fold-{{ loop.index }}">
             <span class="usual-steps__icon">{% include "partials/icons/" ~ step_icons[loop.index0] ~ ".svg" %}</span>
-            <span class="strike">{{ step }}</span>
+            <span class="usual-steps__text"><span class="strike">{{ step }}</span></span>
           </li>
           {% endfor %}
         </ol>
