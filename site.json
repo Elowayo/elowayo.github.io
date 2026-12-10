@@ -1,7 +1,7 @@
 {
   "published_languages": ["en", "ko"],
   "form_endpoints": {
-    "demo": "",
-    "waitlist": ""
+    "demo": "https://formspree.io/f/xeakevjl",
+    "waitlist": "https://formspree.io/f/xpprqkak"
   }
 }

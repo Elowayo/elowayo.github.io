@@ -44,6 +44,14 @@
     observer.observe(root);
   }
 
+  async function describeRejection(response) {
+    const body = await response.json().catch(() => null);
+    const errors = body && Array.isArray(body.errors) ? body.errors : [];
+    return errors
+      .map((error) => [error.field, error.message].filter(Boolean).join(" "))
+      .join("; ");
+  }
+
   function initForm(form) {
     const status = form.querySelector("[data-form-status]");
     const submitButton = form.querySelector("button[type=submit]");
@@ -66,7 +74,10 @@
           body: new FormData(form),
           headers: { Accept: "application/json" },
         });
-        if (!response.ok) throw new Error("Form endpoint answered " + response.status);
+        if (!response.ok) {
+          showStatus(await describeRejection(response) || form.dataset.msgError, "error");
+          return;
+        }
         form.reset();
         showStatus(form.dataset.msgSuccess, "success");
       } catch (error) {

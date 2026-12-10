@@ -3,7 +3,7 @@
   <div class="demo-form__fields">
     <div class="field">
       <label for="demo-name">{{ form.name_label }}</label>
-      <input id="demo-name" name="name" type="text" autocomplete="name" required>
+      <input id="demo-name" name="Your name" type="text" minlength="3" autocomplete="name" required>
     </div>
     <div class="field">
       <label for="demo-email">{{ form.email_label }}</label>
@@ -11,7 +11,7 @@
     </div>
     <div class="field field--wide">
       <label for="demo-clinic">{{ form.clinic_label }}</label>
-      <input id="demo-clinic" name="clinic" type="text" autocomplete="organization" required>
+      <input id="demo-clinic" name="Business name" type="text" minlength="2" autocomplete="organization" required>
     </div>
     <div class="field field--wide">
       <label for="demo-message">{{ form.message_label }} <span class="field__optional">{{ form.optional }}</span></label>
