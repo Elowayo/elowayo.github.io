@@ -56,8 +56,13 @@ page to `PAGES` adds it to the sitemap.
 
 Every page carries schema.org JSON-LD in its `<head>`: the Organization, plus,
 on a page whose `Page(...)` has an `app_listing`, a SoftwareApplication named
-and described by that page's `app` strings. There is no FAQPage: the site has
-no FAQ, and Google only accepts FAQ markup that matches one on the page. The usage-measurement section has the id `5a-usage-measurement` in
+and described by that page's `app` strings (the build stops if they are
+missing). The `app_listing` sets the app's category and operating systems:
+Elowa for Business is iOS only, the patient app iOS and Android. There is no
+FAQPage: the site has no FAQ, and Google only accepts FAQ markup that matches
+one on the page.
+
+The usage-measurement section has the id `5a-usage-measurement` in
 both languages (the app links `terms.html#5a-usage-measurement`); other
 heading ids come from the heading text.
 

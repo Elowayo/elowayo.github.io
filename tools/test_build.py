@@ -123,15 +123,25 @@ class BuiltSiteTest(unittest.TestCase):
 
     def test_app_pages_describe_their_app_in_the_page_language(self):
         for lang in build.published_languages(build.load_site_config()):
+            strings = build.load_strings(lang)
             for page in build.PAGES:
                 with self.subTest(lang=lang, page=page.key):
-                    app = self.structured_data_nodes(lang, page).get("SoftwareApplication")
+                    nodes = self.structured_data_nodes(lang, page)
+                    app = nodes.get("SoftwareApplication")
                     if page.app_listing is None:
                         self.assertIsNone(app)
                         continue
-                    self.assertEqual(app["url"], build.absolute_url(lang, page.key))
+                    self.assertIsNotNone(app, "app page has no SoftwareApplication")
+                    page_url = build.absolute_url(lang, page.key)
+                    app_strings = strings["pages"][page.key]["app"]
+                    self.assertEqual(app["@id"], f"{page_url}#app")
+                    self.assertEqual(app["url"], page_url)
+                    self.assertEqual(app["name"], app_strings["name"])
+                    self.assertEqual(app["description"], app_strings["description"])
                     self.assertEqual(app["inLanguage"], lang)
                     self.assertEqual(app["applicationCategory"], page.app_listing.category)
+                    self.assertEqual(app["operatingSystem"], page.app_listing.operating_system_list)
+                    self.assertEqual(app["publisher"]["@id"], nodes["Organization"]["@id"])
 
     def test_robots_points_to_sitemap(self):
         with open(os.path.join(self.site_dir, build.ROBOTS_FILE), encoding="utf-8") as f:

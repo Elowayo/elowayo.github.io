@@ -2,15 +2,16 @@
 
 Every page describes the organization. A page that presents an app also
 describes that app, in the page's language, with the words its strings give
-(pages.<key>.app). An app page that has no app strings gets no app node.
+(pages.<key>.app).
 """
 import json
 from dataclasses import dataclass
+from typing import Optional
 
 SCHEMA_CONTEXT = "https://schema.org"
 ORGANIZATION_NAME = "Elowa"
 LOGO_PATH = "/assets/img/apple-touch-icon.png"
-APP_OPERATING_SYSTEMS = "iOS, Android"
+OPERATING_SYSTEM_SEPARATOR = ", "
 
 
 @dataclass(frozen=True)
@@ -26,40 +27,56 @@ class SiteIdentity:
 @dataclass(frozen=True)
 class AppListing:
     category: str
+    operating_systems: tuple
+
+    @property
+    def operating_system_list(self):
+        return OPERATING_SYSTEM_SEPARATOR.join(self.operating_systems)
 
 
-def organization(identity):
+@dataclass(frozen=True)
+class PageAddress:
+    url: str
+    lang: str
+
+    @property
+    def app_id(self):
+        return f"{self.url}#app"
+
+
+def describe_organization(identity):
     return {
         "@type": "Organization",
         "@id": identity.organization_id,
         "name": ORGANIZATION_NAME,
         "url": f"{identity.site_url}/",
-        "logo": identity.site_url + LOGO_PATH,
+        "logo": f"{identity.site_url}{LOGO_PATH}",
         "email": identity.contact_email,
     }
 
 
-def software_application(identity, listing, app_strings, page_address, lang):
+def describe_software_application(identity, listing, app_strings, address):
     return {
         "@type": "SoftwareApplication",
-        "@id": f"{page_address}#app",
+        "@id": address.app_id,
         "name": app_strings["name"],
         "description": app_strings["description"],
         "applicationCategory": listing.category,
-        "operatingSystem": APP_OPERATING_SYSTEMS,
-        "url": page_address,
-        "inLanguage": lang,
+        "operatingSystem": listing.operating_system_list,
+        "url": address.url,
+        "inLanguage": address.lang,
         "publisher": {"@id": identity.organization_id},
     }
 
 
-def page_graph(identity, listing, page_strings, page_address, lang):
-    nodes = [organization(identity)]
-    if listing and "app" in page_strings:
-        nodes.append(software_application(identity, listing, page_strings["app"], page_address, lang))
+def build_page_graph(identity, listing: Optional[AppListing], page_strings, address):
+    nodes = [describe_organization(identity)]
+    if listing is not None:
+        nodes.append(describe_software_application(identity, listing, page_strings["app"], address))
     return {"@context": SCHEMA_CONTEXT, "@graph": nodes}
 
 
-def to_script_json(graph):
-    # A "</script>" inside a string would end the script element early.
-    return json.dumps(graph, ensure_ascii=False, indent=2).replace("</", "<\\/")
+def encode_for_script_element(graph):
+    # Any "<" could open "</script>" or "<!--" and change how the HTML parser
+    # reads the script element, so every one is written as its JSON escape.
+    return json.dumps(graph, ensure_ascii=False, indent=2).replace("<", "\\u003c")
