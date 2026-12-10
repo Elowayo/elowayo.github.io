@@ -25,7 +25,7 @@
   background: var(--secondary-container);
   color: var(--on-secondary-container);
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .toc {
-  background: var(--surface-soft);
+  background: var(--surface-container-low);
   border: 1px solid var(--outline-variant);
   border-radius: 16px;
   padding: 1.25rem 1.25rem 1.25rem 1.5rem;
@@ -108,12 +108,12 @@
   background: var(--secondary-container);
   color: var(--on-secondary-container);
   padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
 }
 .doc .note {
-  background: var(--surface-tray);
-  border-left: 3px solid #fcc62e;
+  background: var(--surface-container);
+  border-left: 3px solid var(--tertiary);
   border-radius: 0 12px 12px 0;
   padding: 1rem 1.25rem;
   font-size: 0.94rem;
@@ -131,7 +131,7 @@
   padding: 0.55rem 0.7rem;
   border-bottom: 1px solid var(--outline-variant);
 }
-.doc th { color: var(--on-surface); font-weight: 600; background: var(--surface-soft); }
+.doc th { color: var(--on-surface); font-weight: 600; background: var(--surface-container-low); }
 .doc blockquote {
   margin: 0 0 1.5rem;
   padding: 0.9rem 1.1rem;
