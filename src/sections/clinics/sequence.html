@@ -1,0 +1,19 @@
+<section class="sequence">
+  <div class="container sequence__track">
+    <div class="sequence__sticky">
+      <div class="sequence__copy">
+        <span class="eyebrow">{{ c.sequence.eyebrow }}</span>
+        <h2 class="title">{{ c.sequence.heading }}</h2>
+        <p class="section-intro">{{ c.sequence.body }}</p>
+        <div class="sequence__progress" aria-hidden="true"><div class="sequence__bar"></div></div>
+      </div>
+      <div class="sequence__stage" role="img" aria-label="{{ c.sequence.aria }}">
+        {% for n in range(1, 6) %}
+        <div class="photo photo--s{{ n }}{% if n > 1 %} sequence__layer sequence__layer--{{ n }}{% endif %}">
+          <span class="glass-label glass-label--left glass-label--large">{{ c.sequence.session_label.format(n, 5) }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

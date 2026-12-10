@@ -1,0 +1,58 @@
+<section class="section section--dark">
+  <div class="container stack-xl">
+    <div class="split-head">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--on-dark">{{ c.capture.eyebrow }}</span>
+        <h2 class="title title--large reveal">{{ c.capture.heading }}</h2>
+      </div>
+      <p class="split-head__intro">{{ c.capture.intro }}</p>
+    </div>
+
+    <div class="card-row">
+      <article class="card card--dark reveal">
+        <div class="card__text">
+          <span class="card__kicker">{{ c.capture.guides.kicker }}</span>
+          <h3>{{ c.capture.guides.title }}</h3>
+          <p>{{ c.capture.guides.body }}</p>
+        </div>
+        <div class="camera" role="img" aria-label="{{ c.capture.guides.aria }}">
+          <div class="camera__outline"></div>
+          <div class="camera__face photo-head"></div>
+          <span class="camera__corner camera__corner--tl"></span>
+          <span class="camera__corner camera__corner--tr"></span>
+          <span class="camera__corner camera__corner--bl"></span>
+          <span class="camera__corner camera__corner--br"></span>
+          <span class="camera__hint" aria-hidden="true">{{ c.capture.guides.hint }}</span>
+          <span class="camera__ok">{% include "partials/icons/check.svg" %}{{ c.capture.guides.ok }}</span>
+        </div>
+      </article>
+
+      <article class="card card--dark reveal" data-align>
+        <div class="card__text">
+          <span class="card__kicker">{{ c.capture.align.kicker }}</span>
+          <h3>{{ c.capture.align.title }}</h3>
+          <p>{{ c.capture.align.body }}</p>
+        </div>
+        <div class="align-demo">
+          <div class="align-demo__pair" role="img" aria-label="{{ c.capture.align.aria }}">
+            <div class="align-demo__frame">
+              <div class="photo photo--s1"></div>
+              <span class="glass-label glass-label--left">{{ c.capture.align.before }}</span>
+            </div>
+            <div class="align-demo__frame">
+              <div class="align-demo__after"><div class="photo photo--s5"></div></div>
+              <span class="glass-label glass-label--right">{{ c.capture.align.after }}</span>
+            </div>
+            <div class="align-demo__line" aria-hidden="true"></div>
+          </div>
+          <div class="align-demo__controls">
+            <div class="segmented segmented--strong" role="group" aria-label="{{ c.capture.align.toggle_label }}">
+              <button type="button" aria-pressed="true" data-align-mode="as-shot">{{ c.capture.align.as_shot }}</button>
+              <button type="button" aria-pressed="false" data-align-mode="aligned">{{ c.capture.align.aligned }}</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

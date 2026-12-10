@@ -1,0 +1,19 @@
+{% extends "layouts/base.html" %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="/assets/css/patients.css">
+{% endblock %}
+
+{% block page_scripts %}
+<script src="/assets/js/interactions.js" defer></script>
+{% endblock %}
+
+{% block main %}
+{% set p = t.pages.patients %}
+{% include "sections/patients/hero.html" %}
+{% include "sections/patients/problem.html" %}
+{% include "sections/patients/how.html" %}
+{% include "sections/patients/privacy.html" %}
+{% include "sections/patients/clinic.html" %}
+{% include "sections/patients/join.html" %}
+{% endblock %}

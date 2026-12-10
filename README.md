@@ -1,21 +1,26 @@
 # elowayo.github.io
 
-Public site for **Elowa** — the introduction page plus the legal documents
-(Privacy Policy, Terms of Service), in English and (once published) Korean.
+Public site for **Elowa**: the clinics page (home), the patients page, and the
+legal documents (Privacy Policy, Terms of Service), in English and Korean.
 Static HTML rendered from Jinja2 templates by a small Python script and
 deployed to GitHub Pages by GitHub Actions. Live at https://www.elowa.ca.
 
 ```
-site.json                    which languages are published
+site.json                    published languages and form endpoints
 src/layouts/base.html        the page shell: <head>, header, footer
-src/partials/                header, footer, language switch, logo, hreflang links
-src/pages/                   one template per page (home, legal)
+src/partials/                header, footer, language switch, forms, phone preview, icons
+src/pages/                   one template per page (home, patients, legal)
+src/sections/                the sections each page is built from (clinics/, patients/)
 src/strings/<lang>.json      every word on the pages, per language
 tools/build.py               renders src/ into _site/
 tools/md2html.py             the tiny markdown converter for the legal pages
 tools/serve.py               local preview that serves /privacy like Pages does
-assets/css/style.css         Blush & Mulberry palette from the app's docs/BRAND.md
-assets/js/                   the language menu and the legal-page contents list
+assets/css/site.css          palette, type, header, footer and shared parts
+assets/css/clinics.css       home page sections
+assets/css/patients.css      patients page sections
+assets/css/legal.css         privacy and terms pages
+assets/js/interactions.js    compare slider, align toggle, scroll effects, form sending
+assets/js/toc.js             the legal-page contents list
 assets/img/logo.svg          the "Profile & Glow" mark
 content/                     legal markdown, copied in at build time (not committed)
 .github/workflows/deploy.yml build + deploy to Pages
@@ -30,7 +35,8 @@ a page, add its template under `src/pages/`, its strings under `pages` in each
 
 | Page | English | Korean |
 |---|---|---|
-| Home | `/` | `/ko/` |
+| Home (for clinics) | `/` | `/ko/` |
+| For patients | `/patients` | `/ko/patients` |
 | Privacy Policy | `/privacy` | `/ko/privacy` |
 | Terms of Service | `/terms` | `/ko/terms` |
 
@@ -39,10 +45,9 @@ canonical and `hreflang` tags. The files are still `index.html`,
 `privacy.html` and `terms.html`, and GitHub Pages serves `privacy.html` for
 `/privacy`, so the old `.html` addresses keep working. English stays at the
 root because shipped apps link there (`terms.html#5a-usage-measurement`). Every page carries
-`<html lang>`, `hreflang` alternates, and a language dropdown (English /
-한국어) in the header that links to the same page in the other language. The
-dropdown is a `<details>` menu of plain links, so it works without JavaScript. There is no automatic redirect by browser
-language. The usage-measurement section has the id `5a-usage-measurement` in
+`<html lang>`, `hreflang` alternates, and "EN · 한국어" links in the header
+that go to the same page in the other language. There is no automatic
+redirect by browser language. The usage-measurement section has the id `5a-usage-measurement` in
 both languages (the app links `terms.html#5a-usage-measurement`); other
 heading ids come from the heading text.
 
@@ -97,6 +102,29 @@ after that:
 2. Here, change `site.json` to `["en", "ko"]` and merge to `main`. The push
    deploys the site with `/ko/` pages and the switcher.
 
+## Forms
+
+The demo form (home) and the waitlist forms (patients) post to the URLs in
+`site.json`:
+
+```json
+"form_endpoints": { "demo": "", "waitlist": "" }
+```
+
+Any service that accepts a form POST and answers JSON works (Formspree, for
+example). While an endpoint is empty the build prints a warning and the form
+says it isn't connected yet instead of sending. Each form sends a hidden
+`form` and `language` field, plus a `_gotcha` field that only bots fill in.
+The Privacy Policy must name the form service before an endpoint goes live.
+
+## Photos
+
+Every face on the two pages is a placeholder: an element with the class
+`photo` and a slot class (`photo--s1` … `photo--s5` for sessions 1–5,
+`photo--turn` for the side pose). To use real photos, put them in
+`assets/img/photos/` and give each slot class a `background-image` in
+`assets/css/site.css`; the markup does not change. Use approved photos only.
+
 ## Build and preview locally
 
 ```bash
@@ -111,11 +139,8 @@ python3 -m venv .venv
 .venv/bin/python tools/serve.py
 ```
 
-`tools/serve.py` (port 4173) serves `/privacy` from `privacy.html` as Pages
+`tools/serve.py` (port 4173, or `PORT`) serves `/privacy` from `privacy.html` as Pages
 does; `python3 -m http.server` does not, so the site's links 404 there.
-
-To see Korean locally without publishing it, set `site.json` to
-`["en", "ko"]`, build, and put it back before committing.
 
 ## One-time setup (manual)
 

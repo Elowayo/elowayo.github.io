@@ -1,45 +1,337 @@
 {
   "name": "English",
+  "short_name": "EN",
   "skip": "Skip to content",
-  "nav_label": "Primary",
+  "nav_label": "Main",
   "footer_label": "Footer",
   "switch_label": "Language",
   "on_this_page": "On this page",
   "updated": "Last updated {}",
-  "nav": {"home": "Home", "privacy": "Privacy", "terms": "Terms"},
-  "footer": {"home": "Home", "privacy": "Privacy Policy", "terms": "Terms of Service"},
+  "nav": {
+    "clinics": "For business",
+    "patients": "For you"
+  },
+  "footer": {
+    "clinics": "For business",
+    "patients": "For you",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "header_cta": {
+    "label": "Book a demo",
+    "page": "home",
+    "anchor": "demo"
+  },
+  "phone": {
+    "aria": "The Elowa app comparing today with a month ago",
+    "greeting": "Good morning",
+    "title": "Today vs last month",
+    "last_month": "Last month",
+    "today": "Today",
+    "slider": "Slider",
+    "side_by_side": "Side by side",
+    "start": "Start today's check-in"
+  },
+  "forms": {
+    "sending": "Sending…",
+    "error": "That didn't go through. Please try again, or email us.",
+    "not_connected": "This form isn't connected yet. Please email us instead.",
+    "demo": {
+      "aria": "Book a demo",
+      "name_label": "Your name",
+      "email_label": "Work email",
+      "clinic_label": "Business name",
+      "message_label": "Anything we should know?",
+      "optional": "(optional)",
+      "submit": "Book a demo",
+      "success": "Thanks! We'll email you within one business day to find a time."
+    },
+    "waitlist": {
+      "aria": "Join the Elowa app waitlist",
+      "email_label": "Email",
+      "email_placeholder": "you@email.com",
+      "submit": "Join the waitlist",
+      "success": "You're on the list. We'll email you once when the app launches."
+    }
+  },
   "pages": {
     "home": {
-      "title": "Elowa — your skin's before and after, at a glance",
-      "desc": "A one-minute daily check-in to compare yesterday with today, and last month with now. Your photos stay on your phone.",
+      "title": "Elowa for Business — before-and-after photos that show your results",
+      "desc": "Capture, compare and share client before-and-afters from one secure app, side by side or with a slider. Book a 20-minute demo.",
+      "hero": {
+        "eyebrow": "For clinics and spas",
+        "heading": "Let your results do the selling.",
+        "lede": "Capture, compare and share client before-and-afters from one secure app, side by side or with a slider. No more moving photos from phone to computer, one by one.",
+        "primary_cta": "Book a demo",
+        "secondary_cta": "See how it works"
+      },
+      "mock": {
+        "aria": "Elowa for Business app: a client's before and after photos, compared side by side or with a slider",
+        "initials": "JM",
+        "patient": "Client J.M.",
+        "patient_meta": "3 treatments · 9 visits",
+        "export": "Export",
+        "treatments": [
+          "All treatments",
+          "Microneedling",
+          "Facial",
+          "Laser"
+        ],
+        "before": "Before · Session 1",
+        "after": "After · Session 5",
+        "drag_label": "Drag to compare before and after",
+        "drag_hint": "Drag to compare",
+        "mode_label": "Comparison view",
+        "side_by_side": "Side by side",
+        "slider": "Slider"
+      },
+      "problem": {
+        "eyebrow": "Sound familiar?",
+        "heading": "Showing one before-and-after shouldn't take four steps.",
+        "usual": {
+          "title": "The usual way",
+          "badge": "4 steps · 2 devices",
+          "steps": [
+            "Snap it on a phone",
+            "Move it to the computer",
+            "Open the comparison program",
+            "Upload, one photo at a time. Again."
+          ],
+          "punchline": "That's time you're not spending with clients."
+        },
+        "elowa": {
+          "title": "With Elowa",
+          "badge": "2 steps · 1 app",
+          "steps": [
+            {
+              "title": "Snap",
+              "body": "Take photos in Elowa. On-screen guides line up every shot, and each photo is saved straight to the client's record."
+            },
+            {
+              "title": "Show",
+              "body": "Compare side by side or with a slider in the consult, and share approved photos."
+            }
+          ]
+        }
+      },
+      "capture": {
+        "eyebrow": "Guided capture · Auto-align",
+        "heading": "Every photo, the same angle.",
+        "intro": "A before-and-after only convinces when the angle matches. Elowa makes that the default, whoever is holding the camera.",
+        "guides": {
+          "kicker": "01 · While you shoot",
+          "title": "Guides on screen",
+          "body": "An outline shows exactly where the face goes, so every visit is framed the same way.",
+          "aria": "Camera screen with a face outline guide and a 'Face in frame' check",
+          "hint": "Move into the outline",
+          "ok": "Face in frame"
+        },
+        "align": {
+          "kicker": "02 · After you shoot",
+          "title": "Aligned automatically",
+          "body": "Elowa lines up each before-and-after pair for you, so the comparison is about the skin, not the angle.",
+          "aria": "A before photo and an after photo, shown as shot or aligned",
+          "before": "Session 1",
+          "after": "Session 5",
+          "toggle_label": "Alignment preview",
+          "as_shot": "As shot",
+          "aligned": "Aligned by Elowa"
+        }
+      },
+      "sequence": {
+        "eyebrow": "Session by session",
+        "heading": "Show exactly what each session did.",
+        "body": "Guides and automatic alignment keep every session lined up, so the change is easy to see. Scroll through five microneedling sessions the way you'd show them in the consult.",
+        "aria": "One client's microneedling, session 1 to session 5",
+        "session_label": "Session {} of {}"
+      },
+      "progress": {
+        "eyebrow": "Progress tracking",
+        "heading": "Track every area. Every treatment. Every client.",
+        "intro": "See how each area responds to each treatment, visit by visit.",
+        "session_label": "Session {}",
+        "area": {
+          "title": "By area",
+          "body": "Face or body, every area keeps its own history. Show exactly where the change happened.",
+          "aria": "One client's photos grouped by area, with face selected",
+          "areas": [
+            "Face",
+            "Neck",
+            "Arms",
+            "Abdomen",
+            "Thighs"
+          ],
+          "caption": "Face · 4 sessions"
+        },
+        "treatment": {
+          "title": "By treatment",
+          "body": "Follow one treatment session by session. Show what it did, and why the next session is worth booking.",
+          "aria": "Microneedling progress for one client, sessions 1 to 5",
+          "treatments": [
+            "All",
+            "Microneedling",
+            "Facial",
+            "Laser"
+          ],
+          "sessions_label": "Microneedling sessions",
+          "caption": "Cheeks · 5 sessions",
+          "compare": "Compare session 1 → 5"
+        },
+        "patient": {
+          "title": "The whole client",
+          "body": "See every treatment a client has had, in one view. Spot what's working and plan what comes next.",
+          "aria": "One client's overall timeline across several treatments",
+          "latest": "Latest",
+          "timeline": [
+            {
+              "title": "Microneedling · Session 5",
+              "date": "Jun 2"
+            },
+            {
+              "title": "Facial · Session 3",
+              "date": "May 12"
+            },
+            {
+              "title": "Laser · Session 2",
+              "date": "Apr 20"
+            },
+            {
+              "title": "First visit · Baseline",
+              "date": "Mar 4"
+            }
+          ]
+        }
+      },
+      "outcomes": {
+        "eyebrow": "What you get",
+        "heading": "Turn great results into new clients and return visits.",
+        "showcase": {
+          "title": "Let results sell for you",
+          "body": "Export polished side-by-sides and showcase approved photos on your site and social.",
+          "aria": "A social post showing an approved before-and-after",
+          "account": "yourstudio",
+          "badge": "Approved photo"
+        },
+        "proof": {
+          "title": "Proof, the moment they ask",
+          "body": "When a client says \"I don't see a difference,\" show them. Side by side or with a slider, their progress is clear in seconds."
+        },
+        "rebook": {
+          "title": "Great results book the next visit",
+          "body": "Progress clients can see is progress they want more of. The consult is where the next treatment starts."
+        }
+      },
+      "trust": {
+        "heading": "Built for client privacy from day one.",
+        "body": "Clients notice when their photos go into a staff member's phone. With Elowa, they never do.",
+        "points": [
+          "Stored securely in the cloud",
+          "Visible only to your team",
+          "Never saved to a camera roll or iCloud",
+          "Your data stays yours"
+        ]
+      },
+      "patient_app": {
+        "eyebrow": "For your clients · The Elowa app",
+        "heading": "Less time sending photos. More return visits.",
+        "body": "Clients can check their progress anytime in the Elowa app, and keep logging at home in about a minute. Clients who see their progress come back.",
+        "soon": {
+          "badge": "Coming soon",
+          "title": "Send session photos straight to their app",
+          "body": "Share each session's photos straight to your client's Elowa app. No more texting photos one by one or fielding resend requests."
+        },
+        "link": "See the app for your clients →"
+      },
+      "demo": {
+        "heading": "Your next great result deserves to be seen.",
+        "body": "See how Elowa fits your business in a 20-minute demo.",
+        "question": "Just have a question? Email us at"
+      }
+    },
+    "patients": {
+      "title": "Elowa — see the skin changes you can't spot in the mirror",
+      "desc": "A one-minute check-in to compare then and now. Your photos stay on your phone.",
+      "header_cta": {
+        "label": "Join the waitlist",
+        "page": "patients",
+        "anchor": "join",
+        "hide_on_mobile": true
+      },
       "hero": {
         "eyebrow": "Skin progress journal",
-        "heading": "Your skin's before&nbsp;and&nbsp;after, at&nbsp;a&nbsp;glance",
-        "lede": "A one-minute daily check-in lets you compare yesterday with today, and last month with now.",
+        "heading": "See the changes you can't spot in the mirror.",
+        "lede": "Skin changes slowly. A minute at a time, watch your progress add up.",
+        "note": "We'll email you once when the app launches.",
         "privacy_link": "Where are my photos stored?"
       },
       "how": {
-        "title": "One minute, three photos, done",
-        "intro": "It's easy. Follow the on-screen guides and every photo lines up the same way, so you can compare even small changes.",
-        "steps": [
-          {"title": "Line up", "body": "On-screen guides hold your angle, distance, and framing steady. Elowa reads the live preview for brightness and colour temperature, and your phone's motion sensors for tilt, so it can tell you when the light or the angle has drifted since last time."},
-          {"title": "Three poses", "body": "Front, left, right. It takes about a minute. Add a note if the day is worth remembering — a new product, a flare-up, a bad night's sleep."},
-          {"title": "Spot what changed", "body": "See what the mirror misses. Pick any two days and slide between them, or set them side by side — even small differences jump out."}
-        ]
+        "eyebrow": "How it works",
+        "heading": "One minute, three photos, done.",
+        "intro": "Follow the on-screen guides and every photo lines up the same way, so you can compare even small changes.",
+        "line_up": {
+          "visual": "Light and angle match last time",
+          "title": "Line up",
+          "body": "On-screen guides hold your angle, distance and framing steady. Elowa checks the light and tilt, and tells you when either has drifted since last time."
+        },
+        "poses": {
+          "labels": [
+            "Left",
+            "Front",
+            "Right"
+          ],
+          "title": "Three poses",
+          "body": "Front, left, right. It takes about a minute. Add a note if the day is worth remembering: a new product, a flare-up, a bad night's sleep."
+        },
+        "compare": {
+          "title": "Spot what changed",
+          "body": "See what the mirror misses. Pick any two days and slide between them, or set them side by side."
+        }
       },
       "privacy": {
-        "title": "Your photos stay on your phone",
-        "intro": "Rest easy: Elowa never uploads your photos. Privacy isn't something you switch on — it's how Elowa works.",
-        "pledges": [
-          {"title": "Photos stay on your device", "body": "Check-in photos and notes are saved only on your phone and never sent to Elowa."},
-          {"title": "Processing happens on your phone", "body": "Lighting and angle checks, and the optional reframing assist, all run on-device. Nothing from them is transmitted."},
-          {"title": "Only your account and consent record", "body": "Your name, email, and the record of the terms you agreed to. Photos, notes, and skin concerns stay on your phone."},
-          {"title": "Measurement you opt into", "body": "Off by default; turn it on only if you want to. When it's on, we collect only the minimal usage data needed to improve the app — never your photos, notes, or skin concerns. Every feature works the same with it off."}
-        ]
+        "eyebrow": "Privacy",
+        "heading": "Private by default. Shared only if you choose.",
+        "intro": "Photos of your skin are personal, and we treat them that way. Your check-in photos are saved on your phone, and they don't leave it unless you decide they should.",
+        "promises": [
+          {
+            "title": "Saved on your phone",
+            "body": "Check-in photos and notes stay on your device by default."
+          },
+          {
+            "title": "Processed on your phone",
+            "body": "Lighting and angle checks run on your device."
+          },
+          {
+            "title": "You decide what's shared",
+            "body": "Nothing from your check-ins is shared without your say-so."
+          }
+        ],
+        "policy_link": "Read the privacy policy"
+      },
+      "clinic": {
+        "badge": "Coming soon",
+        "heading": "Your clinic or spa visits, in the same app.",
+        "body": "If your clinic or spa uses Elowa, photos from your treatments can appear next to your own check-ins. No more waiting for photos by text. Those photos are their records, stored securely by them and shown in your app.",
+        "aria": "Clinic session photos shown in the personal app",
+        "card_title": "From your visits",
+        "treatment": "Microneedling",
+        "session_label": "Session {}"
+      },
+      "join": {
+        "heading": "Be the first to try Elowa.",
+        "body": "Join the waitlist and we'll let you know when the app is ready.",
+        "note": "One email at launch. That's it."
       },
       "disclaimer": {
         "lead": "Elowa is a tracking tool, not a medical device.",
-        "body": "It does not diagnose, treat, cure, or prevent any disease or skin condition, and nothing in the app is medical or dermatological advice. If you have a concern about your skin, a mole, or a lesion, see a licensed dermatologist or physician."
+        "body": "It does not diagnose, treat, cure or prevent any disease or skin condition, and nothing in the app is medical or dermatological advice. If you have a concern about your skin, a mole or a lesion, see a licensed dermatologist or physician."
+      },
+      "problem": {
+        "heading": "Sound familiar?",
+        "points": [
+          "Your camera roll is full of selfies, but no two match.",
+          "A few treatments in, it's hard to remember where you started.",
+          "Changes come slowly, so the mirror looks the same every day."
+        ]
       }
     },
     "privacy": {

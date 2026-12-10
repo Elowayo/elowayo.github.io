@@ -2,6 +2,8 @@
 
     python3 tools/serve.py [port]
 
+The port comes from the argument, then the PORT environment variable, then 4173.
+
 /privacy serves privacy.html and /ko serves /ko/index.html, so the
 extensionless links on the site work in a local preview too.
 """
@@ -29,5 +31,11 @@ def serve(port):
         server.serve_forever()
 
 
+def chosen_port():
+    if len(sys.argv) > 1:
+        return int(sys.argv[1])
+    return int(os.environ.get("PORT", DEFAULT_PORT))
+
+
 if __name__ == "__main__":
-    serve(int(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PORT)
+    serve(chosen_port())

@@ -1,0 +1,15 @@
+<section class="section" id="security">
+  <div class="container">
+    <div class="trust">
+      <div class="trust__copy">
+        <h2 class="title title--small reveal">{{ c.trust.heading }}</h2>
+        <p class="section-intro">{{ c.trust.body }}</p>
+      </div>
+      <ul class="check-list">
+        {% for point in c.trust.points %}
+        <li>{% include "partials/icons/check.svg" %}<span>{{ point }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

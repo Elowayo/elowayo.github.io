@@ -1,0 +1,25 @@
+{% set clinic = p.clinic %}
+<section class="section section--blush">
+  <div class="container media-split">
+    <div class="media-split__copy">
+      <span class="pill pill--soft pill--small">{{ clinic.badge }}</span>
+      <h2 class="title reveal">{{ clinic.heading }}</h2>
+      <p class="section-intro">{{ clinic.body }}</p>
+    </div>
+    <div class="media-split__visual">
+      <div class="clinic-card" role="img" aria-label="{{ clinic.aria }}">
+        <div class="clinic-card__head"><strong>{{ clinic.card_title }}</strong><span>{{ clinic.treatment }}</span></div>
+        <div class="clinic-card__photos">
+          <div class="photo photo--s1"></div>
+          <div class="photo photo--s3"></div>
+          <div class="photo photo--s5 is-selected"></div>
+        </div>
+        <div class="clinic-card__labels">
+          {% for n in [1, 3, 5] %}
+          <span{% if loop.last %} class="is-accent"{% endif %}>{{ clinic.session_label.format(n) }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

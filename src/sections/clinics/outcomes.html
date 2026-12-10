@@ -1,0 +1,35 @@
+{% set o = c.outcomes %}
+<section class="section section--soft">
+  <div class="container stack-xl">
+    <div class="section-head">
+      <span class="eyebrow">{{ o.eyebrow }}</span>
+      <h2 class="title reveal">{{ o.heading }}</h2>
+    </div>
+    <div class="bento">
+      <article class="card card--lift bento__wide reveal">
+        <div class="card__text">
+          <h3>{{ o.showcase.title }}</h3>
+          <p>{{ o.showcase.body }}</p>
+        </div>
+        <div class="social-post" role="img" aria-label="{{ o.showcase.aria }}">
+          <div class="social-post__account"><span class="social-post__avatar"></span><span>{{ o.showcase.account }}</span></div>
+          <div class="social-post__pair">
+            <div class="photo photo--s1"></div>
+            <div class="photo photo--s5"></div>
+          </div>
+          <span class="pill pill--soft pill--small">{{ o.showcase.badge }}</span>
+        </div>
+      </article>
+      <article class="card card--lift reveal">
+        <span class="card__icon">{% include "partials/icons/compare.svg" %}</span>
+        <h3>{{ o.proof.title }}</h3>
+        <p>{{ o.proof.body }}</p>
+      </article>
+      <article class="card card--lift reveal">
+        <span class="card__icon">{% include "partials/icons/calendar.svg" %}</span>
+        <h3>{{ o.rebook.title }}</h3>
+        <p>{{ o.rebook.body }}</p>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,9 +1,14 @@
-<footer class="site-footer">
-  <div class="wrap">
-    <p>&copy; 2026 Elowa &middot; <a href="mailto:hello.elowa@gmail.com">hello.elowa@gmail.com</a></p>
-    <nav aria-label="{{ t.footer_label }}">
-      {% for target in nav_pages %}
-      <a href="{{ url(lang, target) }}">{{ t.footer[target] }}</a>
+<footer class="site-footer" id="contact">
+  <div class="container site-footer__inner">
+    <p class="site-footer__brand">{% include "partials/mark.svg" %}<span>&copy; 2026 Elowa</span></p>
+    <nav class="site-footer__nav" aria-label="{{ t.footer_label }}">
+      <a href="{{ url(lang, 'home') }}">{{ t.footer.clinics }}</a>
+      <a href="{{ url(lang, 'patients') }}">{{ t.footer.patients }}</a>
+      <a href="{{ url(lang, 'privacy') }}">{{ t.footer.privacy }}</a>
+      <a href="{{ url(lang, 'terms') }}">{{ t.footer.terms }}</a>
+      <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+      {% for other in languages if other.code != lang %}
+      <a href="{{ url(other.code, page) }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ other.name }}</a>
       {% endfor %}
     </nav>
   </div>

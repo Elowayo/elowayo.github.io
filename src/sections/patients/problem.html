@@ -1,0 +1,10 @@
+<section class="section section--soft">
+  <div class="container stack-xl">
+    <h2 class="title reveal">{{ p.problem.heading }}</h2>
+    <ul class="speech-list" data-fold>
+      {% for point in p.problem.points %}
+      <li class="speech-bubble">{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

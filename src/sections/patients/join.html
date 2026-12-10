@@ -1,0 +1,13 @@
+<section class="section closing">
+  <div class="container closing__inner">
+    <h2 class="title title--large closing__title reveal">{{ p.join.heading }}</h2>
+    <p class="closing__lede">{{ p.join.body }}</p>
+    {% with form_id = "join-bottom", note = p.join.note %}{% include "partials/waitlist-form.html" %}{% endwith %}
+  </div>
+</section>
+
+<section class="disclaimer">
+  <div class="container">
+    <p><strong>{{ p.disclaimer.lead }}</strong> {{ p.disclaimer.body }}</p>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+{% set step_icons = ["phone", "computer", "program", "upload"] %}
+<section class="section" id="how">
+  <div class="container stack-xl">
+    <div class="section-head">
+      <span class="eyebrow">{{ c.problem.eyebrow }}</span>
+      <h2 class="title reveal">{{ c.problem.heading }}</h2>
+    </div>
+
+    <div class="ways" data-fold>
+      <div class="way way--usual">
+        <div class="way__head">
+          <h3>{{ c.problem.usual.title }}</h3>
+          <span class="pill pill--muted">{{ c.problem.usual.badge }}</span>
+        </div>
+        <ol class="usual-steps">
+          {% for step in c.problem.usual.steps %}
+          {% if not loop.first %}<li class="usual-steps__link" aria-hidden="true"></li>{% endif %}
+          <li class="usual-steps__step fold fold-{{ loop.index }}">
+            <span class="usual-steps__icon">{% include "partials/icons/" ~ step_icons[loop.index0] ~ ".svg" %}</span>
+            <span class="strike">{{ step }}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        <p class="way__punchline">{{ c.problem.usual.punchline }}</p>
+      </div>
+
+      <div class="way way--elowa pop">
+        <div class="way__head">
+          <h3>{% include "partials/mark.svg" %}{{ c.problem.elowa.title }}</h3>
+          <span class="pill pill--accent">{{ c.problem.elowa.badge }}</span>
+        </div>
+        <ol class="elowa-steps">
+          {% for step in c.problem.elowa.steps %}
+          <li>
+            <span class="number-badge">{{ loop.index }}</span>
+            <div>
+              <strong>{{ step.title }}</strong>
+              <p>{{ step.body }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

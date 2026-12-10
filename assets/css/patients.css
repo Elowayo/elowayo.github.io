@@ -1,0 +1,119 @@
+/* ---------- waitlist form ---------- */
+
+.waitlist { width: 100%; max-width: 30em; display: flex; flex-direction: column; gap: 8px; }
+.waitlist__row {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill);
+  background: #fff; border: 1px solid var(--outline); box-shadow: var(--shadow-soft);
+}
+.waitlist__row input[type="email"] {
+  flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: var(--radius-pill); background: transparent; font-size: var(--text-ui);
+}
+.waitlist__row input[type="email"]:focus-visible { outline: 3px solid var(--primary); outline-offset: 0; }
+.waitlist__row .btn { margin-left: auto; }
+.waitlist__note { padding-left: 22px; font-size: var(--text-label); color: var(--on-surface-dim); }
+.closing .waitlist { margin-top: 8px; }
+.closing .waitlist__note { padding-left: 0; }
+
+.hero__visual--phone { flex-basis: 380px; align-items: flex-end; }
+
+/* ---------- problem: speech bubbles ---------- */
+
+.speech-list {
+  list-style: none; margin: 0; padding: 0; max-width: 760px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.speech-bubble {
+  max-width: 34em; padding: 16px 22px; border-radius: 24px 24px 24px 6px;
+  background: #fff; border: 1px solid var(--outline-variant);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--text-body-large); line-height: 1.5; color: var(--on-surface);
+  align-self: flex-start; transform-origin: bottom left;
+}
+.speech-bubble:nth-child(even) {
+  align-self: flex-end; border-radius: 24px 24px 6px 24px; transform-origin: bottom right;
+  background: var(--secondary-container); border-color: var(--outline-variant);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .speech-bubble {
+    opacity: 0; transform: translateY(14px) scale(.94);
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+  .has-js .is-played .speech-bubble {
+    opacity: 1; transform: none;
+    transition: opacity 420ms ease, transform 520ms cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .has-js .is-played .speech-bubble:nth-child(2) { transition-delay: 350ms; }
+  .has-js .is-played .speech-bubble:nth-child(3) { transition-delay: 700ms; }
+}
+
+/* ---------- how it works ---------- */
+
+.step-visual { position: relative; height: 180px; border-radius: var(--radius-panel); overflow: hidden; }
+.step-visual--camera { background: radial-gradient(60% 55% at 50% 45%, var(--camera-light), var(--camera-dark) 80%); }
+.step-visual__outline {
+  position: absolute; left: 50%; top: 46%; width: 96px; height: 124px; margin: -62px 0 0 -48px;
+  border-radius: 50%; border: 3px solid var(--capture-ok); box-shadow: 0 0 0 6px var(--capture-ok-halo);
+}
+.step-visual__face { position: absolute; left: 50%; top: 46%; width: 84px; height: 106px; margin: -53px 0 0 -42px; }
+.step-visual__note {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .92);
+  font-size: var(--text-micro); font-weight: 600; white-space: nowrap;
+}
+.step-visual--poses { background: var(--surface-container-low); display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 18px; }
+.step-visual--poses figure { width: 30%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.step-visual--poses .photo { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; }
+.step-visual--poses figure:first-child .photo { transform: scaleX(-1); }
+.step-visual--poses figcaption { font-size: var(--text-micro); font-weight: 600; color: var(--on-surface-dim); }
+.step-visual--poses .is-front .photo { outline: 2px solid var(--primary); outline-offset: 2px; }
+.step-visual--poses .is-front figcaption { color: var(--primary); }
+.step-visual--pair { display: flex; gap: 3px; }
+.step-visual--pair .photo { flex: 1; }
+
+/* ---------- privacy promises ---------- */
+
+.promise-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+.promise {
+  flex: 1 1 240px; min-width: 0; padding: 24px; border-radius: 22px;
+  background: var(--surface-dark-raised); border: 1px solid var(--outline-dark);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.promise h3 { font-size: var(--text-card-title); font-weight: 600; }
+.promise p { font-size: var(--text-ui); color: var(--on-dark-variant); }
+
+/* ---------- from your clinic ---------- */
+
+.clinic-card {
+  width: 100%; max-width: 460px; padding: 18px; border-radius: var(--radius-card);
+  background: #fff; border: 1px solid var(--outline-variant); box-shadow: var(--shadow-raised);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.clinic-card__head { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-label); }
+.clinic-card__head span { color: var(--on-surface-dim); }
+.clinic-card__photos { display: flex; gap: 6px; }
+.clinic-card__photos .photo { flex: 1; aspect-ratio: 1 / 1; border-radius: 12px; }
+.clinic-card__photos .is-selected { outline-offset: 2px; }
+.clinic-card__labels { display: flex; justify-content: space-between; font-size: var(--text-caption); color: var(--on-surface-dim); }
+.clinic-card__labels .is-accent { color: var(--primary); font-weight: 600; }
+
+/* ---------- disclaimer ---------- */
+
+.disclaimer { padding-block: 0 56px; }
+.disclaimer p {
+  max-width: 760px; margin: 0 auto; padding: 18px 22px; border-radius: 18px;
+  background: var(--surface-container-low); border: 1px solid var(--outline-variant);
+  font-size: var(--text-small); color: var(--on-surface-variant);
+}
+.disclaimer strong { color: var(--on-secondary-container); }
+
+@media (max-width: 760px) {
+  .waitlist__row { flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .waitlist__row input[type="email"] { flex: 0 0 auto; width: 100%; padding: 0 20px; background: #fff; border: 1px solid var(--outline); }
+  .waitlist__row .btn { width: 100%; margin-left: 0; }
+  .waitlist__note { padding-left: 0; text-align: center; }
+  .speech-bubble { max-width: 92%; font-size: var(--text-body); }
+  .hero__copy .waitlist { margin-top: 12px; gap: 12px; }
+  .hero__visual--phone { margin-top: 16px; }
+}

@@ -1,0 +1,76 @@
+{% set p = c.progress %}
+<section class="section section--blush">
+  <div class="container stack-xl">
+    <div class="section-head">
+      <span class="eyebrow">{{ p.eyebrow }}</span>
+      <h2 class="title reveal">{{ p.heading }}</h2>
+      <p class="section-intro">{{ p.intro }}</p>
+    </div>
+
+    <div class="card-row card-row--thirds">
+      <article class="card card--lift reveal">
+        <div class="card__text">
+          <h3>{{ p.area.title }}</h3>
+          <p>{{ p.area.body }}</p>
+        </div>
+        <div class="mini-panel" role="img" aria-label="{{ p.area.aria }}">
+          <div class="chips chips--small">
+            {% for area in p.area.areas %}
+            <span class="chip{% if loop.first %} chip--active{% endif %}">{{ area }}</span>
+            {% endfor %}
+          </div>
+          <div class="mini-panel__pair">
+            <figure><div class="photo photo--s1 photo--landscape"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
+            <figure><div class="photo photo--s4 photo--landscape is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(4) }}</figcaption></figure>
+          </div>
+          <span class="mini-panel__caption">{{ p.area.caption }}</span>
+        </div>
+      </article>
+
+      <article class="card card--lift reveal">
+        <div class="card__text">
+          <h3>{{ p.treatment.title }}</h3>
+          <p>{{ p.treatment.body }}</p>
+        </div>
+        <div class="mini-panel" role="img" aria-label="{{ p.treatment.aria }}">
+          <div class="chips chips--small">
+            {% for treatment in p.treatment.treatments %}
+            <span class="chip{% if loop.index == 2 %} chip--active{% endif %}">{{ treatment }}</span>
+            {% endfor %}
+          </div>
+          <span class="mini-panel__label">{{ p.treatment.sessions_label }}</span>
+          <div class="mini-panel__strip">
+            {% for n in range(1, 6) %}
+            <figure><div class="photo photo--s{{ n }} photo--portrait{% if loop.last %} is-selected{% endif %}"></div><figcaption{% if loop.last %} class="is-accent"{% endif %}>{{ n }}</figcaption></figure>
+            {% endfor %}
+          </div>
+          <div class="mini-panel__footer">
+            <span>{{ p.treatment.caption }}</span>
+            <span class="pill pill--accent pill--small">{{ p.treatment.compare }}</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--lift reveal">
+        <div class="card__text">
+          <h3>{{ p.patient.title }}</h3>
+          <p>{{ p.patient.body }}</p>
+        </div>
+        <ol class="mini-panel timeline" role="img" aria-label="{{ p.patient.aria }}">
+          {% set timeline_photos = [5, 3, 2, 1] %}
+          {% for entry in p.patient.timeline %}
+          {% if not loop.first %}<li class="timeline__link" aria-hidden="true"></li>{% endif %}
+          <li class="timeline__entry">
+            <div class="photo photo--s{{ timeline_photos[loop.index0] }} timeline__thumb"></div>
+            <div class="timeline__text">
+              <strong>{{ entry.title }}</strong>
+              <span>{{ entry.date }}</span>
+            </div>
+            {% if loop.first %}<span class="pill pill--soft pill--small">{{ p.patient.latest }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
