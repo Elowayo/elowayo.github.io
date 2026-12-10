@@ -26,7 +26,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Python 3.9 builds exist only up to Ubuntu 24.04; ubuntu-latest is newer.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out site
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0

@@ -18,7 +18,8 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Python 3.9 builds exist only up to Ubuntu 24.04; ubuntu-latest is newer.
+    runs-on: ubuntu-24.04
     env:
       # Secrets are withheld from fork and Dependabot PRs. Without the legal
       # documents BuiltSiteTest skips itself and build.py cannot run, so those
