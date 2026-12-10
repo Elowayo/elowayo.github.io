@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elowa Open Graph images</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../assets/fonts/Fraunces-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Elowa KR"; src: url("../../assets/fonts/ElowaKR-subset.woff2") format("woff2"); font-weight: 100 900; }
+
+:root {
+  --primary: #722164;
+  --on-primary-container: #33062b;
+  --primary-container: #f0d5e6;
+  --tertiary: #fcc62e;
+  --on-tertiary: #2e2100;
+  --surface: #fefcfe;
+  --surface-blush: #f7eef6;
+  --surface-dark: #231a1d;
+  --surface-dark-raised: #2f2329;
+  --outline-dark: #4a3a43;
+  --on-surface: #231a1d;
+  --on-surface-variant: #544449;
+  --on-surface-dim: #7a686e;
+  --on-dark: #ffffff;
+  --on-dark-variant: #e3d3dd;
+  --accent-on-dark: #e9a9d6;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-kr: "Elowa KR", "Apple SD Gothic Neo", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+.card { display: none; position: relative; width: 1200px; height: 630px; overflow: hidden; }
+.card:target { display: block; }
+.card--light { background: var(--surface-blush); }
+.card--dark { background: var(--surface-dark); }
+:lang(ko) { font-family: var(--font-kr); }
+
+.copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+.brand { display: flex; align-items: center; margin-bottom: 36px; }
+.brand__mark { width: 55px; height: 44px; margin-right: 14px; }
+.brand__wordmark { font-family: var(--font-display); font-weight: 500; font-size: 38px; line-height: 1; color: var(--primary); }
+.card--dark .brand__wordmark { color: var(--accent-on-dark); }
+.brand__chip { margin-left: 13px; padding: 7px 15px; border-radius: 999px; background: var(--primary); color: var(--on-dark); font-family: var(--font-sans); font-weight: 500; font-size: 19px; line-height: 1.2; }
+.brand__chip:lang(ko) { font-family: var(--font-kr); font-weight: 600; letter-spacing: -0.01em; }
+
+.eyebrow { margin-bottom: 20px; font-family: var(--font-sans); font-weight: 600; font-size: 23px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-variant); }
+.eyebrow:lang(ko) { font-family: var(--font-kr); font-size: 25px; letter-spacing: 0; text-transform: none; }
+
+.headline { font-family: var(--font-display); font-weight: 400; font-size: 68px; line-height: 1.1; letter-spacing: -0.01em; color: var(--on-surface); }
+.card--dark .headline { color: var(--on-dark); }
+.headline:lang(ko) { font-family: var(--font-kr); font-weight: 700; font-size: 62px; line-height: 1.2; letter-spacing: -0.03em; }
+.headline--long { font-size: 64px; }
+.headline--long:lang(ko) { font-size: 58px; }
+
+.phone { position: absolute; right: 72px; top: 120px; width: 360px; height: 600px; padding: 16px; border-radius: 42px; background: var(--surface-dark); }
+.card--dark .phone { background: var(--surface-dark-raised); border: 1px solid var(--outline-dark); }
+.screen { height: 100%; padding: 44px 24px 0; border-radius: 28px; background: var(--surface); overflow: hidden; }
+.screen__title { font-family: var(--font-sans); font-weight: 600; font-size: 24px; color: var(--on-surface); }
+.screen__title:lang(ko) { font-family: var(--font-kr); }
+.screen__meta { margin-top: 4px; font-family: var(--font-sans); font-size: 18px; color: var(--on-surface-dim); }
+.screen__meta:lang(ko) { font-family: var(--font-kr); }
+
+.visits { display: flex; gap: 12px; margin-top: 22px; }
+.visit { flex: 1; }
+.visit__photo { display: block; width: 100%; aspect-ratio: 68 / 88; border-radius: 12px; }
+.visit__photo--latest { outline: 3px solid var(--primary); outline-offset: 0; }
+.visit__label { margin-top: 8px; font-family: var(--font-sans); font-weight: 600; font-size: 16px; color: var(--on-surface-variant); }
+.visit__label:lang(ko) { font-family: var(--font-kr); }
+.visit__label--latest { color: var(--primary); }
+
+.chip { display: inline-block; margin-top: 24px; padding: 6px 15px; border-radius: 999px; font-family: var(--font-sans); font-weight: 600; font-size: 17px; }
+.chip:lang(ko) { font-family: var(--font-kr); }
+.chip--treatment { background: var(--primary-container); color: var(--on-primary-container); }
+.chip--checkin { background: var(--tertiary); color: var(--on-tertiary); }
+
+.card--default { display: none; align-items: center; justify-content: center; gap: 36px; }
+.card--default:target { display: flex; }
+.default__mark { width: 264px; height: 214px; }
+.default__wordmark { font-family: var(--font-display); font-weight: 500; font-size: 120px; letter-spacing: -0.01em; color: var(--primary); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="client" viewBox="16 18 68 88">
+      <rect width="100" height="130" fill="#f3e6ea"/>
+      <path d="M20 120 C13 82 15 42 33 27 C45 17 62 17 73 25 C89 38 88 82 82 120Z" fill="#4a2e28"/>
+      <path d="M8 130 C11 108 30 100 50 100 C70 100 89 108 92 130Z" fill="#cdb0c3"/>
+      <path d="M41 82 L41 99 Q50 105 59 99 L59 82Z" fill="#d9a790"/>
+      <path d="M41 86 Q50 92 59 86 L59 82 L41 82Z" fill="#c8937c"/>
+      <ellipse cx="28" cy="61" rx="3.6" ry="5.6" fill="#e3b49e"/>
+      <ellipse cx="72" cy="61" rx="3.6" ry="5.6" fill="#e3b49e"/>
+      <path d="M28.5 55 C28.5 38 38 30.5 50 30.5 C62 30.5 71.5 38 71.5 55 C71.5 71 63.5 87.5 50 89 C36.5 87.5 28.5 71 28.5 55Z" fill="#efc9b4"/>
+      <path d="M26 60 C23 36 36 23.5 52 23.5 C67 23.5 77 34 75.5 56 C71 43 63 36.5 53 35.5 C47 41 38 45 30 47 C28 51 26.8 55.5 26 60Z" fill="#4a2e28"/>
+      <path d="M27 50 C22 72 23 96 19 113 L27 113 C29 92 29 72 30.5 57Z" fill="#4a2e28"/>
+      <path d="M73 47 C78 70 77 96 81 113 L73 113 C71 92 71 70 70 55Z" fill="#4a2e28"/>
+      <path d="M36.5 50.5 Q41 48 45.5 49.6" fill="none" stroke="#5a3a32" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M54.5 49.6 Q59 48 63.5 50.5" fill="none" stroke="#5a3a32" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M37.5 56.5 Q41.2 53.8 45 56.3 Q41.2 57.9 37.5 56.5Z" fill="#3a2420"/>
+      <path d="M55 56.3 Q58.8 53.8 62.5 56.5 Q58.8 57.9 55 56.3Z" fill="#3a2420"/>
+      <path d="M50.5 59 Q49 66 50 68 Q51.5 69.2 53.2 68.2" fill="none" stroke="#c88e77" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M44.5 75.2 Q47.5 73.8 50 74.6 Q52.5 73.8 55.5 75.2 Q50 80.2 44.5 75.2Z" fill="#c97b76"/>
+    </symbol>
+    <symbol id="blemishes" viewBox="16 18 68 88">
+      <ellipse cx="38.5" cy="66" rx="6.5" ry="4.2" fill="#e08575" opacity=".42"/>
+      <ellipse cx="61.5" cy="66" rx="6.5" ry="4.2" fill="#e08575" opacity=".42"/>
+      <ellipse cx="52" cy="42" rx="5" ry="2" fill="#e08575" opacity=".25"/>
+      <circle cx="36" cy="64" r="1" fill="#b0614f"/>
+      <circle cx="40" cy="68.5" r=".9" fill="#b0614f"/>
+      <circle cx="34.5" cy="69" r=".8" fill="#b0614f"/>
+      <circle cx="63" cy="63.5" r="1" fill="#b0614f"/>
+      <circle cx="65.5" cy="68" r=".9" fill="#b0614f"/>
+      <circle cx="55" cy="43" r=".8" fill="#b0614f"/>
+      <circle cx="47" cy="83" r=".9" fill="#b0614f"/>
+      <ellipse cx="60" cy="71.5" rx="3" ry="2" fill="#c0866f" opacity=".35"/>
+    </symbol>
+    <symbol id="glow" viewBox="16 18 68 88">
+      <ellipse cx="38" cy="66" rx="5" ry="3" fill="#f2a9a6" opacity=".35"/>
+      <ellipse cx="62" cy="66" rx="5" ry="3" fill="#f2a9a6" opacity=".35"/>
+      <ellipse cx="40" cy="61.5" rx="3.2" ry="1.3" fill="#fff" opacity=".45"/>
+      <ellipse cx="51" cy="63" rx="1" ry="2.6" fill="#fff" opacity=".35"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section id="home-en" class="card card--light">
+  <div class="copy">
+    <div class="brand"><img class="brand__mark" src="../../assets/img/elo.svg" alt=""><span class="brand__wordmark">Elowa</span><span class="brand__chip">for Business</span></div>
+    <p class="headline">Let your results do the selling.</p>
+  </div>
+  <div class="phone"><div class="screen">
+    <p class="screen__title">Elo W.</p>
+    <p class="screen__meta">3 treatments · 9 visits</p>
+    <div class="visits">
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><use href="#blemishes"/></svg><p class="visit__label">Visit 1</p></div>
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><g opacity=".45"><use href="#blemishes"/></g></svg><p class="visit__label">Visit 5</p></div>
+      <div class="visit"><svg class="visit__photo visit__photo--latest"><use href="#client"/><use href="#glow"/></svg><p class="visit__label visit__label--latest">Visit 9</p></div>
+    </div>
+    <span class="chip chip--treatment">Laser toning</span>
+  </div></div>
+</section>
+
+<section id="home-ko" class="card card--light" lang="ko">
+  <div class="copy">
+    <div class="brand"><img class="brand__mark" src="../../assets/img/elo.svg" alt=""><span class="brand__wordmark" lang="en">Elowa</span><span class="brand__chip">비즈니스용</span></div>
+    <p class="headline">달라진 피부,<br>사진으로<br>보여주세요.</p>
+  </div>
+  <div class="phone"><div class="screen">
+    <p class="screen__title">김지은 고객님</p>
+    <p class="screen__meta">관리 3종 · 방문 9회</p>
+    <div class="visits">
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><use href="#blemishes"/></svg><p class="visit__label">1회차</p></div>
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><g opacity=".45"><use href="#blemishes"/></g></svg><p class="visit__label">5회차</p></div>
+      <div class="visit"><svg class="visit__photo visit__photo--latest"><use href="#client"/><use href="#glow"/></svg><p class="visit__label visit__label--latest">9회차</p></div>
+    </div>
+    <span class="chip chip--treatment">레이저 토닝</span>
+  </div></div>
+</section>
+
+<section id="patients-en" class="card card--dark">
+  <div class="copy">
+    <div class="brand"><img class="brand__mark" src="../../assets/img/elo.svg" alt=""><span class="brand__wordmark">Elowa</span></div>
+    <p class="eyebrow">Skin progress journal</p>
+    <p class="headline headline--long">See the changes you can't spot in the mirror.</p>
+  </div>
+  <div class="phone"><div class="screen">
+    <p class="screen__title">Today vs last month</p>
+    <div class="visits">
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><use href="#blemishes"/></svg><p class="visit__label">Nov 10</p></div>
+      <div class="visit"><svg class="visit__photo visit__photo--latest"><use href="#client"/><use href="#glow"/></svg><p class="visit__label visit__label--latest">Today</p></div>
+    </div>
+    <span class="chip chip--checkin">1-min check-in</span>
+  </div></div>
+</section>
+
+<section id="patients-ko" class="card card--dark" lang="ko">
+  <div class="copy">
+    <div class="brand"><img class="brand__mark" src="../../assets/img/elo.svg" alt=""><span class="brand__wordmark" lang="en">Elowa</span></div>
+    <p class="eyebrow">피부 변화 기록</p>
+    <p class="headline headline--long">거울만 봐선 몰랐던<br>피부 변화,<br>한눈에 만나보세요.</p>
+  </div>
+  <div class="phone"><div class="screen">
+    <p class="screen__title">오늘 vs 한 달 전</p>
+    <div class="visits">
+      <div class="visit"><svg class="visit__photo"><use href="#client"/><use href="#blemishes"/></svg><p class="visit__label">11월 10일</p></div>
+      <div class="visit"><svg class="visit__photo visit__photo--latest"><use href="#client"/><use href="#glow"/></svg><p class="visit__label visit__label--latest">오늘</p></div>
+    </div>
+    <span class="chip chip--checkin">1분 기록</span>
+  </div></div>
+</section>
+
+<section id="default" class="card card--light card--default">
+  <img class="default__mark" src="../../assets/img/elo.svg" alt="">
+  <span class="default__wordmark">Elowa</span>
+</section>
+
+</body>
+</html>
