@@ -120,7 +120,7 @@
         }
       },
       "capture": {
-        "eyebrow": "Guided capture · Auto-align",
+        "eyebrow": "Guided capture · One-tap alignment",
         "heading": "Every photo, the same angle.",
         "intro": "A before-and-after only convinces when the angle matches. Elowa makes that the default, whoever is holding the camera.",
         "guides": {
@@ -133,8 +133,8 @@
         },
         "align": {
           "kicker": "02 · After you shoot",
-          "title": "Aligned automatically",
-          "body": "Elowa lines up each before-and-after pair for you, so the comparison is about the skin, not the angle.",
+          "title": "Aligned in one tap",
+          "body": "One tap and Elowa lines up the pair by the eyes, nose and mouth, so the comparison is about the skin, not the angle.",
           "aria": "A before photo and an after photo, shown as shot or aligned",
           "before": "Session 1",
           "after": "Session 5",
@@ -146,7 +146,7 @@
       "sequence": {
         "eyebrow": "Session by session",
         "heading": "Show exactly what each session did.",
-        "body": "Guides and automatic alignment keep every session lined up, so the change is easy to see. Scroll through five microneedling sessions the way you'd show them in the consult.",
+        "body": "Capture guides and photo alignment keep every session lined up, so the change is easy to see. Scroll through five microneedling sessions the way you'd show them in the consult.",
         "aria": "One client's microneedling, session 1 to session 5",
         "session_label": "Session {} of {}"
       },
