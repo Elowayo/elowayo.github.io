@@ -16,7 +16,8 @@
     "clinics": "For business",
     "patients": "For you",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "terms": "Terms of Service",
+    "example_faces_note": "Faces shown are AI-generated examples, not real clients."
   },
   "header_cta": {
     "label": "Book a demo",
@@ -183,8 +184,8 @@
           "compare": "Compare session 1 → 5"
         },
         "patient": {
-          "title": "The whole client",
-          "body": "See every treatment a client has had, in one view. Spot what's working and plan what comes next.",
+          "title": "By client",
+          "body": "See every treatment a client has had on one timeline. Spot what's working and plan what comes next.",
           "aria": "One client's overall timeline across several treatments",
           "latest": "Latest",
           "timeline": [
@@ -280,6 +281,7 @@
         "intro": "Follow the on-screen guides and every photo lines up the same way, so you can compare even small changes.",
         "line_up": {
           "visual": "Light and angle match last time",
+          "hint": "Move into the outline",
           "title": "Line up",
           "body": "On-screen guides hold your angle, distance and framing steady. Elowa checks the light and tilt, and tells you when either has drifted since last time."
         },
@@ -294,6 +296,7 @@
         },
         "compare": {
           "title": "Spot what changed",
+          "drag_label": "Drag to compare last month and today",
           "body": "See what the mirror misses. Pick any two days and slide between them, or set them side by side."
         }
       },

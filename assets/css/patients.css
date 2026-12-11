@@ -49,27 +49,25 @@
 
 /* ---------- how it works ---------- */
 
-.step-visual { position: relative; height: 180px; border-radius: var(--radius-panel); overflow: hidden; }
+.step-visual { position: relative; width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-panel); overflow: hidden; }
 .step-visual--camera { background: radial-gradient(60% 55% at 50% 45%, var(--camera-light), var(--camera-dark) 80%); }
-.step-visual__outline {
-  position: absolute; left: 50%; top: 46%; width: 96px; height: 124px; margin: -62px 0 0 -48px;
-  border-radius: 50%; border: 3px solid var(--capture-ok); box-shadow: 0 0 0 6px var(--capture-ok-halo);
+.step-visual__guide { top: 42%; width: 36%; }
+.step-visual__hint, .step-visual__note {
+  bottom: 12px; width: max-content; max-width: calc(100% - 24px); padding: 4px 10px;
+  font-size: var(--text-micro); line-height: 1.35; text-align: center;
 }
-.step-visual__face { position: absolute; left: 50%; top: 46%; width: 84px; height: 106px; margin: -53px 0 0 -42px; }
-.step-visual__note {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-  padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .92);
-  font-size: var(--text-micro); font-weight: 600; white-space: nowrap;
-}
-.step-visual--poses { background: var(--surface-container-low); display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 18px; }
-.step-visual--poses figure { width: 30%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.step-visual--poses { background: var(--surface-container-low); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.step-visual--poses figure { width: 38%; flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.step-visual--poses .is-front { position: relative; z-index: 1; width: 48%; margin-inline: -12%; }
 .step-visual--poses .photo { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; }
-.step-visual--poses figure:first-child .photo { transform: scaleX(-1); }
 .step-visual--poses figcaption { font-size: var(--text-micro); font-weight: 600; color: var(--on-surface-dim); }
 .step-visual--poses .is-front .photo { outline: 2px solid var(--primary); outline-offset: 2px; }
 .step-visual--poses .is-front figcaption { color: var(--primary); }
-.step-visual--pair { display: flex; gap: 3px; }
-.step-visual--pair .photo { flex: 1; }
+.step-visual--compare .compare { position: absolute; inset: 0; }
+@media (min-width: 761px) {
+  .how__cards { flex-wrap: nowrap; }
+  .how__cards > .card { flex-basis: 0; }
+}
 
 /* ---------- privacy promises ---------- */
 
@@ -114,5 +112,9 @@
   .waitlist__note, .waitlist .form-notice { text-align: center; }
   .speech-bubble { max-width: 92%; font-size: var(--text-body); }
   .hero__copy .waitlist { margin-top: 12px; gap: 12px; }
-  .hero__visual--phone { margin-top: 16px; }
+  .hero--patients .hero__inner { gap: 36px; padding-bottom: 0; }
+  .hero--patients .hero__copy { align-items: center; text-align: center; }
+  .hero--patients .text-link, .hero--patients .eyebrow-pill { align-self: center; }
+  .hero--patients .phone { width: 256px; }
+  .hero__visual--phone { height: 420px; align-items: flex-start; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
 }

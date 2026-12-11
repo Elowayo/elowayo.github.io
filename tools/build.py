@@ -74,11 +74,12 @@ class Page:
     is_legal: bool = False
     app_listing: Optional[AppListing] = None
     has_own_share_image: bool = False
+    shows_example_faces: bool = False
 
 
 PAGES = [
-    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True),
-    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android")), has_own_share_image=True),
+    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True, shows_example_faces=True),
+    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android")), has_own_share_image=True, shows_example_faces=True),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
 ]
@@ -208,6 +209,7 @@ def render_page(env, lang, strings, page):
     context = {
         "lang": lang,
         "page": page.key,
+        "shows_example_faces": page.shows_example_faces,
         "t": strings,
         "meta": page_strings,
         "share": share_card(lang, strings, page),

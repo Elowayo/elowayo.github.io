@@ -11,5 +11,8 @@
       <a href="{{ url(other.code, page) }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ other.name }}</a>
       {% endfor %}
     </nav>
+    {% if shows_example_faces %}
+    <p class="site-footer__note">{{ t.footer.example_faces_note }}</p>
+    {% endif %}
   </div>
 </footer>

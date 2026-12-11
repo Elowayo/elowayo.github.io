@@ -7,7 +7,7 @@
       <p class="section-intro">{{ p.intro }}</p>
     </div>
 
-    <div class="card-row card-row--thirds">
+    <div class="card-row card-row--thirds progress__cards">
       <article class="card card--lift reveal">
         <div class="card__text">
           <h3>{{ p.area.title }}</h3>
@@ -20,8 +20,8 @@
             {% endfor %}
           </div>
           <div class="mini-panel__pair">
-            <figure><div class="photo photo--s1 photo--landscape"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
-            <figure><div class="photo photo--s4 photo--landscape is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(4) }}</figcaption></figure>
+            <figure><div class="photo photo--s1 photo--portrait"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
+            <figure><div class="photo photo--s4 photo--portrait is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(4) }}</figcaption></figure>
           </div>
           <span class="mini-panel__caption">{{ p.area.caption }}</span>
         </div>

@@ -168,6 +168,14 @@ class BuiltSiteTest(unittest.TestCase):
                 with self.subTest(lang=lang, page=page.key):
                     self.assertEqual(html.count("<form"), html.count(privacy_link))
 
+    def test_pages_with_faces_say_in_the_footer_that_they_are_ai_generated(self):
+        for lang in build.published_languages(build.load_site_config()):
+            note = build.load_strings(lang)["footer"]["example_faces_note"]
+            for page in build.PAGES:
+                html = self.read_built_page(lang, page)
+                with self.subTest(lang=lang, page=page.key):
+                    self.assertEqual('class="photo ' in html, note in html)
+
     def meta_content(self, html, attribute, name):
         match = re.search(rf'<meta {attribute}="{re.escape(name)}" content="([^"]*)">', html)
         self.assertIsNotNone(match, f"no {name} meta tag")

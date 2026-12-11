@@ -6,12 +6,15 @@
       <h2 class="title reveal">{{ how.heading }}</h2>
       <p class="section-intro">{{ how.intro }}</p>
     </div>
-    <div class="card-row card-row--thirds">
+    <div class="card-row card-row--thirds how__cards">
       <article class="card card--lift reveal">
         <div class="step-visual step-visual--camera" aria-hidden="true">
-          <div class="step-visual__outline"></div>
-          <div class="step-visual__face photo-head"></div>
-          <span class="step-visual__note">{{ how.line_up.visual }}</span>
+          <div class="face-guide step-visual__guide">
+            <div class="face-guide__window"><div class="photo photo--s1 face-guide__face"></div></div>
+            <div class="face-guide__outline"></div>
+          </div>
+          <span class="face-guide-hint step-visual__hint">{{ how.line_up.hint }}</span>
+          <span class="face-guide-ok step-visual__note">{{ how.line_up.visual }}</span>
         </div>
         <div class="card__text">
           <span class="card__number">01</span>
@@ -21,8 +24,9 @@
       </article>
       <article class="card card--lift reveal">
         <div class="step-visual step-visual--poses" aria-hidden="true">
+          {% set pose_slots = ["photo--left", "photo--s5", "photo--right"] %}
           {% for pose in how.poses.labels %}
-          <figure class="{% if loop.index == 2 %}is-front{% endif %}"><div class="photo {% if loop.index == 2 %}photo--s5{% else %}photo--turn{% endif %}"></div><figcaption>{{ pose }}</figcaption></figure>
+          <figure class="{% if loop.index == 2 %}is-front{% endif %}"><div class="photo {{ pose_slots[loop.index0] }}"></div><figcaption>{{ pose }}</figcaption></figure>
           {% endfor %}
         </div>
         <div class="card__text">
@@ -32,9 +36,18 @@
         </div>
       </article>
       <article class="card card--lift reveal">
-        <div class="step-visual step-visual--pair" aria-hidden="true">
-          <div class="photo photo--s3"><span class="chip-label chip-label--left">{{ t.phone.last_month }}</span></div>
-          <div class="photo photo--s5"><span class="chip-label chip-label--right">{{ t.phone.today }}</span></div>
+        <div class="step-visual step-visual--compare">
+          <div class="compare" data-compare>
+            <div class="compare__slider">
+              <div class="photo photo--s5"></div>
+              <div class="photo photo--s3 compare__before"></div>
+              <span class="chip-label chip-label--left">{{ t.phone.last_month }}</span>
+              <span class="chip-label chip-label--right">{{ t.phone.today }}</span>
+              <div class="compare__line" aria-hidden="true"></div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ how.compare.drag_label }}" data-compare-range>
+              <div class="compare__handle" aria-hidden="true">{% include "partials/icons/arrows.svg" %}</div>
+            </div>
+          </div>
         </div>
         <div class="card__text">
           <span class="card__number">03</span>
