@@ -120,7 +120,7 @@
         }
       },
       "capture": {
-        "eyebrow": "Guided capture · Photo alignment",
+        "eyebrow": "Guided capture · One-tap alignment",
         "heading": "Every photo, the same angle.",
         "intro": "A before-and-after only convinces when the angle matches. Elowa makes that the default, whoever is holding the camera.",
         "guides": {
@@ -133,8 +133,8 @@
         },
         "align": {
           "kicker": "02 · After you shoot",
-          "title": "Lined up for you",
-          "body": "Elowa lines up each before-and-after pair for you, so the comparison is about the skin, not the angle.",
+          "title": "Aligned in one tap",
+          "body": "One tap and Elowa lines up the pair by the eyes, nose and mouth, so the comparison is about the skin, not the angle.",
           "aria": "A before photo and an after photo, shown as shot or aligned",
           "before": "Session 1",
           "after": "Session 5",
