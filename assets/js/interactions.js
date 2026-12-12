@@ -1,6 +1,6 @@
 (function () {
   document.documentElement.classList.add("has-js");
-  const FOLD_THRESHOLD = 0.5;
+  const IN_VIEW_THRESHOLD = 0.5;
 
   function markPressed(buttons, isPressed) {
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(isPressed(button))));
@@ -31,16 +31,16 @@
     }));
   }
 
-  function initFold(root) {
+  function initPlayInView(root) {
     if (!("IntersectionObserver" in window)) {
       root.classList.add("is-played");
       return;
     }
     const observer = new IntersectionObserver((entries) => {
       const entry = entries[entries.length - 1];
-      if (entry.intersectionRatio >= FOLD_THRESHOLD) root.classList.add("is-played");
+      if (entry.intersectionRatio >= IN_VIEW_THRESHOLD) root.classList.add("is-played");
       else if (!entry.isIntersecting) root.classList.remove("is-played");
-    }, { threshold: [0, FOLD_THRESHOLD] });
+    }, { threshold: [0, IN_VIEW_THRESHOLD] });
     observer.observe(root);
   }
 
@@ -90,6 +90,6 @@
 
   document.querySelectorAll("[data-compare]").forEach(initCompare);
   document.querySelectorAll("[data-align]").forEach(initAlign);
-  document.querySelectorAll("[data-fold]").forEach(initFold);
+  document.querySelectorAll("[data-play-in-view]").forEach(initPlayInView);
   document.querySelectorAll("[data-form]").forEach(initForm);
 })();

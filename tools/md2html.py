@@ -14,6 +14,15 @@ def slug(s):
     s = re.sub(r'[^\w\s-]', '', s).strip().lower()
     return re.sub(r'[\s_]+', '-', s)
 
+def header_cell(text):
+    return f'<th scope="col">{inline(text)}</th>' if text else '<td></td>'
+
+def render_table(head, rows, heading_id):
+    header = ''.join(header_cell(c) for c in head)
+    body = ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows)
+    region = f' role="region" aria-labelledby="{heading_id}"' if heading_id else ''
+    return f'<div class="table-wrap"{region} tabindex="0"><table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div>'
+
 def convert(md, ids=None):
     """ids: optional {heading text: id} overrides, for anchors that must stay
     stable across languages (e.g. the app links terms.html#5a-usage-measurement)."""
@@ -21,6 +30,7 @@ def convert(md, ids=None):
     lines = md.split('\n')
     out, toc = [], []
     i, in_list = 0, False
+    heading_id = None
     def close():
         nonlocal in_list
         if in_list:
@@ -47,9 +57,7 @@ def convert(md, ids=None):
             rows = []
             while i < len(lines) and lines[i].lstrip().startswith('|'):
                 rows.append(cells(lines[i])); i += 1
-            th = ''.join(f'<th scope="col">{inline(c)}</th>' for c in head)
-            body = ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows)
-            out.append(f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
+            out.append(render_table(head, rows, heading_id))
             continue
         m = re.match(r'^(#{1,6})\s+(.*)$', ln)
         if m:
@@ -59,7 +67,7 @@ def convert(md, ids=None):
             if lvl == 1:
                 i += 1; continue  # title handled by page template
             plain = re.sub(r'\*\*|\*', '', raw).strip()
-            sid = ids.get(plain) or slug(plain)
+            sid = heading_id = ids.get(plain) or slug(plain)
             if lvl == 2:
                 toc.append((sid, inline(re.sub(r'\*\*|\*', '', raw))))
             out.append(f'<h{lvl} id="{sid}">{txt}</h{lvl}>')
