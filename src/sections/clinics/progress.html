@@ -56,20 +56,20 @@
           <h3>{{ p.patient.title }}</h3>
           <p>{{ p.patient.body }}</p>
         </div>
-        <ol class="mini-panel timeline" role="img" aria-label="{{ p.patient.aria }}">
+        <div class="mini-panel timeline" role="img" aria-label="{{ p.patient.aria }}">
           {% set timeline_photos = [5, 3, 2, 1] %}
           {% for entry in p.patient.timeline %}
-          {% if not loop.first %}<li class="timeline__link" aria-hidden="true"></li>{% endif %}
-          <li class="timeline__entry">
+          {% if not loop.first %}<div class="timeline__link"></div>{% endif %}
+          <div class="timeline__entry">
             <div class="photo photo--s{{ timeline_photos[loop.index0] }} timeline__thumb"></div>
             <div class="timeline__text">
               <strong>{{ entry.title }}</strong>
               <span>{{ entry.date }}</span>
             </div>
             {% if loop.first %}<span class="pill pill--soft pill--small">{{ p.patient.latest }}</span>{% endif %}
-          </li>
+          </div>
           {% endfor %}
-        </ol>
+        </div>
       </article>
     </div>
   </div>

@@ -88,7 +88,6 @@
   margin: 2.75rem 0 0.9rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--outline-variant);
-  scroll-margin-top: 90px;
 }
 .doc h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 .doc h3 {
@@ -96,7 +95,6 @@
   font-weight: 700;
   color: var(--on-surface);
   margin: 1.9rem 0 0.6rem;
-  scroll-margin-top: 90px;
 }
 .doc strong { color: var(--on-surface); }
 .doc ul { margin: 0 0 1.15rem; padding-left: 1.25rem; }
@@ -131,6 +129,7 @@
   padding: 0.55rem 0.7rem;
   border-bottom: 1px solid var(--outline-variant);
 }
+.doc thead td { background: var(--surface-container-low); }
 .doc th { color: var(--on-surface); font-weight: 600; background: var(--surface-container-low); }
 .doc blockquote {
   margin: 0 0 1.5rem;
