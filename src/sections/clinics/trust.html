@@ -7,7 +7,7 @@
       </div>
       <ul class="check-list">
         {% for point in c.trust.points %}
-        <li>{% include "partials/icons/check.svg" %}<span>{{ point }}</span></li>
+        <li>{% include "partials/icons/check.svg" %}<span>{% if point is mapping %}<strong>{{ point.label }}:</strong> {{ point.body }}{% else %}{{ point }}{% endif %}</span></li>
         {% endfor %}
       </ul>
     </div>

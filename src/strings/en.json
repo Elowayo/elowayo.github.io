@@ -69,7 +69,7 @@
       "hero": {
         "eyebrow": "For clinics and aesthetics",
         "heading": "Let your results do the selling.",
-        "lede": "Capture, compare and share client before and after photos from one secure app, side by side or with a slider. No more moving photos from phone to computer, one by one.",
+        "lede": "Capture, compare and share your clients' before and after photos in one secure app. Skip the hassle of moving photos between devices or scrolling forever to find the right one.",
         "primary_cta": "Book a demo",
         "secondary_cta": "See how it works"
       },
@@ -127,11 +127,11 @@
           "steps": [
             {
               "title": "Snap",
-              "body": "Take photos in Elowa. On-screen guides line up every shot, and each photo is saved straight to the client's record."
+              "body": "Take photos in Elowa. On-screen guides help you line up every shot, and each photo saves straight to the client's record."
             },
             {
               "title": "Show",
-              "body": "Compare side by side or with a slider in the consult, and share approved photos."
+              "body": "Pull up progress photos during the consultation and compare them side by side or with a slider."
             }
           ]
         }
@@ -139,22 +139,20 @@
       "capture": {
         "eyebrow": "Guided capture · One-tap alignment",
         "heading": "Every photo, the same angle.",
-        "intro": "A before-and-after only convinces when the angle matches. Elowa makes that the default, whoever is holding the camera.",
+        "intro": "A before-and-after is only convincing when the angles match. Elowa's on-screen guides make that a snap, no matter who's behind the camera.",
         "guides": {
-          "kicker": "01 · While you shoot",
-          "title": "Guides on screen",
-          "body": "An outline shows exactly where the face goes, so every visit is framed the same way.",
+          "title": "On-screen guides",
+          "body": "Help your team position each client's face as they take the photo, so every visit is framed the same way.",
           "aria": "Camera screen with a face outline guide and a 'Face in frame' check",
           "hint": "Move into the outline",
           "ok": "Face in frame"
         },
         "align": {
-          "kicker": "02 · After you shoot",
           "title": "Aligned in one tap",
-          "body": "One tap and Elowa lines up the pair by the eyes, nose and mouth, so the comparison is about the skin, not the angle.",
+          "body": "With one tap, Elowa aligns your photos by the eyes, nose and mouth, keeping the focus on the skin, not the angle.",
           "aria": "A before photo and an after photo, shown as shot or aligned",
           "before": "Session 1",
-          "after": "Session 5",
+          "after": "Session 4",
           "toggle_label": "Alignment preview",
           "as_shot": "As shot",
           "aligned": "Aligned by Elowa"
@@ -163,14 +161,19 @@
       "sequence": {
         "eyebrow": "Session by session",
         "heading": "Show exactly what each session did.",
-        "body": "Capture guides and photo alignment keep every session lined up, so the change is easy to see. Scroll through five microneedling sessions the way you'd show them in the consult.",
+        "body": "Guided capture and one-tap alignment keep photos from every session lined up, so changes are easy to spot. Scroll through five microneedling sessions, just as you would with a client.",
         "aria": "One client's microneedling, session 1 to session 5",
-        "session_label": "Session {} of {}"
+        "session_label": "Session {} of {}",
+        "tap_compare": {
+          "body": "Guided capture and one-tap alignment keep photos from every session lined up, so changes are easy to spot. Tap through five microneedling sessions, just as you would with a client.",
+          "prompt": "Compare Session 1 with",
+          "session_label": "Session {}"
+        }
       },
       "progress": {
         "eyebrow": "Progress tracking",
-        "heading": "Progress photos for every area, treatment and client.",
-        "intro": "See how each area responds to each treatment, visit by visit.",
+        "heading": "Organize progress photos by treatment, area or client.",
+        "intro": "Quickly find the right photos using three intuitive filters, even mid-consultation.",
         "session_label": "Session {}",
         "area": {
           "title": "By area",
@@ -206,7 +209,7 @@
         },
         "treatment": {
           "title": "By treatment",
-          "body": "Follow one treatment session by session. Show what it did, and why the next session is worth booking.",
+          "body": "Track progress session by session. Show clients how far they've come and why the next session is worth booking.",
           "aria": "One client's progress by treatment",
           "treatments": [
             {
@@ -242,7 +245,7 @@
         },
         "patient": {
           "title": "By client",
-          "body": "See every treatment a client has had on one timeline. Spot what's working and plan what comes next.",
+          "body": "See a client's full treatment history on one timeline, so you can spot what's working and plan what's next.",
           "aria": "One client's overall timeline across several treatments",
           "latest": "Latest",
           "timeline": [
@@ -269,35 +272,47 @@
         "eyebrow": "What you get",
         "heading": "Turn great results into new clients and return visits.",
         "showcase": {
-          "title": "Let results sell for you",
-          "body": "Export polished side-by-sides and showcase approved photos on your site and social.",
+          "title": "Show off your best work",
+          "body": "Export polished side-by-sides and share client-approved photos on your website and social media.",
           "aria": "A social post showing an approved before-and-after",
           "account": "yourstudio",
           "badge": "Approved photo"
         },
         "proof": {
-          "title": "Proof, the moment they ask",
-          "body": "When a client says \"I don't see a difference,\" show them. Side by side or with a slider, their progress is clear in seconds."
+          "title": "Answer doubts on the spot",
+          "body": "When a client says, \"I don't see a difference,\" pull up their timeline by treatment or area and let the photos speak for themselves."
         },
         "rebook": {
-          "title": "Great results book the next visit",
-          "body": "Progress clients can see is progress they want more of. The consult is where the next treatment starts."
+          "title": "Give clients a reason to come back",
+          "body": "When clients can see how far they've come, the next treatment is an easy conversation."
         }
       },
       "trust": {
-        "heading": "Built for client privacy from day one.",
-        "body": "Clients notice when their photos go into a staff member's phone. With Elowa, they never do.",
+        "heading": "Client privacy starts the moment you take a photo.",
+        "body": "With Elowa, client photos never end up in a staff member's camera roll.",
         "points": [
-          "Stored securely in the cloud",
-          "Visible only to your team",
-          "Never saved to a camera roll or iCloud",
-          "Your data stays yours"
+          {
+            "label": "Secure storage",
+            "body": "Client photos and records are kept safely in the cloud."
+          },
+          {
+            "label": "Team-only access",
+            "body": "Client photos are visible only to your team."
+          },
+          {
+            "label": "Off personal phones",
+            "body": "Photos are never saved to your staff's camera rolls or iCloud."
+          },
+          {
+            "label": "Data ownership",
+            "body": "Your data stays yours."
+          }
         ]
       },
       "patient_app": {
         "eyebrow": "For your clients · The Elowa app",
         "heading": "Less time sending photos. More return visits.",
-        "body": "Clients can check their progress anytime in the Elowa app, and keep logging at home in about a minute. Clients who see their progress come back.",
+        "body": "With the Elowa app, clients can follow their own progress between visits. A check-in at home takes about a minute, and seeing the change gives them a reason to come back.",
         "soon": {
           "badge": "Coming soon",
           "title": "Send session photos straight to their app",

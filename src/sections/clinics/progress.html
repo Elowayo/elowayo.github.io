@@ -10,31 +10,6 @@
     <div class="card-row card-row--thirds progress__cards">
       <article class="card card--lift reveal">
         <div class="card__text">
-          <h3>{{ p.area.title }}</h3>
-          <p>{{ p.area.body }}</p>
-        </div>
-        {% set area_photos = [("s1", "s4"), ("neck-before", "neck-after"), ("arms-before", "arms-after"), ("abdomen-before", "abdomen-after"), ("thighs-before", "thighs-after")] %}
-        <div class="mini-panel" role="group" aria-label="{{ p.area.aria }}" data-view-switch>
-          <div class="chips chips--small">
-            {% for area in p.area.areas %}
-            <button type="button" class="chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-switch-to="{{ loop.index }}">{{ area.name }}</button>
-            {% endfor %}
-          </div>
-          {% for area in p.area.areas %}
-          {% set before_photo, after_photo = area_photos[loop.index0] %}
-          <div class="mini-panel__view" data-switch-view="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
-            <div class="mini-panel__pair">
-              <figure><div class="photo photo--{{ before_photo }} photo--portrait"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
-              <figure><div class="photo photo--{{ after_photo }} photo--portrait is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(area.sessions) }}</figcaption></figure>
-            </div>
-            <span class="mini-panel__caption">{{ area.caption }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </article>
-
-      <article class="card card--lift reveal">
-        <div class="card__text">
           <h3>{{ p.treatment.title }}</h3>
           <p>{{ p.treatment.body }}</p>
         </div>
@@ -75,6 +50,31 @@
                 <span data-session-slider hidden>{{ p.treatment.show_all }}</span>
               </button>
             </div>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+
+      <article class="card card--lift reveal">
+        <div class="card__text">
+          <h3>{{ p.area.title }}</h3>
+          <p>{{ p.area.body }}</p>
+        </div>
+        {% set area_photos = [("s1", "s4"), ("neck-before", "neck-after"), ("arms-before", "arms-after"), ("abdomen-before", "abdomen-after"), ("thighs-before", "thighs-after")] %}
+        <div class="mini-panel" role="group" aria-label="{{ p.area.aria }}" data-view-switch>
+          <div class="chips chips--small">
+            {% for area in p.area.areas %}
+            <button type="button" class="chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-switch-to="{{ loop.index }}">{{ area.name }}</button>
+            {% endfor %}
+          </div>
+          {% for area in p.area.areas %}
+          {% set before_photo, after_photo = area_photos[loop.index0] %}
+          <div class="mini-panel__view" data-switch-view="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+            <div class="mini-panel__pair">
+              <figure><div class="photo photo--{{ before_photo }} photo--portrait"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
+              <figure><div class="photo photo--{{ after_photo }} photo--portrait is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(area.sessions) }}</figcaption></figure>
+            </div>
+            <span class="mini-panel__caption">{{ area.caption }}</span>
           </div>
           {% endfor %}
         </div>

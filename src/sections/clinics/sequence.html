@@ -1,10 +1,14 @@
-<section class="sequence">
+{% set has_tap_compare = sessions_on_mobile == "tap-compare" %}
+<section class="sequence{% if has_tap_compare %} sequence--tap-compare{% endif %}">
   <div class="container sequence__track">
     <div class="sequence__sticky">
       <div class="sequence__copy">
         <span class="eyebrow">{{ c.sequence.eyebrow }}</span>
         <h2 class="title">{{ c.sequence.heading }}</h2>
-        <p class="section-intro">{{ c.sequence.body }}</p>
+        <p class="section-intro{% if has_tap_compare %} sequence__scroll-intro{% endif %}">{{ c.sequence.body }}</p>
+        {% if has_tap_compare %}
+        <p class="section-intro sequence__tap-intro">{{ c.sequence.tap_compare.body }}</p>
+        {% endif %}
         <div class="sequence__progress" aria-hidden="true"><div class="sequence__bar"></div></div>
       </div>
       <div class="sequence__stage" role="img" aria-label="{{ c.sequence.aria }}">
@@ -14,6 +18,9 @@
         </div>
         {% endfor %}
       </div>
+      {% if has_tap_compare %}
+{% include "sections/clinics/session-compare.html" %}
+      {% endif %}
     </div>
   </div>
 </section>
