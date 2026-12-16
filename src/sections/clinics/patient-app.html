@@ -2,7 +2,7 @@
 <section class="section section--glow" id="app">
   <div class="container media-split media-split--reverse">
     <div class="media-split__visual">
-      {% include "partials/phone-preview.html" %}
+      {% with check_in_url = url(lang, 'patients') %}{% include "partials/phone-preview.html" %}{% endwith %}
     </div>
     <div class="media-split__copy">
       <span class="eyebrow">{{ a.eyebrow }}</span>

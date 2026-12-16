@@ -13,17 +13,23 @@
           <h3>{{ p.area.title }}</h3>
           <p>{{ p.area.body }}</p>
         </div>
-        <div class="mini-panel" role="img" aria-label="{{ p.area.aria }}">
+        {% set area_photos = [("s1", "s4"), ("neck-before", "neck-after"), ("arms-before", "arms-after"), ("abdomen-before", "abdomen-after"), ("thighs-before", "thighs-after")] %}
+        <div class="mini-panel" role="group" aria-label="{{ p.area.aria }}" data-view-switch>
           <div class="chips chips--small">
             {% for area in p.area.areas %}
-            <span class="chip{% if loop.first %} chip--active{% endif %}">{{ area }}</span>
+            <button type="button" class="chip" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-switch-to="{{ loop.index }}">{{ area.name }}</button>
             {% endfor %}
           </div>
-          <div class="mini-panel__pair">
-            <figure><div class="photo photo--s1 photo--portrait"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
-            <figure><div class="photo photo--s4 photo--portrait is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(4) }}</figcaption></figure>
+          {% for area in p.area.areas %}
+          {% set before_photo, after_photo = area_photos[loop.index0] %}
+          <div class="mini-panel__view" data-switch-view="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+            <div class="mini-panel__pair">
+              <figure><div class="photo photo--{{ before_photo }} photo--portrait"></div><figcaption>{{ p.session_label.format(1) }}</figcaption></figure>
+              <figure><div class="photo photo--{{ after_photo }} photo--portrait is-selected"></div><figcaption class="is-accent">{{ p.session_label.format(area.sessions) }}</figcaption></figure>
+            </div>
+            <span class="mini-panel__caption">{{ area.caption }}</span>
           </div>
-          <span class="mini-panel__caption">{{ p.area.caption }}</span>
+          {% endfor %}
         </div>
       </article>
 
@@ -32,22 +38,45 @@
           <h3>{{ p.treatment.title }}</h3>
           <p>{{ p.treatment.body }}</p>
         </div>
-        <div class="mini-panel" role="img" aria-label="{{ p.treatment.aria }}">
+        {% set treatment_shots = [[(1, 1), (3, 2), (5, 3), (7, 4), (9, 6)], [(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)], [(1, 1), (2, 2), (3, 3)], [(1, 1), (2, 2)]] %}
+        {% set initial_treatment = 2 %}
+        <div class="mini-panel" role="group" aria-label="{{ p.treatment.aria }}" data-view-switch data-session-compare>
           <div class="chips chips--small">
             {% for treatment in p.treatment.treatments %}
-            <span class="chip{% if loop.index == 2 %} chip--active{% endif %}">{{ treatment }}</span>
+            <button type="button" class="chip" aria-pressed="{{ 'true' if loop.index == initial_treatment else 'false' }}" data-switch-to="{{ loop.index }}">{{ treatment.name }}</button>
             {% endfor %}
           </div>
-          <span class="mini-panel__label">{{ p.treatment.sessions_label }}</span>
-          <div class="mini-panel__strip">
-            {% for n in range(1, 6) %}
-            <figure><div class="photo photo--s{{ n }} photo--portrait{% if loop.last %} is-selected{% endif %}"></div><figcaption{% if loop.last %} class="is-accent"{% endif %}>{{ n }}</figcaption></figure>
-            {% endfor %}
+          {% for treatment in p.treatment.treatments %}
+          {% set shots = treatment_shots[loop.index0] %}
+          {% set first_number, first_photo = shots | first %}
+          {% set last_number, last_photo = shots | last %}
+          <div class="mini-panel__view" data-switch-view="{{ loop.index }}"{% if loop.index != initial_treatment %} hidden{% endif %}>
+            <span class="mini-panel__label">{{ treatment.sessions_label }}</span>
+            <div class="mini-panel__strip" data-session-strip>
+              {% for number, photo in shots %}
+              <figure><div class="photo photo--s{{ photo }} photo--portrait{% if loop.last %} is-selected{% endif %}"></div><figcaption{% if loop.last %} class="is-accent"{% endif %}>{{ number }}</figcaption></figure>
+              {% endfor %}
+            </div>
+            <div class="compare mini-panel__compare" data-compare data-session-slider hidden>
+              <div class="compare__slider">
+                <div class="photo photo--s{{ last_photo }}"></div>
+                <div class="photo photo--s{{ first_photo }} compare__before"></div>
+                <span class="chip-label chip-label--left">{{ treatment.shot_label.format(first_number) }}</span>
+                <span class="chip-label chip-label--right chip-label--accent">{{ treatment.shot_label.format(last_number) }}</span>
+                <div class="compare__line" aria-hidden="true"></div>
+                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ c.mock.drag_label }}" data-compare-range>
+                <div class="compare__handle" aria-hidden="true">{% include "partials/icons/arrows.svg" %}</div>
+              </div>
+            </div>
+            <div class="mini-panel__footer">
+              <span>{{ treatment.caption }}</span>
+              <button type="button" class="pill pill--accent pill--small" data-session-toggle>
+                <span data-session-strip>{{ treatment.compare }}</span>
+                <span data-session-slider hidden>{{ p.treatment.show_all }}</span>
+              </button>
+            </div>
           </div>
-          <div class="mini-panel__footer">
-            <span>{{ p.treatment.caption }}</span>
-            <span class="pill pill--accent pill--small">{{ p.treatment.compare }}</span>
-          </div>
+          {% endfor %}
         </div>
       </article>
 

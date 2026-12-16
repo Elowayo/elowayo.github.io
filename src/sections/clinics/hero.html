@@ -11,7 +11,9 @@
     </div>
 
     <div class="hero__visual">
-      <div class="app-mock" role="group" aria-label="{{ c.mock.aria }}" data-compare>
+      {% set after_photos = [6, 5, 3, 2] %}
+      {% set initial = c.mock.treatments[1] %}
+      <div class="app-mock" role="group" aria-label="{{ c.mock.aria }}" data-compare data-view-switch>
         <div class="app-mock__header">
           <div class="app-mock__patient">
             <span class="avatar">{{ c.mock.initials }}</span>
@@ -20,38 +22,32 @@
               <span>{{ c.mock.patient_meta }}</span>
             </span>
           </div>
-          <span class="pill pill--accent">{% include "partials/icons/export.svg" %}{{ c.mock.export }}</span>
         </div>
-        <div class="chips">
-          {% for chip in c.mock.treatments %}
-          <span class="chip{% if loop.index == 2 %} chip--active{% endif %}">{{ chip }}</span>
+        <div class="chips" role="group" aria-label="{{ c.mock.treatments_label }}">
+          {% for treatment in c.mock.treatments %}
+          <button type="button" class="chip" aria-pressed="{{ 'true' if treatment == initial else 'false' }}" data-compare-treatment data-after-photo="photo--s{{ after_photos[loop.index0] }}" data-before-label="{{ treatment.before }}" data-after-label="{{ treatment.after }}">{{ treatment.name }}</button>
           {% endfor %}
         </div>
         <div class="compare">
-          <div class="compare__slider" data-compare-view="slider">
-            <div class="photo photo--s5"></div>
+          <div class="compare__slider" data-switch-view="slider">
+            <div class="photo photo--s5" data-compare-after></div>
             <div class="photo photo--s1 compare__before"></div>
-            <span class="glass-label glass-label--left">{{ c.mock.before }}</span>
-            <span class="glass-label glass-label--right">{{ c.mock.after }}</span>
+            <span class="glass-label glass-label--left" data-compare-before-label>{{ initial.before }}</span>
+            <span class="glass-label glass-label--right" data-compare-after-label>{{ initial.after }}</span>
             <div class="compare__line" aria-hidden="true"></div>
             <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ c.mock.drag_label }}" data-compare-range>
             <div class="compare__handle" aria-hidden="true">{% include "partials/icons/arrows.svg" %}</div>
             <span class="compare__hint">{{ c.mock.drag_hint }}</span>
           </div>
-          <div class="compare__side" data-compare-view="side" hidden>
-            <div class="photo photo--s1"><span class="glass-label glass-label--left">{{ c.mock.before }}</span></div>
-            <div class="photo photo--s5"><span class="glass-label glass-label--right">{{ c.mock.after }}</span></div>
+          <div class="compare__side" data-switch-view="side" hidden>
+            <div class="photo photo--s1"><span class="glass-label glass-label--left" data-compare-before-label>{{ initial.before }}</span></div>
+            <div class="photo photo--s5" data-compare-after><span class="glass-label glass-label--right" data-compare-after-label>{{ initial.after }}</span></div>
           </div>
         </div>
         <div class="app-mock__footer">
           <div class="segmented" role="group" aria-label="{{ c.mock.mode_label }}">
-            <button type="button" aria-pressed="false" data-compare-mode="side">{{ c.mock.side_by_side }}</button>
-            <button type="button" aria-pressed="true" data-compare-mode="slider">{{ c.mock.slider }}</button>
-          </div>
-          <div class="thumbs" aria-hidden="true">
-            <div class="photo photo--s1"></div>
-            <div class="photo photo--s3"></div>
-            <div class="photo photo--s5 is-selected"></div>
+            <button type="button" aria-pressed="false" data-switch-to="side">{{ c.mock.side_by_side }}</button>
+            <button type="button" aria-pressed="true" data-switch-to="slider">{{ c.mock.slider }}</button>
           </div>
         </div>
       </div>

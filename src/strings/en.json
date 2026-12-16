@@ -17,7 +17,7 @@
     "patients": "For you",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "example_faces_note": "Faces shown are AI-generated examples, not real clients."
+    "example_faces_note": "People shown are AI-generated examples, not real clients."
   },
   "header_cta": {
     "label": "Book a demo",
@@ -32,7 +32,9 @@
     "today": "Today",
     "slider": "Slider",
     "side_by_side": "Side by side",
-    "start": "Start today's check-in"
+    "start": "Start today's check-in",
+    "drag_label": "Drag to compare today with last month",
+    "mode_label": "Comparison view"
   },
   "forms": {
     "sending": "Sending…",
@@ -76,15 +78,29 @@
         "initials": "JM",
         "patient": "Client J.M.",
         "patient_meta": "3 treatments · 9 visits",
-        "export": "Export",
+        "treatments_label": "Treatment",
         "treatments": [
-          "All treatments",
-          "Microneedling",
-          "Facial",
-          "Laser"
+          {
+            "name": "All treatments",
+            "before": "Before · Visit 1",
+            "after": "After · Visit 9"
+          },
+          {
+            "name": "Microneedling",
+            "before": "Before · Session 1",
+            "after": "After · Session 5"
+          },
+          {
+            "name": "Facial",
+            "before": "Before · Session 1",
+            "after": "After · Session 3"
+          },
+          {
+            "name": "Laser",
+            "before": "Before · Session 1",
+            "after": "After · Session 2"
+          }
         ],
-        "before": "Before · Session 1",
-        "after": "After · Session 5",
         "drag_label": "Drag to compare before and after",
         "drag_hint": "Drag to compare",
         "mode_label": "Comparison view",
@@ -159,29 +175,70 @@
         "area": {
           "title": "By area",
           "body": "Face or body, every area keeps its own history. Show exactly where the change happened.",
-          "aria": "One client's photos grouped by area, with face selected",
+          "aria": "One client's photos grouped by area",
           "areas": [
-            "Face",
-            "Neck",
-            "Arms",
-            "Abdomen",
-            "Thighs"
-          ],
-          "caption": "Face · 4 sessions"
+            {
+              "name": "Face",
+              "sessions": 4,
+              "caption": "Face · 4 sessions"
+            },
+            {
+              "name": "Neck",
+              "sessions": 3,
+              "caption": "Neck · 3 sessions"
+            },
+            {
+              "name": "Arms",
+              "sessions": 4,
+              "caption": "Arms · 4 sessions"
+            },
+            {
+              "name": "Abdomen",
+              "sessions": 4,
+              "caption": "Abdomen · 4 sessions"
+            },
+            {
+              "name": "Thighs",
+              "sessions": 5,
+              "caption": "Thighs · 5 sessions"
+            }
+          ]
         },
         "treatment": {
           "title": "By treatment",
           "body": "Follow one treatment session by session. Show what it did, and why the next session is worth booking.",
-          "aria": "Microneedling progress for one client, sessions 1 to 5",
+          "aria": "One client's progress by treatment",
           "treatments": [
-            "All",
-            "Microneedling",
-            "Facial",
-            "Laser"
+            {
+              "name": "All",
+              "sessions_label": "All visits",
+              "shot_label": "Visit {}",
+              "caption": "Face · 9 visits",
+              "compare": "Compare visit 1 → 9"
+            },
+            {
+              "name": "Microneedling",
+              "sessions_label": "Microneedling sessions",
+              "shot_label": "Session {}",
+              "caption": "Cheeks · 5 sessions",
+              "compare": "Compare session 1 → 5"
+            },
+            {
+              "name": "Facial",
+              "sessions_label": "Facial sessions",
+              "shot_label": "Session {}",
+              "caption": "Cheeks · 3 sessions",
+              "compare": "Compare session 1 → 3"
+            },
+            {
+              "name": "Laser",
+              "sessions_label": "Laser sessions",
+              "shot_label": "Session {}",
+              "caption": "Cheeks · 2 sessions",
+              "compare": "Compare session 1 → 2"
+            }
           ],
-          "sessions_label": "Microneedling sessions",
-          "caption": "Cheeks · 5 sessions",
-          "compare": "Compare session 1 → 5"
+          "show_all": "Show every photo"
         },
         "patient": {
           "title": "By client",

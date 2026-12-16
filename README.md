@@ -155,13 +155,15 @@ update `STABLE_IDS` if the §12 heading changes.
 
 ## Photos
 
-Every face on the two pages is an element with the class `photo` and a slot
+Every photo on the two pages is an element with the class `photo` and a slot
 class. `assets/css/site.css` gives each slot its file in `assets/img/photos/`:
 
 | Slot | File |
 |---|---|
 | `photo--s1` (session 1) | `before.webp` |
 | `photo--s2` … `photo--s5` (sessions 2–5) | `after-1.webp` … `after-4.webp` |
+| `photo--s6` (all treatments, visit 9; home page) | `after-5.webp` |
+| `photo--neck-before`, `photo--neck-after` (also `arms`, `abdomen`, `thighs`; 3:4, 600 x 800) | `neck-before.webp`, `neck-after.webp`, … |
 | `photo--left`, `photo--right` (side poses, session 5) | `after-4-left.webp`, `after-4-right.webp` |
 
 To replace a photo, overwrite its file; the markup and CSS do not change. Keep

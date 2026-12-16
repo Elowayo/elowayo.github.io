@@ -291,7 +291,8 @@ a:hover { color: var(--primary-hover); }
   padding: 5px 11px; border-radius: var(--radius-pill);
   background: #fff; border: 1px solid var(--outline-variant); color: var(--on-surface-variant);
 }
-.chip--active { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
+button.chip { min-height: 32px; font: inherit; cursor: pointer; }
+.chip--active, .chip[aria-pressed="true"] { background: var(--primary-container); border-color: var(--primary); color: var(--on-primary-container); }
 
 .pill {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
@@ -300,6 +301,7 @@ a:hover { color: var(--primary-hover); }
 .pill--accent { background: var(--primary); color: var(--on-primary); }
 .pill--muted { background: var(--neutral-chip); color: var(--on-surface-variant); }
 .pill--soft { background: var(--primary-container); color: var(--on-primary-container); }
+button.pill { min-height: 32px; border: 0; font-family: inherit; cursor: pointer; }
 .pill--small { padding: 3px 9px; font-size: var(--text-micro); }
 
 .glass-label {
@@ -343,13 +345,24 @@ a:hover { color: var(--primary-hover); }
 .photo--s3 { background-color: #e5ccd6; background-image: url("../img/photos/after-2.webp"); }
 .photo--s4 { background-color: #ead3dc; background-image: url("../img/photos/after-3.webp"); }
 .photo--s5 { background-color: #efdae2; background-image: url("../img/photos/after-4.webp"); }
+/* This slot shows only after a treatment switch, so it loads on demand; after-4 stands in until it arrives. */
+.photo--s6 { background-color: #efdae2; background-image: url("../img/photos/after-5.webp"), url("../img/photos/after-4.webp"); }
 .photo--left { background-color: #e5ccd6; background-image: url("../img/photos/after-4-left.webp"); }
 .photo--right { background-color: #e5ccd6; background-image: url("../img/photos/after-4-right.webp"); }
+.photo--neck-before { background-color: #a9aaa8; background-image: url("../img/photos/neck-before.webp"); }
+.photo--neck-after { background-color: #a9aaa8; background-image: url("../img/photos/neck-after.webp"); }
+.photo--arms-before { background-color: #a9aaa8; background-image: url("../img/photos/arms-before.webp"); }
+.photo--arms-after { background-color: #a9aaa8; background-image: url("../img/photos/arms-after.webp"); }
+.photo--abdomen-before { background-color: #a9aaa8; background-image: url("../img/photos/abdomen-before.webp"); }
+.photo--abdomen-after { background-color: #a9aaa8; background-image: url("../img/photos/abdomen-after.webp"); }
+.photo--thighs-before { background-color: #a9aaa8; background-image: url("../img/photos/thighs-before.webp"); }
+.photo--thighs-after { background-color: #a9aaa8; background-image: url("../img/photos/thighs-after.webp"); }
 
 /* ---------- compare slider ---------- */
 
 .compare { position: relative; overflow: hidden; }
 .compare__slider, .compare__side, .compare__slider > .photo { position: absolute; inset: 0; }
+.compare__slider { cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .compare__side { display: flex; gap: 4px; }
 .compare__side > .photo { flex: 1; }
 .compare__before { clip-path: inset(0 calc(100% - var(--compare-position, 50%)) 0 0); }
@@ -357,7 +370,8 @@ a:hover { color: var(--primary-hover); }
   position: absolute; top: 0; bottom: 0; left: var(--compare-position, 50%);
   width: 2px; margin-left: -1px; background: #fff;
 }
-.compare__range { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+/* iOS only drags a range input by its tiny thumb, so interactions.js handles dragging on the whole photo; the input stays for keyboards and screen readers. */
+.compare__range { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .compare__handle {
   position: absolute; left: var(--compare-position, 50%); top: 50%;
   width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
@@ -414,16 +428,17 @@ a:hover { color: var(--primary-hover); }
 .phone__title { font-family: var(--font-display); font-size: var(--text-heading-small); }
 .phone__button {
   margin-top: auto; min-height: 44px; border-radius: var(--radius-pill); background: var(--primary); color: var(--on-primary);
-  font-size: var(--text-small); font-weight: 600; display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-small); font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center;
 }
+.phone__button:hover { color: var(--on-primary); box-shadow: var(--shadow-button); }
 .phone__home-bar { align-self: center; width: 96px; height: 4px; border-radius: var(--radius-pill); background: var(--surface-dark); opacity: .85; }
 .phone-compare { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; background: #f3e6ec; }
 .phone-compare__slider, .phone-compare__side, .phone-compare__slider > .photo { position: absolute; inset: 0; }
-.phone-compare__side { display: flex; gap: 3px; opacity: 0; }
+.phone-compare__side { display: flex; gap: 3px; opacity: 0; pointer-events: none; }
 .phone-compare__side > .photo { flex: 1; }
-.phone-compare__after { clip-path: inset(0 0 0 50%); }
+.phone-compare__after { clip-path: inset(0 0 0 var(--compare-position, 50%)); }
 .phone-compare__handle {
-  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; z-index: 1;
+  position: absolute; top: 0; bottom: 0; left: var(--compare-position, 50%); width: 2px; margin-left: -1px; z-index: 1; pointer-events: none;
   background: #fff; box-shadow: 0 0 0 1px rgba(35, 26, 29, .12);
 }
 .phone-compare__handle span {
@@ -433,13 +448,17 @@ a:hover { color: var(--primary-hover); }
 }
 .phone-compare__handle svg { width: 14px; height: 14px;
 }
+.compare__range:focus-visible + .phone-compare__handle span { outline: 3px solid var(--primary); outline-offset: 3px; }
 .phone-tabs { position: relative; display: flex; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-container-low); font-size: var(--text-micro); font-weight: 600; }
 .phone-tabs__thumb {
   position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
   border-radius: var(--radius-pill); background: #fff; box-shadow: 0 2px 6px rgba(114, 33, 100, .15);
 }
-.phone-tabs__tab { position: relative; flex: 1; padding: 6px 0; text-align: center; color: var(--on-surface-dim); }
-.phone-tabs__tab--slider { color: var(--primary); }
+.phone-tabs__tab { position: relative; flex: 1; min-height: 32px; padding: 0; border: 0; background: transparent; font: inherit; color: var(--on-surface-dim); cursor: pointer; }
+.phone-tabs__tab[aria-pressed="true"] { color: var(--primary); }
+.phone.is-side .phone-compare__slider { visibility: hidden; }
+.phone.is-side .phone-compare__side { opacity: 1; }
+.phone.is-side .phone-tabs__thumb { transform: translateX(100%); }
 
 /* Plays once and ends within 5 seconds, like the face guide (WCAG 2.2.2). */
 @keyframes phone-clip { 0%, 4% { clip-path: inset(0 0 0 50%); } 20% { clip-path: inset(0 0 0 18%); } 42% { clip-path: inset(0 0 0 82%); } 58%, 100% { clip-path: inset(0 0 0 50%); } }
@@ -450,13 +469,13 @@ a:hover { color: var(--primary-hover); }
 @keyframes phone-tab-on { 0%, 60% { color: var(--primary); } 66%, 94% { color: var(--on-surface-dim); } 100% { color: var(--primary); } }
 @keyframes phone-tab-off { 0%, 60% { color: var(--on-surface-dim); } 66%, 94% { color: var(--primary); } 100% { color: var(--on-surface-dim); } }
 @media (prefers-reduced-motion: no-preference) {
-  .phone.is-played .phone-compare__after { animation: phone-clip var(--phone-preview-duration) ease-in-out; }
-  .phone.is-played .phone-compare__handle { animation: phone-handle var(--phone-preview-duration) ease-in-out; }
-  .phone.is-played .phone-compare__slider { animation: phone-slider-layer var(--phone-preview-duration) ease; }
-  .phone.is-played .phone-compare__side { animation: phone-side-layer var(--phone-preview-duration) ease; }
-  .phone.is-played .phone-tabs__thumb { animation: phone-thumb var(--phone-preview-duration) var(--ease-out); }
-  .phone.is-played .phone-tabs__tab--slider { animation: phone-tab-on var(--phone-preview-duration) ease; }
-  .phone.is-played .phone-tabs__tab--side { animation: phone-tab-off var(--phone-preview-duration) ease; }
+  .phone.is-played:not(.is-manual) .phone-compare__after { animation: phone-clip var(--phone-preview-duration) ease-in-out; }
+  .phone.is-played:not(.is-manual) .phone-compare__handle { animation: phone-handle var(--phone-preview-duration) ease-in-out; }
+  .phone.is-played:not(.is-manual) .phone-compare__slider { animation: phone-slider-layer var(--phone-preview-duration) ease; }
+  .phone.is-played:not(.is-manual) .phone-compare__side { animation: phone-side-layer var(--phone-preview-duration) ease; }
+  .phone.is-played:not(.is-manual) .phone-tabs__thumb { animation: phone-thumb var(--phone-preview-duration) var(--ease-out); }
+  .phone.is-played:not(.is-manual) .phone-tabs__tab--slider { animation: phone-tab-on var(--phone-preview-duration) ease; }
+  .phone.is-played:not(.is-manual) .phone-tabs__tab--side { animation: phone-tab-off var(--phone-preview-duration) ease; }
 }
 
 /* ---------- coming soon note ---------- */
