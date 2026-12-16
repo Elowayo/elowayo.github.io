@@ -8,7 +8,7 @@
       <a class="text-link" href="#privacy-promise">{{ p.hero.privacy_link }}</a>
     </div>
     <div class="hero__visual hero__visual--phone">
-      {% include "partials/phone-preview.html" %}
+      {% with check_in_url = "#join" %}{% include "partials/phone-preview.html" %}{% endwith %}
     </div>
   </div>
 </section>

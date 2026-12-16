@@ -119,4 +119,5 @@
   .hero--patients .text-link, .hero--patients .eyebrow-pill { align-self: center; }
   .hero--patients .phone { width: 256px; }
   .hero__visual--phone { height: 420px; align-items: flex-start; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
+  .hero__visual--phone :is(.phone-tabs, .phone__button) { visibility: hidden; }
 }

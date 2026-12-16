@@ -1,25 +1,106 @@
 (function () {
   document.documentElement.classList.add("has-js");
   const IN_VIEW_THRESHOLD = 0.5;
+  const DRAG_THRESHOLD_PX = 4;
 
   function markPressed(buttons, isPressed) {
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(isPressed(button))));
   }
 
-  function initCompare(root) {
-    const range = root.querySelector("[data-compare-range]");
-    const views = root.querySelectorAll("[data-compare-view]");
-    const modeButtons = root.querySelectorAll("[data-compare-mode]");
+  function initCompareDrag(slider, range, updatePosition) {
+    let drag = null;
 
-    const updatePosition = () => root.style.setProperty("--compare-position", range.value + "%");
-    const showMode = (mode) => {
-      views.forEach((view) => { view.hidden = view.dataset.compareView !== mode; });
-      markPressed(modeButtons, (button) => button.dataset.compareMode === mode);
+    const moveTo = (position) => {
+      range.value = position;
+      updatePosition();
+    };
+    const toPercent = (pixels) => (pixels / slider.clientWidth) * 100;
+
+    slider.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      slider.setPointerCapture(event.pointerId);
+      drag = { startX: event.clientX, startPosition: Number(range.value), hasMoved: false };
+    });
+    slider.addEventListener("pointermove", (event) => {
+      if (!drag || !event.isPrimary) return;
+      const distance = event.clientX - drag.startX;
+      if (!drag.hasMoved && Math.abs(distance) < DRAG_THRESHOLD_PX) return;
+      drag.hasMoved = true;
+      moveTo(drag.startPosition + toPercent(distance));
+    });
+    slider.addEventListener("pointerup", (event) => {
+      if (!drag || !event.isPrimary) return;
+      if (!drag.hasMoved) moveTo(toPercent(event.clientX - slider.getBoundingClientRect().left));
+      drag = null;
+    });
+    slider.addEventListener("pointercancel", () => { drag = null; });
+  }
+
+  function initCompareTreatments(root) {
+    const buttons = root.querySelectorAll("[data-compare-treatment]");
+    const afterPhotos = root.querySelectorAll("[data-compare-after]");
+    const setText = (selector, text) => {
+      root.querySelectorAll(selector).forEach((label) => { label.textContent = text; });
+    };
+    const showTreatment = (selected) => {
+      const { afterPhoto, beforeLabel, afterLabel } = selected.dataset;
+      const photoSlots = Array.from(buttons, (button) => button.dataset.afterPhoto);
+      afterPhotos.forEach((photo) => {
+        photo.classList.remove(...photoSlots);
+        photo.classList.add(afterPhoto);
+      });
+      setText("[data-compare-before-label]", beforeLabel);
+      setText("[data-compare-after-label]", afterLabel);
+      markPressed(buttons, (button) => button === selected);
     };
 
+    buttons.forEach((button) => button.addEventListener("click", () => showTreatment(button)));
+  }
+
+  function initCompare(root) {
+    const range = root.querySelector("[data-compare-range]");
+
+    const updatePosition = () => root.style.setProperty("--compare-position", range.value + "%");
+
     range.addEventListener("input", updatePosition);
-    modeButtons.forEach((button) => button.addEventListener("click", () => showMode(button.dataset.compareMode)));
+    initCompareDrag(range.parentElement, range, updatePosition);
+    initCompareTreatments(root);
     updatePosition();
+  }
+
+  function initViewSwitch(root) {
+    const buttons = root.querySelectorAll("[data-switch-to]");
+    const views = root.querySelectorAll("[data-switch-view]");
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      views.forEach((view) => { view.hidden = view.dataset.switchView !== button.dataset.switchTo; });
+      markPressed(buttons, (other) => other === button);
+    }));
+  }
+
+  function initSessionCompare(root) {
+    const stripParts = root.querySelectorAll("[data-session-strip]");
+    const sliderParts = root.querySelectorAll("[data-session-slider]");
+    const toggles = root.querySelectorAll("[data-session-toggle]");
+    let isComparing = false;
+    toggles.forEach((toggle) => toggle.addEventListener("click", () => {
+      isComparing = !isComparing;
+      stripParts.forEach((part) => { part.hidden = isComparing; });
+      sliderParts.forEach((part) => { part.hidden = !isComparing; });
+    }));
+  }
+
+  function initPhone(root) {
+    const buttons = root.querySelectorAll("[data-phone-mode]");
+    const range = root.querySelector("[data-compare-range]");
+    const stopPreview = () => root.classList.add("is-manual");
+
+    range.addEventListener("input", stopPreview);
+    range.parentElement.addEventListener("pointerdown", stopPreview);
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      stopPreview();
+      root.classList.toggle("is-side", button.dataset.phoneMode === "side");
+      markPressed(buttons, (other) => other === button);
+    }));
   }
 
   function initAlign(root) {
@@ -89,6 +170,9 @@
   }
 
   document.querySelectorAll("[data-compare]").forEach(initCompare);
+  document.querySelectorAll("[data-view-switch]").forEach(initViewSwitch);
+  document.querySelectorAll("[data-session-compare]").forEach(initSessionCompare);
+  document.querySelectorAll("[data-phone]").forEach(initPhone);
   document.querySelectorAll("[data-align]").forEach(initAlign);
   document.querySelectorAll("[data-play-in-view]").forEach(initPlayInView);
   document.querySelectorAll("[data-form]").forEach(initForm);

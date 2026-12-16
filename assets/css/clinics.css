@@ -11,7 +11,6 @@
 .app-mock__patient-text { display: flex; flex-direction: column; line-height: 1.25; }
 .app-mock__patient-text strong { font-size: var(--text-small); font-weight: 600; }
 .app-mock__patient-text span { font-size: var(--text-caption); color: var(--on-surface-dim); }
-.app-mock .pill { font-size: var(--text-caption); padding: 6px 12px; }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%; flex: none;
   background: var(--primary-container); color: var(--on-primary-container);
@@ -20,8 +19,6 @@
 
 .app-mock .compare { aspect-ratio: 1 / 1; border-radius: 18px; }
 
-.thumbs { display: flex; gap: 6px; }
-.thumbs .photo { width: 34px; height: 34px; border-radius: 10px; }
 .is-selected { outline: 2px solid var(--primary); outline-offset: 1px; }
 
 /* ---------- problem: the usual way vs Elowa ---------- */
@@ -167,12 +164,15 @@
   margin: auto 0 0; padding: 16px; border-radius: var(--radius-panel); background: var(--surface-container-low);
   display: flex; flex-direction: column; gap: 14px;
 }
+.mini-panel__view { display: flex; flex-direction: column; gap: 14px; }
 .mini-panel figure { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .mini-panel figcaption { font-size: var(--text-micro); font-weight: 600; color: var(--on-surface-dim); }
 .mini-panel figcaption.is-accent { color: var(--primary); }
 .mini-panel__pair, .mini-panel__strip { display: flex; gap: 8px; }
 .mini-panel__pair { justify-content: center; }
 .mini-panel__pair figure { flex: 0 1 112px; }
+.mini-panel__strip figure { flex: 0 0 calc((100% - 4 * 8px) / 5); }
+.mini-panel__compare { aspect-ratio: 4 / 3; border-radius: 12px; }
 .mini-panel__pair .is-selected, .mini-panel__strip .is-selected { outline-offset: 2px; }
 .photo--portrait { width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; }
 .mini-panel__caption { font-size: var(--text-caption); color: var(--on-surface-variant); }

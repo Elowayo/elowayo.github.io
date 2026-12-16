@@ -1,14 +1,15 @@
-<div class="phone" data-play-in-view role="img" aria-label="{{ t.phone.aria }}">
+<div class="phone" data-play-in-view role="group" aria-label="{{ t.phone.aria }}" data-compare data-phone>
   <div class="phone__notch" aria-hidden="true"></div>
   <div class="phone__heading">
     <span class="phone__greeting">{{ t.phone.greeting }}</span>
     <span class="phone__title">{{ t.phone.title }}</span>
   </div>
   <div class="phone-compare">
-    <div class="phone-compare__slider">
+    <div class="compare__slider phone-compare__slider">
       <div class="photo photo--s3"></div>
       <div class="photo photo--s5 phone-compare__after"></div>
-      <div class="phone-compare__handle"><span>{% include "partials/icons/arrows.svg" %}</span></div>
+      <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="{{ t.phone.drag_label }}" data-compare-range>
+      <div class="phone-compare__handle" aria-hidden="true"><span>{% include "partials/icons/arrows.svg" %}</span></div>
       <span class="chip-label chip-label--left">{{ t.phone.last_month }}</span>
       <span class="chip-label chip-label--right chip-label--accent">{{ t.phone.today }}</span>
     </div>
@@ -17,11 +18,11 @@
       <div class="photo photo--s5"><span class="chip-label chip-label--right chip-label--accent">{{ t.phone.today }}</span></div>
     </div>
   </div>
-  <div class="phone-tabs">
+  <div class="phone-tabs" role="group" aria-label="{{ t.phone.mode_label }}">
     <span class="phone-tabs__thumb"></span>
-    <span class="phone-tabs__tab phone-tabs__tab--slider">{{ t.phone.slider }}</span>
-    <span class="phone-tabs__tab phone-tabs__tab--side">{{ t.phone.side_by_side }}</span>
+    <button type="button" class="phone-tabs__tab phone-tabs__tab--slider" aria-pressed="true" data-phone-mode="slider">{{ t.phone.slider }}</button>
+    <button type="button" class="phone-tabs__tab phone-tabs__tab--side" aria-pressed="false" data-phone-mode="side">{{ t.phone.side_by_side }}</button>
   </div>
-  <div class="phone__button">{{ t.phone.start }}</div>
+  <a class="phone__button" href="{{ check_in_url }}">{{ t.phone.start }}</a>
   <div class="phone__home-bar" aria-hidden="true"></div>
 </div>

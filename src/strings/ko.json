@@ -17,7 +17,7 @@
     "patients": "개인",
     "privacy": "개인정보처리방침",
     "terms": "이용약관",
-    "example_faces_note": "화면 속 얼굴은 AI로 만든 예시이며 실제 고객이 아니에요."
+    "example_faces_note": "화면 속 인물은 AI로 만든 예시이며 실제 고객이 아니에요."
   },
   "header_cta": {
     "label": "도입 문의",
@@ -32,7 +32,9 @@
     "today": "오늘",
     "slider": "슬라이더",
     "side_by_side": "나란히 보기",
-    "start": "오늘 기록 시작하기"
+    "start": "오늘 기록 시작하기",
+    "drag_label": "드래그해서 오늘과 한 달 전 비교",
+    "mode_label": "비교 방식"
   },
   "forms": {
     "sending": "보내는 중이에요…",
@@ -76,15 +78,29 @@
         "initials": "JM",
         "patient": "J.M. 님",
         "patient_meta": "관리 3종 · 방문 9회",
-        "export": "내보내기",
+        "treatments_label": "시술",
         "treatments": [
-          "전체 시술",
-          "MTS",
-          "수분 관리",
-          "레이저"
+          {
+            "name": "전체 시술",
+            "before": "시술 전 · 방문 1회차",
+            "after": "시술 후 · 방문 9회차"
+          },
+          {
+            "name": "MTS",
+            "before": "시술 전 · 1회차",
+            "after": "시술 후 · 5회차"
+          },
+          {
+            "name": "수분 관리",
+            "before": "시술 전 · 1회차",
+            "after": "시술 후 · 3회차"
+          },
+          {
+            "name": "레이저",
+            "before": "시술 전 · 1회차",
+            "after": "시술 후 · 2회차"
+          }
         ],
-        "before": "시술 전 · 1회차",
-        "after": "시술 후 · 5회차",
         "drag_label": "드래그해서 전후 사진 비교",
         "drag_hint": "드래그해서 비교",
         "mode_label": "비교 방식",
@@ -159,29 +175,70 @@
         "area": {
           "title": "부위별",
           "body": "얼굴부터 바디까지 부위별로 기록이 쌓여요. 어디가 달라졌는지 정확히 보여줄 수 있어요.",
-          "aria": "한 고객의 사진을 부위별로 묶어 얼굴을 선택한 화면",
+          "aria": "한 고객의 사진을 부위별로 묶은 화면",
           "areas": [
-            "얼굴",
-            "목",
-            "팔",
-            "복부",
-            "허벅지"
-          ],
-          "caption": "얼굴 · 4회차"
+            {
+              "name": "얼굴",
+              "sessions": 4,
+              "caption": "얼굴 · 4회차"
+            },
+            {
+              "name": "목",
+              "sessions": 3,
+              "caption": "목 · 3회차"
+            },
+            {
+              "name": "팔",
+              "sessions": 4,
+              "caption": "팔 · 4회차"
+            },
+            {
+              "name": "복부",
+              "sessions": 4,
+              "caption": "복부 · 4회차"
+            },
+            {
+              "name": "허벅지",
+              "sessions": 5,
+              "caption": "허벅지 · 5회차"
+            }
+          ]
         },
         "treatment": {
           "title": "시술별",
           "body": "한 시술의 경과를 회차별로 따라가 보세요. 시술 효과를 보여주고, 다음 회차 예약으로 자연스럽게 이어져요.",
-          "aria": "한 고객의 MTS 1회차부터 5회차까지의 경과",
+          "aria": "한 고객의 시술별 경과",
           "treatments": [
-            "전체",
-            "MTS",
-            "수분 관리",
-            "레이저"
+            {
+              "name": "전체",
+              "sessions_label": "전체 방문",
+              "shot_label": "방문 {}회차",
+              "caption": "얼굴 · 방문 9회",
+              "compare": "방문 1회차 → 9회차 비교"
+            },
+            {
+              "name": "MTS",
+              "sessions_label": "MTS 회차",
+              "shot_label": "{}회차",
+              "caption": "볼 · 5회차",
+              "compare": "1회차 → 5회차 비교"
+            },
+            {
+              "name": "수분 관리",
+              "sessions_label": "수분 관리 회차",
+              "shot_label": "{}회차",
+              "caption": "볼 · 3회차",
+              "compare": "1회차 → 3회차 비교"
+            },
+            {
+              "name": "레이저",
+              "sessions_label": "레이저 회차",
+              "shot_label": "{}회차",
+              "caption": "볼 · 2회차",
+              "compare": "1회차 → 2회차 비교"
+            }
           ],
-          "sessions_label": "MTS 회차",
-          "caption": "볼 · 5회차",
-          "compare": "1회차 → 5회차 비교"
+          "show_all": "전체 사진 보기"
         },
         "patient": {
           "title": "고객별",
