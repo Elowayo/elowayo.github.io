@@ -11,7 +11,6 @@
     <div class="card-row">
       <article class="card card--dark reveal">
         <div class="card__text">
-          <span class="card__kicker">{{ c.capture.guides.kicker }}</span>
           <h3>{{ c.capture.guides.title }}</h3>
           <p>{{ c.capture.guides.body }}</p>
         </div>
@@ -31,18 +30,17 @@
 
       <article class="card card--dark reveal" data-align>
         <div class="card__text">
-          <span class="card__kicker">{{ c.capture.align.kicker }}</span>
           <h3>{{ c.capture.align.title }}</h3>
           <p>{{ c.capture.align.body }}</p>
         </div>
         <div class="align-demo">
           <div class="align-demo__pair" role="img" aria-label="{{ c.capture.align.aria }}">
             <div class="align-demo__frame">
-              <div class="photo photo--s1"></div>
+              <div class="align-demo__canvas"><div class="photo photo--s1"></div></div>
               <span class="glass-label glass-label--left">{{ c.capture.align.before }}</span>
             </div>
             <div class="align-demo__frame">
-              <div class="align-demo__after"><div class="photo photo--s5"></div></div>
+              <div class="align-demo__canvas"><div class="photo photo--s4-tilted align-demo__tilted"></div></div>
               <span class="glass-label glass-label--right">{{ c.capture.align.after }}</span>
             </div>
             <div class="align-demo__line" aria-hidden="true"></div>

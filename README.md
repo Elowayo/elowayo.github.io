@@ -153,6 +153,13 @@ what is collected, why and for how long, and links to Privacy Policy §12
 `tools/build.py`; keep the notice in step with §12.1, §12.4 and §12.5, and
 update `STABLE_IDS` if the §12 heading changes.
 
+## Session by session on phones
+
+At 760px and below, the home page shows Session 1 next to a session the visitor
+taps. Wider screens fade through the sessions on scroll. To bring the scroll
+version back on phones, set `sessions_on_mobile` in `src/pages/home.html` to
+`"scroll"`; nothing else needs to change.
+
 ## Photos
 
 Every photo on the two pages is an element with the class `photo` and a slot
@@ -164,12 +171,15 @@ class. `assets/css/site.css` gives each slot its file in `assets/img/photos/`:
 | `photo--s2` … `photo--s5` (sessions 2–5) | `after-1.webp` … `after-4.webp` |
 | `photo--s6` (all treatments, visit 9; home page) | `after-5.webp` |
 | `photo--neck-before`, `photo--neck-after` (also `arms`, `abdomen`, `thighs`; 3:4, 600 x 800) | `neck-before.webp`, `neck-after.webp`, … |
+| `photo--s4-tilted` (session 4 as shot, in the alignment demo) | `after-3-tilted.webp` |
 | `photo--left`, `photo--right` (side poses, session 5) | `after-4-left.webp`, `after-4-right.webp` |
 
 To replace a photo, overwrite its file; the markup and CSS do not change. Keep
 the front photos in the same framing so the compare slider lines up, and convert
 with `cwebp -q 78 in.png -o out.webp`, which also drops the EXIF metadata. Use
-approved photos only.
+approved photos only. `after-3-tilted.webp` has 100px of extra
+backdrop on each side so no edge shows when it rotates; replacing it also means
+updating the eye position and rotation in `.align-demo__tilted` (`assets/css/clinics.css`).
 
 ## Build and preview locally
 

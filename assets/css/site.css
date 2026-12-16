@@ -58,7 +58,6 @@
   --neutral-icon: #6b5a62;
   --camera-light: #6b4f45;
   --camera-dark: #2a1e1a;
-  --frame-dark: #3b2c33;
   --photo-backdrop: #dedee0;
   --face-guide-duration: 4s;
   --phone-preview-duration: 4.8s;
@@ -280,7 +279,6 @@ a:hover { color: var(--primary-hover); }
 .card--dark h3 { font-size: var(--text-heading-large); }
 .card--dark p { color: var(--on-dark-variant); }
 .card__text { display: flex; flex-direction: column; gap: 8px; }
-.card__kicker { font-size: var(--text-label); font-weight: 600; color: var(--accent-on-dark); }
 .card__number { font-size: var(--text-label); font-weight: 600; color: var(--primary); }
 .card__icon { color: var(--primary); }
 
@@ -347,6 +345,7 @@ button.pill { min-height: 32px; border: 0; font-family: inherit; cursor: pointer
 .photo--s5 { background-color: #efdae2; background-image: url("../img/photos/after-4.webp"); }
 /* This slot shows only after a treatment switch, so it loads on demand; after-4 stands in until it arrives. */
 .photo--s6 { background-color: #efdae2; background-image: url("../img/photos/after-5.webp"), url("../img/photos/after-4.webp"); }
+.photo--s4-tilted { background-color: #ead3dc; background-image: url("../img/photos/after-3-tilted.webp"); }
 .photo--left { background-color: #e5ccd6; background-image: url("../img/photos/after-4-left.webp"); }
 .photo--right { background-color: #e5ccd6; background-image: url("../img/photos/after-4-right.webp"); }
 .photo--neck-before { background-color: #a9aaa8; background-image: url("../img/photos/neck-before.webp"); }

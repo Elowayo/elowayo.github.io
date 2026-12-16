@@ -103,18 +103,29 @@
 
 .align-demo { display: flex; flex-direction: column; gap: 14px; }
 .align-demo__pair { position: relative; height: 264px; display: flex; gap: 8px; }
-.align-demo__frame { flex: 1; position: relative; border-radius: 16px; overflow: hidden; background: var(--frame-dark); }
-.align-demo__frame > .photo, .align-demo__after, .align-demo__after > .photo { position: absolute; inset: 0; }
-.align-demo__after { transform: translate(16px, 12px) rotate(-7deg) scale(1.12); transition: transform 700ms var(--ease-out); }
+.align-demo__frame { flex: 1; container-type: size; position: relative; border-radius: 16px; overflow: hidden; background: var(--photo-backdrop); }
+/* Sized like a covering session photo, so positions inside it in % stay on the same facial features at any frame size. */
+.align-demo__canvas {
+  --canvas-width: max(106cqw, 106cqh * 1122 / 1402);
+  --canvas-height: calc(var(--canvas-width) * 1402 / 1122);
+  position: absolute; width: var(--canvas-width); height: var(--canvas-height);
+  left: calc((100cqw - var(--canvas-width)) / 2); top: calc((100cqh - var(--canvas-height)) * 0.45);
+}
+.align-demo__canvas > .photo { position: absolute; inset: 0; }
+/* The origin is the midpoint between the eyes, placed over the same point of session 1; replacing the photo means measuring it again. */
+.align-demo__canvas > .align-demo__tilted {
+  inset: -3.57% auto auto -9.53%; width: 113.37%; height: 104.64%;
+  transform-origin: 53.07% 46.42%; transform: translate(2.2%, 2%); transition: transform 700ms var(--ease-out);
+}
 .align-demo__line {
   position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--accent-on-dark);
   opacity: 0; pointer-events: none; transition: opacity 400ms ease 500ms;
 }
-.is-aligned .align-demo__after { transform: none; }
+.is-aligned .align-demo__canvas > .align-demo__tilted { transform: rotate(8deg) scale(1.01); }
 .is-aligned .align-demo__line { opacity: 1; }
 .align-demo__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 @media (prefers-reduced-motion: reduce) {
-  .align-demo__after, .align-demo__line { transition: none; }
+  .align-demo__canvas > .align-demo__tilted, .align-demo__line { transition: none; }
 }
 
 /* ---------- session sequence (scroll-driven where supported) ---------- */
@@ -156,6 +167,32 @@
     .sequence__sticky { padding-block: 24px; }
     .sequence__stage { max-width: min(520px, 100svh - 420px); }
   }
+}
+
+/* ---------- session compare (small screens) ---------- */
+
+.session-compare, .sequence__tap-intro { display: none; }
+.session-compare { flex: 1 1 100%; min-width: 0; max-width: 520px; margin: 0 auto; flex-direction: column; gap: 20px; }
+.session-compare__pair { display: flex; gap: 8px; }
+.session-compare__pair > .photo { flex: 1; aspect-ratio: 2 / 3; border-radius: 16px; }
+.session-compare__picker { display: none; flex-direction: column; gap: 10px; }
+.has-js .session-compare__picker { display: flex; }
+.session-compare__picker p { font-size: var(--text-small); font-weight: 600; }
+.session-compare__options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.session-compare__options button {
+  padding: 4px 4px 8px; border: 0; border-radius: 14px; background: var(--surface-container);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font: inherit; font-size: var(--text-caption); font-weight: 600; color: var(--on-surface-variant); cursor: pointer;
+}
+.session-compare__options .photo { width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; }
+.session-compare__options button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+
+@media (max-width: 760px) {
+  .sequence--tap-compare .session-compare { display: flex; }
+  .sequence--tap-compare .sequence__tap-intro { display: block; }
+  .sequence--tap-compare :is(.sequence__stage, .sequence__progress, .sequence__scroll-intro) { display: none; }
+  .sequence--tap-compare .sequence__track { height: auto; }
+  .sequence--tap-compare .sequence__sticky { position: static; padding-block: 48px; }
 }
 
 /* ---------- progress tracking ---------- */

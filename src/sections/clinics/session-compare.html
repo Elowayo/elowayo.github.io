@@ -1,0 +1,23 @@
+        <div class="session-compare" data-view-switch>
+          <div class="session-compare__pair">
+            <div class="photo photo--s1" role="img" aria-label="{{ c.sequence.tap_compare.session_label.format(1) }}">
+              <span class="glass-label glass-label--left">{{ c.sequence.tap_compare.session_label.format(1) }}</span>
+            </div>
+            {% for n in range(2, 6) %}
+            <div class="photo photo--s{{ n }}" role="img" aria-label="{{ c.sequence.tap_compare.session_label.format(n) }}" data-switch-view="{{ n }}"{% if not loop.last %} hidden{% endif %}>
+              <span class="glass-label glass-label--left">{{ c.sequence.tap_compare.session_label.format(n) }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          <div class="session-compare__picker">
+            <p id="session-compare-prompt">{{ c.sequence.tap_compare.prompt }}</p>
+            <div class="session-compare__options" role="group" aria-labelledby="session-compare-prompt">
+              {% for n in range(2, 6) %}
+              <button type="button" aria-pressed="{{ 'true' if loop.last else 'false' }}" data-switch-to="{{ n }}">
+                <span class="photo photo--s{{ n }}" aria-hidden="true"></span>
+                {{ c.sequence.tap_compare.session_label.format(n) }}
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
