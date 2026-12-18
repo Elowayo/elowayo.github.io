@@ -6,6 +6,9 @@
       <a href="{{ url(lang, 'patients') }}">{{ t.footer.patients }}</a>
       <a href="{{ url(lang, 'privacy') }}">{{ t.footer.privacy }}</a>
       <a href="{{ url(lang, 'terms') }}">{{ t.footer.terms }}</a>
+      {% if not is_for_business %}
+      <a href="{{ url(lang, 'delete-account') }}">{{ t.footer.delete_account }}</a>
+      {% endif %}
       <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
       {% for other in languages if other.code != lang %}
       <a href="{{ url(other.code, page) }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ other.name }}</a>

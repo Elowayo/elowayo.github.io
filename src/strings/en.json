@@ -17,6 +17,7 @@
     "patients": "For you",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
+    "delete_account": "Delete account",
     "example_faces_note": "People shown are AI-generated examples, not real clients."
   },
   "header_cta": {
@@ -436,6 +437,43 @@
       "heading": "Terms of Service",
       "desc": "The agreement between you and Elowa covering your use of the Elowa mobile app.",
       "intro": "The agreement between you and Elowa covering your use of the app."
+    },
+    "delete-account": {
+      "title": "Delete your Elowa account",
+      "heading": "Delete your Elowa account",
+      "desc": "How to delete your Elowa account and its data, with or without the app.",
+      "intro": "You can delete your Elowa account and the data linked to it, even if you no longer have the app.",
+      "by_email": {
+        "heading": "Without the app",
+        "body": "Email us from the address you sign in to Elowa with. We'll delete your account and reply to confirm, within the time the law where you live requires.",
+        "subject": "Delete my Elowa account",
+        "button": "Request deletion by email",
+        "address": "Or write to <a href=\"mailto:{0}\">{0}</a> with the subject “{1}”.",
+        "relay": "If you signed in with Apple and chose Hide My Email, include the address Apple made for Elowa, which ends in @privaterelay.appleid.com. It's in your Apple Account settings, under Sign in with Apple. We may ask for a little more information to find your account and check that it's yours."
+      },
+      "in_app": {
+        "heading": "In the app",
+        "body": "Open <strong>Settings</strong>, choose <strong>Close your account</strong>, and confirm. This can't be undone."
+      },
+      "deleted": {
+        "heading": "What is deleted",
+        "items": [
+          "Your account, including your name and email address",
+          "The record of your answers to notices in the app",
+          "Usage and crash records linked to your account",
+          "If you close your account in the app: the photos, notes, skin concerns and settings on that phone"
+        ]
+      },
+      "kept": {
+        "heading": "What we can't delete for you",
+        "items": [
+          "The photos, notes, skin concerns and settings on your phone, if you ask by email. They are stored only on your phone and we have no copy. Deleting the app removes them from the phone.",
+          "Copies in your phone's own backups, such as iCloud Backup. You can remove those in your phone's settings.",
+          "Some crash and diagnostic records that aren't linked to an account, so we can't tell whose they are",
+          "Limited information that stays in protected backups for a time, or that the law requires us to keep"
+        ]
+      },
+      "policy": "For more, see our <a href=\"{}\">Privacy Policy</a>."
     }
   }
 }

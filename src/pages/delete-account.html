@@ -1,0 +1,34 @@
+{% extends "layouts/base.html" %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="/assets/css/legal.css">
+{% endblock %}
+
+{% block main %}
+<div class="doc-header">
+  <div class="container">
+    <h1>{{ meta.heading }}</h1>
+    <p class="doc-sub">{{ meta.intro }}</p>
+  </div>
+</div>
+<div class="container doc-layout">
+  <article class="doc">
+    <h2>{{ meta.by_email.heading }}</h2>
+    <p>{{ meta.by_email.body }}</p>
+    <p><a class="btn btn--primary" href="mailto:{{ contact_email }}?subject={{ meta.by_email.subject | urlencode }}">{{ meta.by_email.button }}</a></p>
+    <p>{{ meta.by_email.address.format(contact_email, meta.by_email.subject) }}</p>
+    <p>{{ meta.by_email.relay }}</p>
+    <h2>{{ meta.in_app.heading }}</h2>
+    <p>{{ meta.in_app.body }}</p>
+    {% for list in [meta.deleted, meta.kept] %}
+    <h2>{{ list.heading }}</h2>
+    <ul>
+      {% for item in list['items'] %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+    <p>{{ meta.policy.format(url(lang, 'privacy')) }}</p>
+  </article>
+</div>
+{% endblock %}
