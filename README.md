@@ -1,7 +1,8 @@
 # elowayo.github.io
 
-Public site for **Elowa**: the clinics page (home), the patients page, and the
-legal documents (Privacy Policy, Terms of Service), in English and Korean.
+Public site for **Elowa**: the clinics page (home), the patients page, the
+legal documents (Privacy Policy, Terms of Service), and the account deletion
+page, in English and Korean.
 Static HTML rendered from Jinja2 templates by a small Python script and
 deployed to GitHub Pages by GitHub Actions. Live at https://www.elowa.ca.
 
@@ -9,7 +10,7 @@ deployed to GitHub Pages by GitHub Actions. Live at https://www.elowa.ca.
 site.json                    published languages and form endpoints
 src/layouts/base.html        the page shell: <head>, header, footer
 src/partials/                header, footer, language switch, forms, phone preview, icons
-src/pages/                   one template per page (home, patients, legal)
+src/pages/                   one template per page (home, patients, legal, delete-account)
 src/sections/                the sections each page is built from (clinics/, patients/)
 src/root/                    sitemap.xml and robots.txt, written to the site root
 src/strings/<lang>.json      every word on the pages, per language
@@ -22,7 +23,7 @@ tools/render_favicon_ico.py  renders favicon.svg into favicon.ico
 assets/css/site.css          palette, type, header, footer and shared parts
 assets/css/clinics.css       home page sections
 assets/css/patients.css      patients page sections
-assets/css/legal.css         privacy and terms pages
+assets/css/legal.css         privacy, terms and account deletion pages
 assets/js/interactions.js    compare slider, align toggle, scroll effects, form sending
 assets/js/toc.js             the legal-page contents list
 assets/img/logo.svg          the "Profile & Glow" mark
@@ -49,6 +50,7 @@ a page, add its template under `src/pages/`, its strings under `pages` in each
 | For patients | `/patients` | `/ko/patients` |
 | Privacy Policy | `/privacy` | `/ko/privacy` |
 | Terms of Service | `/terms` | `/ko/terms` |
+| Delete your account | `/delete-account` | `/ko/delete-account` |
 
 Every link on the site uses these extensionless addresses, and so do the
 canonical and `hreflang` tags. The files are still `index.html`,

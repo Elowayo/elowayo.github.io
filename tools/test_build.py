@@ -176,6 +176,15 @@ class BuiltSiteTest(unittest.TestCase):
                 with self.subTest(lang=lang, page=page.key):
                     self.assertEqual('class="photo ' in html, note in html)
 
+    def test_footer_links_account_deletion_except_on_the_business_page(self):
+        for lang in build.published_languages(build.load_site_config()):
+            link = f'<a href="{build.page_url(lang, "delete-account")}">'
+            for page in build.PAGES:
+                html = self.read_built_page(lang, page)
+                footer = html[html.index("<footer"):]
+                with self.subTest(lang=lang, page=page.key):
+                    self.assertEqual(link in footer, page.key != "home")
+
     def meta_content(self, html, attribute, name):
         match = re.search(rf'<meta {attribute}="{re.escape(name)}" content="([^"]*)">', html)
         self.assertIsNotNone(match, f"no {name} meta tag")

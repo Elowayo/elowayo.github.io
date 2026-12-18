@@ -9,10 +9,11 @@ listed is not built, and the language switcher does not offer it) and the
 addresses the demo and waitlist forms post to.
 
 English lives at the site root and every other language under /<lang>/. Pages
-are written as index.html, patients.html, privacy.html and terms.html, but every link on the
-site uses the address without the extension (/, /privacy, /ko/terms): GitHub
-Pages serves privacy.html for /privacy. The .html addresses keep working, so
-links in shipped apps (terms.html#5a-usage-measurement) do not break.
+are written as index.html, patients.html, privacy.html, terms.html and
+delete-account.html, but every link on the site uses the address without the
+extension (/, /privacy, /ko/terms): GitHub Pages serves privacy.html for
+/privacy. The .html addresses keep working, so links in shipped apps
+(terms.html#5a-usage-measurement) do not break.
 """
 import json
 import os
@@ -75,13 +76,15 @@ class Page:
     app_listing: Optional[AppListing] = None
     has_own_share_image: bool = False
     shows_example_faces: bool = False
+    is_for_business: bool = False
 
 
 PAGES = [
-    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True, shows_example_faces=True),
+    Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True, shows_example_faces=True, is_for_business=True),
     Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android")), has_own_share_image=True, shows_example_faces=True),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
+    Page("delete-account", "delete-account.html", "pages/delete-account.html"),
 ]
 
 
@@ -210,6 +213,7 @@ def render_page(env, lang, strings, page):
         "lang": lang,
         "page": page.key,
         "shows_example_faces": page.shows_example_faces,
+        "is_for_business": page.is_for_business,
         "t": strings,
         "meta": page_strings,
         "share": share_card(lang, strings, page),
