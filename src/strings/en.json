@@ -58,7 +58,7 @@
       "email_placeholder": "you@email.com",
       "submit": "Join the waitlist",
       "success": "You're on the list. We'll email you once the app launches.",
-      "notice": "We use your email only to tell you when the app is available, then delete it, or sooner if you ask. Joining is optional."
+      "notice": "We use your email only to tell you when the app is available, then delete it, or sooner if you ask."
     },
     "privacy_link": "Privacy Policy, section 12"
   },
