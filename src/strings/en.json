@@ -67,11 +67,11 @@
   },
   "pages": {
     "home": {
-      "title": "Before & After Tracking Photo Software — Elowa for Business",
+      "title": "Before and After Photo Software for Med Spas — Elowa",
       "desc": "Capture, organize and compare every client's before and after photos in one secure app, then share approved ones. Book a 20-minute demo.",
       "share_image_alt": "Elowa for Business: one client's photos from visits 1, 5 and 9, beside the line “Let your results do the selling.”",
       "hero": {
-        "eyebrow": "For clinics and aesthetics",
+        "eyebrow": "For med spas and clinics",
         "heading": "Let your results do the selling.",
         "lede": "Capture, compare and share your clients' before and after photos in one secure app. Skip the hassle of moving photos between devices or scrolling forever to find the right one.",
         "primary_cta": "Book a demo",
@@ -331,11 +331,11 @@
       },
       "app": {
         "name": "Elowa for Business",
-        "description": "An app for clinics and aesthetics to capture, compare and share client before-and-after photos, side by side or with a slider."
+        "description": "A before and after photo app for med spas and aesthetic clinics. Capture, compare and share client photos, side by side or with a slider."
       }
     },
     "patients": {
-      "title": "Elowa — Skin Progress Tracker App",
+      "title": "Elowa — Skin Tracker App for Progress Photos",
       "desc": "A one-minute check-in to compare skin photos over time and see what changed. Your photos stay on your phone.",
       "share_image_alt": "Elowa: last month's skin photo beside today's, with the line “See the changes you can't spot in the mirror.”",
       "header_cta": {
@@ -345,9 +345,9 @@
         "hide_on_mobile": true
       },
       "hero": {
-        "eyebrow": "Skin progress tracker app",
+        "eyebrow": "Skin tracker app",
         "heading": "See the changes you can't spot in the mirror.",
-        "lede": "Skin changes slowly. Compare skin photos over time, a minute at a time, and watch your progress add up.",
+        "lede": "Skin changes slowly. Compare photos over time, a minute at a time, and watch your skincare progress add up.",
         "note": "",
         "privacy_link": "Where are my photos stored?"
       },
@@ -424,7 +424,7 @@
       },
       "app": {
         "name": "Elowa",
-        "description": "A skin progress tracker: a one-minute check-in to compare skin photos over time. Your photos stay on your phone."
+        "description": "A skin tracker app: a one-minute check-in to compare skin photos over time. Your photos stay on your phone."
       }
     },
     "privacy": {

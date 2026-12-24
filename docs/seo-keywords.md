@@ -88,8 +88,7 @@ software", "patient photo management (software)", "patient photo app",
 ### Watch the intent
 
 - "med spa software" is searched by people looking for booking and charting
-  suites. Use it to say who the photo software is for; do not present Elowa as
-  a full suite.
+  suites. Do not present Elowa as a full suite.
 - "before and after photo app" also brings consumers making collages.
 - "skin tracker" alone (100–1K) is left out as a target because it can also
   mean video-game skins. "skin tracker app" contains it anyway.
@@ -105,10 +104,10 @@ near the front.
 
 | Page | Title | Description |
 |---|---|---|
-| `/` | Med Spa Before and After Photo Software — Elowa for Business | Capture, organize and compare every client's before and after photos in one secure app, then share approved ones. Book a 20-minute demo. |
+| `/` | Before and After Photo Software for Med Spas — Elowa | Capture, organize and compare every client's before and after photos in one secure app, then share approved ones. Book a 20-minute demo. |
 | `/patients` | Elowa — Skin Tracker App for Progress Photos | A one-minute check-in to compare skin photos over time and see what changed. Your photos stay on your phone. |
 | `/ko/` | 피부과·에스테틱 전후사진 관리 — Elowa 비즈니스 | 고객별 시술 전후 사진을 촬영하고 정리하고 비교하는 일을 안전한 앱 하나로. 20분 데모로 확인해 보세요. |
-| `/ko/patients` | Elowa — 피부 관리 앱, 사진으로 비교해요 | 1분 기록으로 지난번과 지금의 피부 사진을 비교해 보세요. 사진은 내 휴대폰에 저장돼요. |
+| `/ko/patients` | Elowa — 피부 관리 앱, 사진으로 비교해요 | 피부 일기처럼 1분씩 기록하고, 지난번과 지금의 피부 사진을 비교해 보세요. 사진은 내 휴대폰에 저장돼요. |
 
 The legal pages keep their current titles.
 
@@ -123,9 +122,18 @@ The legal pages keep their current titles.
   consumers, so on the clinics home they would blur the B2B intent
   (decided 2026-12-10).
 
-- The B2B brand name in titles is "Elowa for Business" (Korean: "Elowa
-  비즈니스"), as on the live site, not the brief's "Elowa for Clinics"
-  (decided 2026-12-10).
+- The B2B brand name is "Elowa for Business" (Korean: "Elowa 비즈니스"), as on
+  the live site, not the brief's "Elowa for Clinics" (decided 2026-12-10). The
+  English home title ends in "Elowa" alone, so that it fits in 60 characters
+  (decided 2026-12-24).
+
+- "med spa software" and "에스테틱 프로그램" stay out of the copy as exact
+  phrases, because they promise a full suite. The clinics home covers them
+  through its wording about med spas and photo software (decided 2026-12-24).
+
+- On `/ko/patients`, "피부 관리 앱" is for the title and descriptions that
+  search engines show. The label on the page says "피부 기록 앱", which
+  describes the app more precisely but has no volume data (decided 2026-12-24).
 
 ## Open points
 
