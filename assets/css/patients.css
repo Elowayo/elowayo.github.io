@@ -1,18 +1,50 @@
 /* ---------- waitlist form ---------- */
 
-.waitlist { width: 100%; max-width: 30em; display: flex; flex-direction: column; gap: 8px; }
-.waitlist__row {
-  display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: var(--radius-pill);
-  background: #fff; border: 1px solid var(--outline); box-shadow: var(--shadow-soft);
+.waitlist {
+  --waitlist-radius: 12px;
+  --waitlist-ring: 0 0 0 4px rgba(114, 33, 100, .14);
+  width: 100%; max-width: 30em; display: flex; flex-direction: column; gap: 16px; text-align: left;
 }
-.waitlist__row input[type="email"] {
-  flex: 1 1 160px; min-width: 0; min-height: 44px; padding: 0 16px;
-  border: 0; border-radius: var(--radius-pill); background: transparent; font-size: var(--text-body);
+.waitlist__fields { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; }
+.waitlist__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.waitlist__field label, .waitlist__device legend {
+  padding: 0; font-size: var(--text-label); font-weight: 600; color: var(--on-surface-variant);
 }
-.waitlist__row input[type="email"]:focus-visible { outline: 3px solid var(--primary); outline-offset: 0; }
-.waitlist__row .btn { margin-left: auto; }
-.waitlist__note { font-size: var(--text-label); color: var(--on-surface-variant); }
+.waitlist__field input {
+  width: 100%; min-width: 0; height: 46px; padding: 0 14px;
+  border: 1px solid var(--outline-variant); border-radius: var(--waitlist-radius); background: #fff;
+  font: inherit; font-size: var(--text-body); color: var(--on-surface);
+  transition: border-color .15s var(--ease-out), box-shadow .15s var(--ease-out);
+}
+.waitlist__field input::placeholder { color: var(--on-surface-dim); }
+.waitlist__field input:hover { border-color: var(--outline); }
+.waitlist__field input:focus-visible { outline: none; border-color: var(--primary); box-shadow: var(--waitlist-ring); }
+.waitlist__field input:user-invalid { border-color: var(--error); }
+
+.waitlist__device { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.waitlist__device legend { float: left; width: 100%; margin-bottom: 6px; }
+.waitlist__segments { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.waitlist__segments label {
+  display: flex; align-items: center; justify-content: center; height: 46px;
+  border: 1px solid var(--outline-variant); border-radius: var(--waitlist-radius); background: #fff;
+  font-size: var(--text-ui); font-weight: 600; color: var(--on-surface-variant); cursor: pointer;
+  transition: border-color .15s var(--ease-out), color .15s var(--ease-out), box-shadow .15s var(--ease-out);
+}
+.waitlist__segments label:hover { border-color: var(--outline); color: var(--on-surface); }
+.waitlist__segments label:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary); background: #fff; }
+.waitlist__segments label:has(:focus-visible) { box-shadow: inset 0 0 0 1px var(--primary), var(--waitlist-ring); }
+
+.waitlist__submit { width: 100%; min-height: 48px; border-radius: var(--waitlist-radius); }
+.waitlist__note:empty { display: none; }
+.waitlist__note, .waitlist .form-notice { font-size: var(--text-label); color: var(--on-surface-variant); }
+.waitlist__note { margin-top: -4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .waitlist__field input, .waitlist__segments label { transition: none; }
+}
+
 .closing .waitlist { margin-top: 8px; }
+.closing :is(.waitlist__note, .form-notice) { text-align: center; }
 
 .hero__visual--phone { flex-basis: 380px; align-items: flex-end; }
 
@@ -108,9 +140,7 @@
 .disclaimer strong { color: var(--on-secondary-container); }
 
 @media (max-width: 760px) {
-  .waitlist__row { flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-  .waitlist__row input[type="email"] { flex: 0 0 auto; width: 100%; padding: 0 20px; background: #fff; border: 1px solid var(--outline); }
-  .waitlist__row .btn { width: 100%; margin-left: 0; }
+  .waitlist__fields { grid-template-columns: 1fr; }
   .waitlist__note, .waitlist .form-notice { text-align: center; }
   .speech-bubble { max-width: 92%; font-size: var(--text-body); }
   .hero__copy .waitlist { margin-top: 12px; gap: 12px; }
