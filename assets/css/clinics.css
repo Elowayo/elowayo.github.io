@@ -19,6 +19,10 @@
 
 .app-mock .compare { aspect-ratio: 1 / 1; border-radius: 18px; }
 
+@media (min-width: 761px) {
+  .hero .app-mock { max-width: min(540px, 100svh - 280px); }
+}
+
 .is-selected { outline: 2px solid var(--primary); outline-offset: 1px; }
 
 /* ---------- problem: the usual way vs Elowa ---------- */

@@ -48,6 +48,11 @@
 
 .hero__visual--phone { flex-basis: 380px; align-items: flex-end; }
 
+@media (min-width: 761px) {
+  .hero__copy .waitlist { gap: clamp(10px, 1.6svh, 16px); }
+  .hero__copy :is(.waitlist__field input, .waitlist__segments label) { height: clamp(40px, 5.6svh, 46px); }
+}
+
 /* ---------- problem: speech bubbles ---------- */
 
 .speech-list {

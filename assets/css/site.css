@@ -255,6 +255,16 @@ a:hover { color: var(--primary-hover); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .hero__visual { flex: 1 1 460px; min-width: 0; display: flex; justify-content: center; }
 
+@media (min-width: 761px) {
+  .hero__inner {
+    /* The header's 1px bottom border sits outside --header-height. */
+    min-height: calc(100svh - var(--header-height) - 1px);
+    padding-block: clamp(24px, 4svh, 104px) clamp(24px, 5svh, 120px);
+  }
+  .hero .display { font-size: min(var(--text-display), 7svh); }
+  .hero__copy { gap: clamp(12px, 2svh, 24px); }
+}
+
 .media-split { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(40px, 5vw, 72px); }
 .media-split--reverse { flex-wrap: wrap-reverse; }
 .media-split__visual { flex: 1 1 320px; min-width: 0; display: flex; justify-content: center; }
