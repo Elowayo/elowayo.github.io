@@ -1,13 +1,26 @@
 {% set form = t.forms.waitlist %}
 <form class="waitlist" id="{{ form_id }}" method="post"{% if form_endpoints.waitlist %} action="{{ form_endpoints.waitlist }}"{% endif %} aria-label="{{ form.aria }}" data-form data-msg-sending="{{ t.forms.sending }}" data-msg-error="{{ t.forms.error }}" data-msg-not-connected="{{ t.forms.not_connected }}" data-msg-success="{{ form.success }}">
-  <div class="waitlist__row">
-    <label class="visually-hidden" for="{{ form_id }}-email">{{ form.email_label }}</label>
-    <input id="{{ form_id }}-email" name="email" type="email" autocomplete="email" required placeholder="{{ form.email_placeholder }}">
-    <input type="hidden" name="form" value="waitlist">
-    <input type="hidden" name="language" value="{{ lang }}">
-    {% include "partials/form-trap.html" %}
-    <button class="btn btn--primary" type="submit">{{ form.submit }}</button>
+  <div class="waitlist__fields">
+    <div class="waitlist__field">
+      <label for="{{ form_id }}-name">{{ form.name_label }}</label>
+      <input id="{{ form_id }}-name" name="name" type="text" autocomplete="name" required placeholder="{{ form.name_placeholder }}">
+    </div>
+    <div class="waitlist__field">
+      <label for="{{ form_id }}-email">{{ form.email_label }}</label>
+      <input id="{{ form_id }}-email" name="email" type="email" autocomplete="email" required placeholder="{{ form.email_placeholder }}">
+    </div>
   </div>
+  <fieldset class="waitlist__device">
+    <legend>{{ form.device_legend }}</legend>
+    <div class="waitlist__segments">
+      <label><input class="visually-hidden" type="radio" name="device" value="iOS" required>iPhone</label>
+      <label><input class="visually-hidden" type="radio" name="device" value="Android">Android</label>
+    </div>
+  </fieldset>
+  <input type="hidden" name="form" value="waitlist">
+  <input type="hidden" name="language" value="{{ lang }}">
+  {% include "partials/form-trap.html" %}
+  <button class="btn btn--primary waitlist__submit" type="submit">{{ form.submit }}</button>
   <p class="waitlist__note" data-form-status aria-live="polite">{{ note }}</p>
   {% include "partials/form-notice.html" %}
 </form>
