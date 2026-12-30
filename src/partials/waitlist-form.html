@@ -10,17 +10,11 @@
       <input id="{{ form_id }}-email" name="email" type="email" autocomplete="email" required placeholder="{{ form.email_placeholder }}">
     </div>
   </div>
-  <fieldset class="waitlist__device">
-    <legend>{{ form.device_legend }}</legend>
-    <div class="waitlist__segments">
-      <label><input class="visually-hidden" type="radio" name="device" value="iOS" required>iPhone</label>
-      <label><input class="visually-hidden" type="radio" name="device" value="Android">Android</label>
-    </div>
-  </fieldset>
   <input type="hidden" name="form" value="waitlist">
+  <input type="hidden" name="device" value="Android">
   <input type="hidden" name="language" value="{{ lang }}">
   {% include "partials/form-trap.html" %}
   <button class="btn btn--primary waitlist__submit" type="submit">{{ form.submit }}</button>
-  <p class="waitlist__note" data-form-status aria-live="polite">{{ note }}</p>
+  <p class="waitlist__note" data-form-status aria-live="polite"></p>
   {% include "partials/form-notice.html" %}
 </form>

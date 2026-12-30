@@ -68,7 +68,7 @@ Every page carries schema.org JSON-LD in its `<head>`: the Organization, plus,
 on a page whose `Page(...)` has an `app_listing`, a SoftwareApplication named
 and described by that page's `app` strings (the build stops if they are
 missing). The `app_listing` sets the app's category and operating systems:
-Elowa for Business is iOS only, the patient app iOS and Android. There is no
+both apps are iOS only until the Android app is out. There is no
 FAQPage: the site has no FAQ, and Google only accepts FAQ markup that matches
 one on the page.
 
@@ -134,6 +134,19 @@ after that:
 2. Here, change `site.json` to `["en", "ko"]` and merge to `main`. The push
    deploys the site with `/ko/` pages and the switcher.
 
+## App Store link
+
+The patients page sends iPhone users to `app_store_url` in `site.json` and
+takes waitlist sign-ups for Android only. The build stops while the address is
+empty or is not on `https://apps.apple.com/`. On an Android phone
+`assets/js/interactions.js` shows the waitlist form first and the App Store as
+a link under it; everywhere else the form opens from a button.
+
+`assets/img/badges/app-store-<lang>.svg` are Apple's official badges, unmodified,
+from `https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/<en-us|ko-kr>`.
+Publishing another language needs its badge and `get_app.badge_width`. Apple's
+guidelines do not allow recolouring or redrawing them.
+
 ## Forms
 
 The demo form (home) and the waitlist forms (patients) post to the URLs in
@@ -146,7 +159,7 @@ The demo form (home) and the waitlist forms (patients) post to the URLs in
 Any service that accepts a form POST and answers JSON works (Formspree, for
 example). While an endpoint is empty the build prints a warning and the form
 says it isn't connected yet instead of sending. Each form sends a hidden
-`form` and `language` field, plus a `_gotcha` field that only bots fill in.
+`form` and `language` field (the waitlist also `device`, always `Android`), plus a `_gotcha` field that only bots fill in.
 The Privacy Policy must name the form service before an endpoint goes live.
 
 Under each form a short notice (`forms.<form>.notice` in the strings) says

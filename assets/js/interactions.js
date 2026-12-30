@@ -2,6 +2,7 @@
   document.documentElement.classList.add("has-js");
   const IN_VIEW_THRESHOLD = 0.5;
   const DRAG_THRESHOLD_PX = 4;
+  const IS_ANDROID = /Android/i.test(navigator.userAgent);
 
   function markPressed(buttons, isPressed) {
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(isPressed(button))));
@@ -169,6 +170,29 @@
     });
   }
 
+  function initGetApp(root) {
+    const store = root.querySelector("[data-get-app-store]");
+    const toggle = root.querySelector("[data-waitlist-toggle]");
+    const panel = root.querySelector("[data-waitlist-panel]");
+
+    const showWaitlist = (isOpen) => {
+      panel.hidden = !isOpen;
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      root.classList.toggle("is-waitlist-open", isOpen);
+    };
+
+    toggle.addEventListener("click", () => {
+      showWaitlist(panel.hidden);
+      if (!panel.hidden) panel.querySelector("input").focus();
+    });
+
+    if (IS_ANDROID) {
+      root.classList.add("get-app--android");
+      root.append(store);
+      showWaitlist(true);
+    }
+  }
+
   document.querySelectorAll("[data-compare]").forEach(initCompare);
   document.querySelectorAll("[data-view-switch]").forEach(initViewSwitch);
   document.querySelectorAll("[data-session-compare]").forEach(initSessionCompare);
@@ -176,4 +200,5 @@
   document.querySelectorAll("[data-align]").forEach(initAlign);
   document.querySelectorAll("[data-play-in-view]").forEach(initPlayInView);
   document.querySelectorAll("[data-form]").forEach(initForm);
+  document.querySelectorAll("[data-get-app]").forEach(initGetApp);
 })();

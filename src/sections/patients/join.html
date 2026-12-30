@@ -2,7 +2,7 @@
   <div class="container closing__inner">
     <h2 class="title title--large closing__title reveal">{{ p.join.heading }}</h2>
     <p class="closing__lede">{{ p.join.body }}</p>
-    {% with form_id = "join-bottom", note = p.join.note %}{% include "partials/waitlist-form.html" %}{% endwith %}
+    {% with block_id = "join-bottom", note = "" %}{% include "partials/get-app.html" %}{% endwith %}
   </div>
 </section>
 

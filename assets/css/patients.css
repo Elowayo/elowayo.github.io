@@ -1,13 +1,41 @@
+/* ---------- get the app ---------- */
+
+.get-app {
+  --get-app-control-height: 52px;
+  width: 100%; max-width: 30em; display: flex; flex-direction: column; gap: 16px; text-align: left;
+}
+.get-app__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.get-app__store-link { display: inline-block; vertical-align: top; font-size: var(--text-ui); font-weight: 600; }
+.get-app__badge { display: block; width: auto; height: var(--get-app-control-height); }
+.get-app__toggle { vertical-align: top; min-height: var(--get-app-control-height); border-radius: 12px; }
+.get-app__toggle[aria-expanded="true"] {
+  border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary);
+  background: #fff; color: var(--primary);
+}
+.get-app__prompt { font-size: var(--text-ui); color: var(--on-surface-variant); }
+.get-app__prompt, .get-app__store-text, .get-app__toggle-label--short { display: none; }
+.get-app__note { font-size: var(--text-small); color: var(--on-surface-variant); }
+.get-app.is-waitlist-open .get-app__note { display: none; }
+.get-app__panel { padding: 20px; border: 1px solid var(--outline-variant); border-radius: 20px; background: rgba(255, 255, 255, .72); }
+.closing .get-app { margin-top: 8px; }
+.closing .get-app__actions { justify-content: center; }
+
+.get-app--android :is(.get-app__actions, .get-app__note, .get-app__badge) { display: none; }
+.get-app--android :is(.get-app__store .get-app__prompt, .get-app__store-text) { display: inline; }
+.get-app--android .get-app__store { text-align: center; }
+.get-app--android .get-app__store-link { padding-block: 10px; vertical-align: baseline; }
+.get-app--android .get-app__panel { padding: 0; border: 0; background: none; }
+
 /* ---------- waitlist form ---------- */
 
 .waitlist {
   --waitlist-radius: 12px;
   --waitlist-ring: 0 0 0 4px rgba(114, 33, 100, .14);
-  width: 100%; max-width: 30em; display: flex; flex-direction: column; gap: 16px; text-align: left;
+  width: 100%; display: flex; flex-direction: column; gap: 16px; text-align: left;
 }
 .waitlist__fields { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; }
 .waitlist__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.waitlist__field label, .waitlist__device legend {
+.waitlist__field label {
   padding: 0; font-size: var(--text-label); font-weight: 600; color: var(--on-surface-variant);
 }
 .waitlist__field input {
@@ -21,36 +49,20 @@
 .waitlist__field input:focus-visible { outline: none; border-color: var(--primary); box-shadow: var(--waitlist-ring); }
 .waitlist__field input:user-invalid { border-color: var(--error); }
 
-.waitlist__device { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.waitlist__device legend { float: left; width: 100%; margin-bottom: 6px; }
-.waitlist__segments { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.waitlist__segments label {
-  display: flex; align-items: center; justify-content: center; height: 46px;
-  border: 1px solid var(--outline-variant); border-radius: var(--waitlist-radius); background: #fff;
-  font-size: var(--text-ui); font-weight: 600; color: var(--on-surface-variant); cursor: pointer;
-  transition: border-color .15s var(--ease-out), color .15s var(--ease-out), box-shadow .15s var(--ease-out);
-}
-.waitlist__segments label:hover { border-color: var(--outline); color: var(--on-surface); }
-.waitlist__segments label:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); color: var(--primary); background: #fff; }
-.waitlist__segments label:has(:focus-visible) { box-shadow: inset 0 0 0 1px var(--primary), var(--waitlist-ring); }
-
 .waitlist__submit { width: 100%; min-height: 48px; border-radius: var(--waitlist-radius); }
 .waitlist__note:empty { display: none; }
 .waitlist__note, .waitlist .form-notice { font-size: var(--text-label); color: var(--on-surface-variant); }
 .waitlist__note { margin-top: -4px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .waitlist__field input, .waitlist__segments label { transition: none; }
+  .waitlist__field input { transition: none; }
 }
-
-.closing .waitlist { margin-top: 8px; }
-.closing :is(.waitlist__note, .form-notice) { text-align: center; }
 
 .hero__visual--phone { flex-basis: 380px; align-items: flex-end; }
 
 @media (min-width: 761px) {
   .hero__copy .waitlist { gap: clamp(10px, 1.6svh, 16px); }
-  .hero__copy :is(.waitlist__field input, .waitlist__segments label) { height: clamp(40px, 5.6svh, 46px); }
+  .hero__copy .waitlist__field input { height: clamp(40px, 5.6svh, 46px); }
 }
 
 /* ---------- problem: speech bubbles ---------- */
@@ -145,10 +157,18 @@
 .disclaimer strong { color: var(--on-secondary-container); }
 
 @media (max-width: 760px) {
+  .get-app__actions { flex-direction: column; gap: 8px; }
+  .get-app__android .get-app__prompt, .get-app__toggle-label--short { display: inline; }
+  .get-app__toggle-label, .get-app__note { display: none; }
+  .get-app__toggle, .get-app__toggle:hover, .get-app__toggle[aria-expanded="true"] {
+    vertical-align: baseline; min-height: 44px; padding: 0; border: 0; border-radius: 6px; box-shadow: none; background: none;
+    color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: .18em;
+  }
+  .get-app__toggle:hover, .get-app__toggle[aria-expanded="true"]:hover { color: var(--primary-hover); transform: none; }
   .waitlist__fields { grid-template-columns: 1fr; }
   .waitlist__note, .waitlist .form-notice { text-align: center; }
   .speech-bubble { max-width: 92%; font-size: var(--text-body); }
-  .hero__copy .waitlist { margin-top: 12px; gap: 12px; }
+  .hero__copy .get-app { margin-top: 12px; }
   .hero--patients .hero__inner { gap: 36px; padding-bottom: 0; }
   .hero--patients .hero__copy { align-items: center; text-align: center; }
   .hero--patients .text-link, .hero--patients .eyebrow-pill { align-self: center; }

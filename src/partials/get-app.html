@@ -1,0 +1,19 @@
+{% set g = t.get_app %}
+<div class="get-app" id="{{ block_id }}" data-get-app>
+  <div class="get-app__actions">
+    <div class="get-app__store" data-get-app-store>
+      <span class="get-app__prompt">{{ g.iphone_prompt }}</span>
+      <a class="get-app__store-link" href="{{ app_store_url }}"><img class="get-app__badge" src="/assets/img/badges/app-store-{{ lang }}.svg" alt="{{ g.store }}" width="{{ g.badge_width }}" height="40"><span class="get-app__store-text">{{ g.store }}</span></a>
+    </div>
+    <div class="get-app__android">
+      <span class="get-app__prompt">{{ g.android_prompt }}</span>
+      <button class="btn btn--ghost get-app__toggle" type="button" aria-expanded="false" aria-controls="{{ block_id }}-waitlist" data-waitlist-toggle><span class="get-app__toggle-label">{{ g.waitlist }}</span><span class="get-app__toggle-label--short">{{ g.waitlist_short }}</span></button>
+    </div>
+  </div>
+  {% if note %}
+  <p class="get-app__note">{{ note }}</p>
+  {% endif %}
+  <div class="get-app__panel" id="{{ block_id }}-waitlist" data-waitlist-panel hidden>
+    {% with form_id = block_id ~ "-form" %}{% include "partials/waitlist-form.html" %}{% endwith %}
+  </div>
+</div>
