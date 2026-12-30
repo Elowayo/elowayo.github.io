@@ -1,5 +1,6 @@
 {
   "published_languages": ["en", "ko"],
+  "app_store_url": "https://apps.apple.com/app/elowa-skin-progress-tracker/id6849642682",
   "form_endpoints": {
     "demo": "https://formspree.io/f/xeakevjl",
     "waitlist": "https://formspree.io/f/xpprqkak"

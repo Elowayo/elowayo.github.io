@@ -37,6 +37,14 @@
     "drag_label": "Drag to compare today with last month",
     "mode_label": "Comparison view"
   },
+  "get_app": {
+    "store": "Download on the App Store",
+    "badge_width": "120",
+    "iphone_prompt": "On iPhone?",
+    "waitlist": "Join the Android waitlist",
+    "android_prompt": "On Android?",
+    "waitlist_short": "Join the waitlist"
+  },
   "forms": {
     "sending": "Sending…",
     "error": "That didn't go through. Please try again, or email us.",
@@ -53,15 +61,14 @@
       "notice": "We use your name, work email, business name and message only to answer your request and arrange the demo, and delete them once any follow-up has ended."
     },
     "waitlist": {
-      "aria": "Join the Elowa app waitlist",
+      "aria": "Join the Elowa for Android waitlist",
       "name_label": "Name",
       "name_placeholder": "Jane Kim",
       "email_label": "Email",
       "email_placeholder": "you@email.com",
-      "device_legend": "Which phone do you use?",
-      "submit": "Join the waitlist",
-      "success": "You're on the list. We'll email you with launch news.",
-      "notice": "We use your name, email and phone type only for launch news and beta invitations, then delete them once we've told you the app is out, or sooner if you ask."
+      "submit": "Join the Android waitlist",
+      "success": "You're on the list. We'll email you with Android launch news.",
+      "notice": "We use your name and email only for Android launch news and beta invitations, then delete them once we've told you the app is out, or sooner if you ask."
     },
     "privacy_link": "Privacy Policy, section 12"
   },
@@ -339,7 +346,7 @@
       "desc": "A one-minute check-in to compare skin photos over time and see what changed. Your photos stay on your phone.",
       "share_image_alt": "Elowa: last month's skin photo beside today's, with the line “See the changes you can't spot in the mirror.”",
       "header_cta": {
-        "label": "Join the waitlist",
+        "label": "Get the app",
         "page": "patients",
         "anchor": "join",
         "hide_on_mobile": true
@@ -348,7 +355,7 @@
         "eyebrow": "Skin tracker app",
         "heading": "See the changes you can't spot in the mirror.",
         "lede": "Skin changes slowly. Compare photos over time, a minute at a time, and watch your skincare progress add up.",
-        "note": "",
+        "note": "Out now for iPhone. On Android, we'll email you when it's ready.",
         "privacy_link": "Where are my photos stored?"
       },
       "how": {
@@ -406,9 +413,8 @@
         "session_label": "Session {}"
       },
       "join": {
-        "heading": "Be the first to try Elowa.",
-        "body": "Join the waitlist and we'll let you know when the app is ready.",
-        "note": "We'll email you when launch is close or the app is out, and may invite you to try the beta."
+        "heading": "Elowa is here for iPhone.",
+        "body": "Download it today. On Android, join the waitlist and we'll let you know when it's ready."
       },
       "disclaimer": {
         "lead": "Elowa is a tracking tool, not a medical device.",

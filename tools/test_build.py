@@ -46,6 +46,17 @@ class UrlTest(unittest.TestCase):
         self.assertEqual(build.page_url("ko", "terms"), "/ko/terms")
 
 
+class AppStoreUrlTest(unittest.TestCase):
+    def test_app_store_address_is_accepted(self):
+        url = "https://apps.apple.com/app/id1"
+        self.assertEqual(build.app_store_url({"app_store_url": url}), url)
+
+    def test_missing_or_foreign_address_stops_the_build(self):
+        for site_config in ({}, {"app_store_url": ""}, {"app_store_url": "https://example.com"}):
+            with self.subTest(site_config=site_config), self.assertRaises(SystemExit):
+                build.app_store_url(site_config)
+
+
 class SearchSnippetTest(unittest.TestCase):
     MAX_TITLE_LENGTH = 60
     MAX_DESCRIPTION_LENGTH = 155
@@ -167,6 +178,16 @@ class BuiltSiteTest(unittest.TestCase):
                 html = self.read_built_page(lang, page)
                 with self.subTest(lang=lang, page=page.key):
                     self.assertEqual(html.count("<form"), html.count(privacy_link))
+
+    def test_patients_page_offers_the_app_store_and_an_android_only_waitlist(self):
+        patients_page = next(page for page in build.PAGES if page.key == "patients")
+        store_link = f'href="{build.load_site_config()["app_store_url"]}"'
+        for lang in build.published_languages(build.load_site_config()):
+            html = self.read_built_page(lang, patients_page)
+            with self.subTest(lang=lang):
+                self.assertEqual(html.count(store_link), html.count("data-get-app>"))
+                self.assertEqual(html.count('name="device" value="Android"'), html.count("<form"))
+                self.assertNotIn('value="iOS"', html)
 
     def test_pages_with_faces_say_in_the_footer_that_they_are_ai_generated(self):
         for lang in build.published_languages(build.load_site_config()):

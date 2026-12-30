@@ -5,8 +5,8 @@
 Page markup lives in src/ as Jinja2 templates, and the words on each page live
 in src/strings/<lang>.json. The legal pages are rendered from the markdown in
 content/. site.json lists the published languages (a language that is not
-listed is not built, and the language switcher does not offer it) and the
-addresses the demo and waitlist forms post to.
+listed is not built, and the language switcher does not offer it), the app's
+App Store address, and the addresses the demo and waitlist forms post to.
 
 English lives at the site root and every other language under /<lang>/. Pages
 are written as index.html, patients.html, privacy.html, terms.html and
@@ -44,6 +44,7 @@ ASSETS_DIR = os.path.join(ROOT, "assets")
 OUT = os.path.join(ROOT, "_site")
 SITE_URL = "https://www.elowa.ca"
 DEFAULT_LANG = "en"
+APP_STORE_URL_PREFIX = "https://apps.apple.com/"
 CONTACT_EMAIL = "hello.elowa@gmail.com"
 SITE_IDENTITY = SiteIdentity(SITE_URL, CONTACT_EMAIL)
 SITEMAP_FILE = "sitemap.xml"
@@ -81,7 +82,7 @@ class Page:
 
 PAGES = [
     Page("home", "index.html", "pages/home.html", app_listing=AppListing("BusinessApplication", ("iOS",)), has_own_share_image=True, shows_example_faces=True, is_for_business=True),
-    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS", "Android")), has_own_share_image=True, shows_example_faces=True),
+    Page("patients", "patients.html", "pages/patients.html", app_listing=AppListing("LifestyleApplication", ("iOS",)), has_own_share_image=True, shows_example_faces=True),
     Page("privacy", "privacy.html", "pages/legal.html", is_legal=True),
     Page("terms", "terms.html", "pages/legal.html", is_legal=True),
     Page("delete-account", "delete-account.html", "pages/delete-account.html"),
@@ -175,7 +176,14 @@ def form_endpoints(site_config):
     return endpoints
 
 
-def create_environment(strings_by_lang, endpoints):
+def app_store_url(site_config):
+    url = site_config.get("app_store_url", "")
+    if not url.startswith(APP_STORE_URL_PREFIX):
+        sys.exit(f"site.json: app_store_url must be the app's {APP_STORE_URL_PREFIX} address")
+    return url
+
+
+def create_environment(strings_by_lang, endpoints, store_url):
     # Autoescape is off on purpose: every string comes from this repo, and many
     # carry intended markup (&nbsp;, <br>, the HTML md2html produces).
     env = Environment(
@@ -192,6 +200,7 @@ def create_environment(strings_by_lang, endpoints):
         default_lang=DEFAULT_LANG,
         contact_email=CONTACT_EMAIL,
         form_endpoints=endpoints,
+        app_store_url=store_url,
         privacy_website_section=PRIVACY_WEBSITE_SECTION_ID,
         languages=[
             {"code": l, "name": s["name"], "short_name": s["short_name"], "open_graph_locale": OPEN_GRAPH_LOCALES[l]}
@@ -254,7 +263,7 @@ def reset_output(out_dir):
 def build(out_dir=OUT):
     site_config = load_site_config()
     strings_by_lang = {lang: load_strings(lang) for lang in published_languages(site_config)}
-    env = create_environment(strings_by_lang, form_endpoints(site_config))
+    env = create_environment(strings_by_lang, form_endpoints(site_config), app_store_url(site_config))
     reset_output(out_dir)
     for lang, strings in strings_by_lang.items():
         for page in PAGES:
